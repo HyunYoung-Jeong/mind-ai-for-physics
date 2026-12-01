@@ -1,0 +1,97 @@
+@import './tokens.css';
+
+/* =====================================================================
+   MIND seminar series theme (hybrid of Weeks 1/5 and 7/9 decks).
+   Light scheme. Chrome colors (navy/blue) are UI only and never carry data.
+   Entity colors below keep the skill's semantic roles, tuned for white.
+   ===================================================================== */
+:root {
+  /* series chrome, sampled from the Week 1/5/7/9 PDFs */
+  --navy: #0b1726;        /* W1/5 cover */
+  --navy-band: #002060;   /* W7/9 title band */
+  --green-band: #003300;  /* W7/9 title band */
+  --brown-band: #3f3029;  /* W7/9 title band */
+  --blue: #245ea8;        /* W1/5 section label, key bar */
+  --blue-bright: #0070c0; /* W5 roadmap initials */
+  --key-fill: #eaf1fa;    /* W1 key-question box */
+  --key-line: #9dbbe0;
+  --rule: #d9e0e7;
+  --cover-yellow: #ffd200;
+
+  --bg: #ffffff;
+  --fg: #111827;
+  --fg-muted: #526071;
+  --grid: #334155;
+
+  /* semantic entity colors (one color = one meaning, whole talk) */
+  --c-field: #168c8c;     /* observed/true fields, inputs  (series teal) */
+  --c-learned: #a4378f;   /* model outputs, learned parts */
+  --c-physics: #2e7d32;   /* reference truth, physical law (always dashed when beside data) */
+  --c-focus: #c55a11;     /* question, active term, intervention (series orange, AA on white) */
+  --c-error: #c00000;     /* residual, failure, limitation */
+  --c-prior: #7f7f7f;     /* baselines, context */
+
+  --op-context: 0.4;
+  --op-dim: 0.15;
+  --op-grid: 0.25;
+
+  /* Pretendard is the series font; install it locally for an exact match (falls back to Apple SD Gothic Neo) */
+  --font-sans: "Pretendard", "Pretendard Variable", -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", "Helvetica Neue", sans-serif;
+  --fs-title: 28px;
+  --fs-body: 20px;
+}
+
+.slidev-layout { padding: 22px 40px 28px; font-family: var(--font-sans); }
+.slidev-layout h1 {
+  font-size: var(--fs-title); font-weight: 700; letter-spacing: -0.01em; color: var(--fg);
+  margin: 0 -12px 14px; padding: 0 12px 12px; border-bottom: 1px solid var(--rule);
+}
+
+/* section label above the title (W1/5) */
+.sec-label { font-size: 11px; font-weight: 700; color: var(--blue); text-transform: uppercase; letter-spacing: .02em; margin: 6px 0 8px; }
+/* right-aligned aside in the title row (W1 p3 / W5 p24 style) */
+.crumbs { position: absolute; top: 60px; right: 40px; display: flex; gap: 14px; font-size: 14px; font-weight: 600; color: color-mix(in srgb, var(--blue) 45%, white); }
+.crumbs .on { color: var(--blue); }
+/* page number bottom-right */
+.pg { position: absolute; right: 40px; bottom: 14px; font-size: 10px; color: var(--fg-muted); }
+
+/* entity colors as text utilities (KaTeX colors go through \htmlClass) */
+.c-focus { color: var(--c-focus); }  .c-field { color: var(--c-field); }
+.c-learned { color: var(--c-learned); } .c-physics { color: var(--c-physics); }
+.c-error { color: var(--c-error); }  .c-prior { color: var(--c-prior); }
+.muted { color: var(--fg-muted); }
+.lbl { font-size: var(--fs-label); }
+
+/* key sentence with a left bar (W1) */
+.key { border-left: 4px solid var(--blue); padding: 2px 0 2px 16px; font-weight: 700; font-size: 20px; color: var(--fg); }
+/* audience question = W1 "KEY QUESTION" box */
+.qframe {
+  background: var(--key-fill); border: 1.5px solid var(--key-line); border-radius: 4px;
+  padding: 6px 14px; color: var(--navy); font-weight: 700; font-size: 17px; text-align: center;
+}
+/* bottom takeaway line (W7/9): bold Korean sentence, navy */
+.takeaway { position: absolute; left: 40px; right: 40px; bottom: 46px; font-weight: 700; font-size: 18px; color: var(--navy-band); }
+
+/* source band: "Sources …" bottom-left (W1/5) + evidence badges */
+.src-band {
+  position: absolute; left: 40px; right: 80px; bottom: 12px;
+  display: flex; gap: 8px; align-items: baseline;
+  font-size: var(--fs-source); color: var(--fg-muted);
+}
+.src-band .lead { font-weight: 600; color: var(--fg-muted); }
+.badge { font-size: 10px; border: 1px solid currentColor; border-radius: 3px; padding: 0 5px; white-space: nowrap; text-transform: lowercase; }
+
+/* paper figures: thin frame on white */
+.paper-fig { border: 1px solid var(--rule); border-radius: 3px; padding: 4px; background: #fff; }
+.paper-fig img { display: block; width: 100%; height: auto; }
+
+/* KaTeX term classes for dim-and-reveal */
+.t { transition: opacity var(--t-fast) var(--ease), color var(--t-fast) var(--ease); }
+.katex .tc-field { color: var(--c-field); }
+.katex .tc-learned { color: var(--c-learned); }
+.katex .tc-physics { color: var(--c-physics); }
+.katex .tc-focus { color: var(--c-focus); }
+.katex .tc-error { color: var(--c-error); }
+
+/* the default theme dims the paragraph after an h1; the series style does not */
+.slidev-layout h1 + p { opacity: 1; }

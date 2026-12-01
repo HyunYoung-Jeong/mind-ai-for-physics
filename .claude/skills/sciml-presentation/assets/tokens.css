@@ -1,0 +1,85 @@
+/* sciml-presentation design tokens.
+ * Copy to styles/index.css (Slidev auto-loads styles/index.{css,ts}).
+ * Venue switch: headmatter `colorSchema: dark | light` (Slidev toggles html.dark).
+ * Calibration knob: check --op-* and the gold on the REAL projector; washed-out
+ * projectors need lower dim opacity and the light scheme in bright rooms.
+ */
+
+/* ---------- light (bright rooms, printed PDF) ---------- */
+:root {
+  --bg: #fbfaf7;
+  --fg: #1d1f23;
+  --fg-muted: #5f6368;
+  --grid: #1d1f23;
+
+  /* semantic entity colors: one color = one meaning for the whole talk */
+  --c-focus: #b07d00;      /* active term / current point / the contribution */
+  --c-field: #1e7fa8;      /* inputs, fields, data, state */
+  --c-learned: #b0399c;    /* learned components, parameters θ, network outputs */
+  --c-physics: #3e8e2f;    /* physical law, constraints, reference / ground truth */
+  --c-error: #d1452f;      /* residual, loss, error, failure, limitation */
+  --c-prior: #80868b;      /* baselines, prior work, already-explained context */
+
+  --op-context: 0.4;       /* introduced earlier, still relevant */
+  --op-dim: 0.15;          /* beside new content, deliberately backgrounded */
+  --op-grid: 0.2;          /* axes, grids, guides */
+
+  --t-fast: 300ms;         /* reveal / mark */
+  --t-med: 650ms;          /* term move, cross-fade */
+  --t-slow: 900ms;         /* diagram transform, viewBox move */
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+
+  --font-sans: "Inter", "Helvetica Neue", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", Menlo, monospace;
+  --fs-title: 30px;
+  --fs-body: 22px;
+  --fs-label: 16px;        /* minimum for anything the audience must read */
+  --fs-source: 12px;       /* citations / protocol lines only */
+}
+
+/* ---------- dark (default 3b1b look, dim rooms) ---------- */
+html.dark {
+  --bg: #121316;
+  --fg: #ece9e2;
+  --fg-muted: #a5a9b0;
+  --grid: #c9d3dc;
+
+  --c-focus: #f9e04c;
+  --c-field: #58c4dd;
+  --c-learned: #e15fcb;
+  --c-physics: #83c167;
+  --c-error: #fc6255;
+  --c-prior: #8e949b;
+
+  --op-context: 0.35;
+  --op-dim: 0.12;          /* 0.3 is too visible on dark backgrounds */
+  --op-grid: 0.18;
+}
+
+.slidev-layout {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+}
+.slidev-layout h1 { font-size: var(--fs-title); line-height: 1.2; }
+
+/* attention layering */
+.term, .layer { transition: opacity var(--t-fast) var(--ease), color var(--t-fast) var(--ease); }
+.is-context { opacity: var(--op-context); }
+.is-dim     { opacity: var(--op-dim); }
+.is-grid    { opacity: var(--op-grid); }
+
+/* numbers that update live must not jitter */
+.num { font-variant-numeric: tabular-nums; }
+
+/* provenance */
+.src { font-size: var(--fs-source); color: var(--fg-muted); }
+.schematic::after {
+  content: "schematic"; font-size: var(--fs-source); color: var(--fg-muted);
+  border: 1px solid currentColor; border-radius: 3px; padding: 0 4px; margin-left: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --t-fast: 0ms; --t-med: 0ms; --t-slow: 0ms; }
+}

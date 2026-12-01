@@ -78,8 +78,8 @@ const curves = [
         <circle v-for="(o, i) in obsNow" :key="i" :cx="o.cx" :cy="o.cy" r="5" fill="var(--c-field)" stroke="#fff" stroke-width="1.5" />
       </svg>
       <div class="ctl">
-        <button @click="toggle">{{ playing ? '❚❚' : '▶' }}</button>
-        <input type="range" min="0" max="1" step="0.01" :value="t" @input="manual = +($event.target as HTMLInputElement).value; playing = false">
+        <button @click="toggle(); ($event.currentTarget as HTMLElement).blur()">{{ playing ? '❚❚' : '▶' }}</button>
+        <input type="range" @change="($event.target as HTMLElement).blur()" min="0" max="1" step="0.01" :value="t" @input="manual = +($event.target as HTMLInputElement).value; playing = false">
         <span class="muted">drag physical time t</span>
       </div>
     </div>

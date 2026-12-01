@@ -55,7 +55,7 @@ for (const [a, b, c] of tris) {
     }
   }
 }
-const VMAX = 0.4
+const VMAX = 0.25
 const cmap = (v: number) => d3.rgb(d3.interpolateRdBu(0.5 - 0.5 * Math.max(-1, Math.min(1, v / VMAX))))
 const LUT = d3.range(256).map(i => cmap(-VMAX + (2 * VMAX * i) / 255))
 
@@ -134,8 +134,8 @@ const curves = [
           <text :x="10" :y="(EM.t + EH - EM.b) / 2" text-anchor="middle" class="tk" :transform="`rotate(-90 10 ${(EM.t + EH - EM.b) / 2})`">RMSE vs ref.</text>
         </svg>
         <div class="ctl">
-          <button @click="toggle">{{ playing ? '❚❚' : '▶' }}</button>
-          <input type="range" min="0" :max="D.roll" step="1" :value="n" @input="manual = +($event.target as HTMLInputElement).value; playing = false">
+          <button @click="toggle(); ($event.currentTarget as HTMLElement).blur()">{{ playing ? '❚❚' : '▶' }}</button>
+          <input type="range" @change="($event.target as HTMLElement).blur()" min="0" :max="D.roll" step="1" :value="n" @input="manual = +($event.target as HTMLInputElement).value; playing = false">
         </div>
       </div>
       <div class="side">

@@ -68,7 +68,7 @@ const short = (l: string, i: number) => (l.startsWith('test') ? `test ${i + 1}` 
 
     <div class="side">
       <div class="chips">
-        <button v-for="(k, i) in D.cases" :key="i" :class="{ on: i === ci, ood: k.ood }" @click="manual = i">{{ short(k.label, i) }}</button>
+        <button v-for="(k, i) in D.cases" :key="i" :class="{ on: i === ci, ood: k.ood }" @click="manual = i; ($event.currentTarget as HTMLElement).blur()">{{ short(k.label, i) }}</button>
       </div>
       <div class="lbl2 muted">{{ c.ood ? 'shape outside the training distribution' : 'random field from the test set (never trained on)' }}</div>
       <div class="leg">

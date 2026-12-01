@@ -751,10 +751,18 @@ clicks: 3
 
 <MgnWaveDemo :step="$clicks" />
 
-<Src :badge="['computed', 'trained here']">u<sub>tt</sub> = ∇²u, 847-node mesh, P1 FEM reference · 48 training trajectories, 12k steps, same loss for both · experiments/mgn_wave.py</Src>
+<Src :badge="['computed', 'trained here']">u<sub>tt</sub> = ∇²u · 847-node mesh · P1 FEM reference · 48 train trajectories · 12k steps · experiments/mgn_wave.py</Src>
 
 <!--
-MGN_NOTES_PLACEHOLDER
+직접 학습시킨 작은 MeshGraphNet입니다. CylinderFlow 대신 같은 모양의 더 작은 계를 골랐습니다. 원기둥(고정된 기둥)이 박힌 막 위의 파동 u_tt = ∇²u이고, 847개 노드의 비정형 삼각형 메시 위에서 유한요소 solver로 기준해를 만들었습니다. 모델은 앞 장의 encode → process ×6 → decode 구조로, 노드마다 한 스텝 Δt = 0.02 동안의 가속도를 예측하고 이를 더해 다음 상태를 만듭니다. 한 모델 스텝은 solver의 4개 소스텝이라 바로 옆 이웃만으로는 답이 나오지 않습니다. 비교 모델은 한 문장으로: "같은 MLP에서 메시지 전달만 뺀 것", 즉 각 노드가 자기 상태만 보고 예측합니다. 두 모델은 같은 데이터와 같은 한 스텝 손실로 학습했습니다.
+지금은 rollout step n = 1, 참 상태에서 한 스텝만 예측한 결과입니다. 세 그림이 거의 같아 보입니다. 오차는 MeshGraphNet 3.7×10⁻⁴, 메시지 없는 모델 2.7×10⁻³으로 10배 차이지만 눈으로는 구별이 안 됩니다.
+
+[click] n = 25. 이제 모델은 자기 예측을 25번 다시 입력으로 받았습니다. MeshGraphNet은 펄스가 퍼지고 원기둥에 부딪히는 모습을 따라갑니다. 메시지가 없는 모델은 이웃의 값을 모르니 파동을 옆으로 전달하지 못하고, 처음 자리에서 고리 모양으로 남아 있습니다.
+
+[click] n = 100, 물리 시간 t = 2.1. 벽과 원기둥에서 여러 번 반사된 무늬를 MeshGraphNet은 대체로 따라가고(RMSE 0.024, 파동 자체의 RMS는 0.062), 메시지 없는 모델의 오차는 파동 자체의 크기와 같아집니다(0.066). 아래 그래프의 가로축은 rollout step, 즉 물리 시간입니다. 국소 갱신이 궤적이 되려면 이웃에게서 정보를 받아야 하고, 작은 한 스텝 오차도 쌓여 가므로 MeshGraphNet의 오차도 처음 25스텝 동안 커집니다.
+
+[click] 학습 곡선. 가로축은 학습 스텝입니다. 같은 손실에서 메시지 없는 모델은 4×10⁻³에서 멈추고, MeshGraphNet은 4×10⁻⁴까지 내려갑니다.
+(슬라이더와 ▶로 rollout을 직접 돌려 볼 수 있습니다. 학습 때 입력에 작은 잡음을 넣어 rollout을 안정시키는 원 논문의 방법을 따랐습니다.)
 -->
 
 ---

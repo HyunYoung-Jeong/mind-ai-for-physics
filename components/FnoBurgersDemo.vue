@@ -11,6 +11,7 @@ import { computed, ref, watch } from 'vue'
 import { onSlideEnter, useSlideContext } from '@slidev/client'
 import * as d3 from 'd3'
 import D from '../data/demos/fno_burgers.json'
+import P from '../data/demos/pinn_burgers.json'
 
 const props = defineProps<{ step?: number }>()
 const { $clicks } = useSlideContext()
@@ -76,6 +77,7 @@ const short = (l: string, i: number) => (l.startsWith('test') ? `test ${i + 1}` 
         <div><i class="sw" style="background: var(--c-learned)" /> <b>FNO</b> <span class="num muted">rel. L² {{ f(c.err_fno) }}</span></div>
         <div><i class="sw" style="background: var(--c-prior)" /> <b>CNN</b> <span class="num muted">rel. L² {{ f(c.err_cnn) }}</span></div>
       </div>
+      <div v-if="ci === 2" class="cb">Same u₀ as the PINN demo: the PINN trained {{ P.steps / 1000 }}k steps for this one field (rel. L² at T {{ P.err.pinn_T.toFixed(4) }}); the FNO answers it in one forward pass.</div>
       <div class="tst">test set ({{ D.n_test }} fields), mean rel. L²: <b class="c-learned num">FNO {{ f(D.test_err.fno) }}</b> · <b class="muted num">CNN {{ f(D.test_err.cnn) }}</b></div>
       <div class="layer" :style="{ opacity: s >= 3 ? 1 : 0 }">
         <LearningCurve :series="curves" ylabel="test rel. L²" :width="276" :height="132" />
@@ -95,6 +97,7 @@ const short = (l: string, i: number) => (l.startsWith('test') ? `test ${i + 1}` 
 .chips button.on { background: #fdf1e8; border-color: var(--c-focus); color: var(--c-focus); font-weight: 700; }
 .leg { display: flex; flex-direction: column; gap: 3px; }
 .sw { display: inline-block; width: 22px; height: 3px; vertical-align: middle; margin-right: 4px; }
+.cb { font-size: 12px; color: var(--c-focus); line-height: 1.35; }
 .tst { font-size: 12.5px; border-top: 1px solid var(--rule); padding-top: 5px; }
 .tk { font-size: 11px; fill: var(--fg-muted); }
 .ax { font-size: 14px; font-style: italic; fill: var(--fg-muted); }

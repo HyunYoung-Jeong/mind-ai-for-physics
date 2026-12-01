@@ -77,7 +77,7 @@ const short = (l: string, i: number) => (l.startsWith('test') ? `test ${i + 1}` 
         <div><i class="sw" style="background: var(--c-learned)" /> <b>FNO</b> <span class="num muted">rel. L² {{ f(c.err_fno) }}</span></div>
         <div><i class="sw" style="background: var(--c-prior)" /> <b>CNN</b> <span class="num muted">rel. L² {{ f(c.err_cnn) }}</span></div>
       </div>
-      <div v-if="ci === 2" class="cb">Same u₀ as the PINN demo: the PINN trained {{ P.steps / 1000 }}k steps for this one field (rel. L² at T {{ P.err.pinn_T.toFixed(4) }}); the FNO answers it in one forward pass.</div>
+      <div v-if="ci === 2" class="cb">Same u₀ as the PINN demo. The PINN is more accurate here (rel. L² at T {{ P.err.pinn_T.toFixed(4) }}) but trained {{ P.steps / 1000 }}k steps for this one field; the FNO answers any u₀ in one forward pass.</div>
       <div class="tst">test set ({{ D.n_test }} fields), mean rel. L²: <b class="c-learned num">FNO {{ f(D.test_err.fno) }}</b> · <b class="muted num">CNN {{ f(D.test_err.cnn) }}</b></div>
       <div class="layer" :style="{ opacity: s >= 3 ? 1 : 0 }">
         <LearningCurve :series="curves" ylabel="test rel. L²" :width="276" :height="132" />

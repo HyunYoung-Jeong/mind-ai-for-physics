@@ -200,6 +200,35 @@ clicks: 3
 [click] 두 번째 예는 비선형 Schrödinger 방정식입니다. 지난 양자컴퓨팅 발표에서 본 것처럼 해가 복소수인 파동함수입니다. 그래서 네트워크가 실수부 u와 허수부 v 두 개를 출력합니다. 경계는 주기 조건이고, 초기 50점과 경계 50개 시각, 내부 collocation 20,000점을 썼습니다. 주의: 논문은 이 방정식을 양자역학계를 연구하는 데 쓰이는 고전적 장 방정식으로 소개합니다. 광섬유 속 비선형 파동, Bose–Einstein 응축체가 예입니다. 큐비트를 기술하는 선형 Schrödinger 방정식 그 자체는 아닙니다. (광섬유 예는 8주차 광컴퓨팅과도 연결됩니다.)
 
 [click] 세 시각에서 |h|를 기준해와 비교합니다. 상대 L² 오차는 1.97×10⁻³입니다. 같은 계산 그래프에 PDE만 바꿔 넣었다는 점이 요점입니다.
+-->
+
+---
+section: II · Continuous-time PINN · trained demo
+clicks: 3
+---
+
+# What does the residual add between observations?
+
+<PinnStringDemo :step="$clicks" />
+
+<div v-if="$clicks === 1" class="qframe pq">The string is flat. Does the predicted motion carry it through to the other side?</div>
+
+<Src :badge="['computed', 'trained here']">u<sub>tt</sub> = u<sub>xx</sub>, ends fixed, u(0, x) = sin πx + 0.3 sin 3πx, at rest · same tanh MLP 2-64-64-64-64-1, same seed, same 54 sensor values (t ≤ 0.2) + end values · 20k Adam steps · experiments/pinn_string.py</Src>
+
+<style>
+.pq { position: absolute; left: 648px; top: 368px; width: 292px; font-size: 15px; text-align: left; }
+</style>
+
+<!--
+직접 학습시킨 작은 실험입니다. 양 끝을 고정한 줄을 두 모드가 섞인 모양으로 당겼다가 가만히 놓습니다. 파동방정식 u_tt = u_xx를 따르고, t = 0.5에 처음 평평해진 뒤 t = 1에 정확히 뒤집힙니다. 두 모델은 같은 tanh MLP, 같은 초기 가중치, 같은 관측(t ≤ 0.2 동안 센서 9개 × 6시각, 양 끝 값)을 씁니다. 차이는 손실 하나입니다. 회색은 관측 오차 MSE_u만, 자홍색 PINN은 여기에 영역 전체의 잔차 MSE_f를 더했습니다. 지금은 마지막 관측 시각 t = 0.2이고, 두 모델 모두 관측점(청록)을 지납니다.
+
+[click] 물리 시간 t = 0.5. 정답(초록 점선)은 완전히 평평합니다. 질문: 예측한 운동이 줄을 반대편까지 데려갈까요? PINN은 거의 평평하고(최대 변위 약 0.06), 관측만 맞춘 모델은 아직 0.55 높이에 머물러 있습니다.
+
+[click] t = 0.75. PINN은 반대편으로 넘어가 정답을 따라갑니다. 관측만 맞춘 모델은 관측 구간의 모양을 늘여 놓았을 뿐, 넘어가지 못합니다. 잔차가 관측이 없는 시간에도 "가속도 = 곡률"이라는 규칙을 강제하기 때문입니다. 두 모델은 손실이 다르므로 같은 척도, 즉 정확해와의 상대 L² 오차로 비교합니다: PINN 0.075, 관측만 0.79 (t > 0.2에서는 0.09 대 0.98).
+
+[click] 학습 곡선. 가로축은 학습 스텝(옵티마이저 반복)이고 물리 시간이 아닙니다. 관측만 맞춘 모델은 관측 손실이 10⁻⁶까지 내려가도 정확해와의 오차는 0.8에 머뭅니다. 관측을 잘 맞추는 것과 운동을 맞추는 것은 다른 일입니다.
+(슬라이더와 ▶는 즉석 보조 기능이며, 클릭하면 위의 프리셋으로 돌아갑니다.)
+
 한계와 다음 장으로의 다리: 저자들은 연속시간 모델이 영역 전체에 collocation point를 많이 깔아야 하고, 고차원에서는 그 수가 급격히 늘어 병목이 될 수 있다고 씁니다. 그래서 다음 장의 이산시간 모델을 제안합니다.
 -->
 
@@ -636,6 +665,28 @@ clicks: 3
 -->
 
 ---
+section: II · Fourier Neural Operator · trained demo
+clicks: 3
+---
+
+# Can one trained network answer a new initial condition?
+
+<FnoBurgersDemo :step="$clicks" />
+
+<Src :badge="['computed', 'trained here']">viscous Burgers u<sub>t</sub> + u u<sub>x</sub> = 0.01 u<sub>xx</sub>, periodic, T = 0.5 · u₀ ~ GRF of Li et al. · 1000 train / 200 test pairs, pseudo-spectral reference, 128 points · FNO 140k vs CNN 105k params, same loss · experiments/fno_burgers.py</Src>
+
+<!--
+직접 학습시킨 FNO입니다. 점성 Burgers 방정식, 주기 경계, ν = 0.01. 학습한 사상은 초기장 u₀에서 고정된 물리 시각 T = 0.5의 장 전체로 가는 연산자 𝒢_T 하나입니다. 그래서 시간 슬라이더는 없습니다. 모델은 그 사이 시각을 예측하지 않습니다. 기준해는 스펙트럴 solver로 구했고, 훈련 쌍 1000개, 시험 쌍 200개입니다. 비교 대상은 비슷한 크기의 평범한 CNN입니다(입력·출력·데이터·손실이 같고, 각 층이 가까운 격자점만 섞는다는 점만 다릅니다).
+지금 보이는 입력은 훈련에 쓰지 않은 시험 장입니다. 초록 점선이 solver, 자홍이 FNO, 회색이 CNN. 가중치는 고정이고 순전파 한 번으로 장 전체가 나옵니다. 가운데 급한 앞면(shock에 가까운 구배)도 FNO는 따라갑니다.
+
+[click] 시험 집합에서 FNO 오차가 상위 10%인 경우입니다. 그래도 상대 L² 0.004, CNN은 0.27입니다.
+
+[click] 훈련 분포 밖의 모양, 순수한 sine 파형입니다. 훈련에서 본 적 없는 종류의 입력인데도 FNO 오차는 0.0007입니다. (오른쪽 칩으로 다른 입력도 바로 바꿔 볼 수 있습니다. 점선 칩이 분포 밖 모양입니다.)
+
+[click] 학습 곡선. 가로축은 학습 스텝이고 물리 시간이 아닙니다. 같은 손실, 같은 스텝 수에서 시험 오차는 FNO 0.0026, CNN 0.17입니다. CNN은 훈련 데이터에서도 0.13이라 외우기 문제가 아니라, 국소 층만으로는 이 크기에서 연산자를 표현하기 어렵다는 쪽입니다. "연산자를 배운다"는 것은 새 초기조건마다 다시 학습하지 않고 같은 가중치로 답한다는 뜻입니다.
+-->
+
+---
 section: II · MeshGraphNet
 clicks: 5
 ---
@@ -689,6 +740,29 @@ Fig. 1은 천과 구가 접촉하는 SphereDynamic입니다. 검은 간선은 �
 
 [click] 세 방법을 묶는 질문: 막대의 왼쪽만 다시 데우면 어디에 새 정보를 넣을까요? 단일 문제 PINN에서는 초기조건 손실에 새 측정값이 들어갑니다. DeepONet과 FNO에서는 새 초기 온도장이 학습된 연산자의 입력입니다. 메시 모델에서는 노드 온도를 새 값으로 시작해 한 스텝씩 갱신합니다. 이 차이가 Part III에서 여러 소자 설계를 같은 모델로 평가할 수 있는지 묻는 출발점입니다.
 전환: "초기 온도를 바꿀 때마다 같은 연산자를 다시 쓸 수 있었습니다. 광소자의 구조를 바꿀 때마다 전기장을 구하는 일에도 이 아이디어를 쓸 수 있을까요?"
+-->
+
+---
+section: II · MeshGraphNet · trained demo
+clicks: 3
+---
+
+# How do local updates become a trajectory?
+
+<MgnWaveDemo :step="$clicks" />
+
+<Src :badge="['computed', 'trained here']">u<sub>tt</sub> = ∇²u · 847-node mesh · P1 FEM reference · 48 train trajectories · 12k steps · experiments/mgn_wave.py</Src>
+
+<!--
+직접 학습시킨 작은 MeshGraphNet입니다. CylinderFlow 대신 같은 모양의 더 작은 계를 골랐습니다. 원기둥(고정된 기둥)이 박힌 막 위의 파동 u_tt = ∇²u이고, 847개 노드의 비정형 삼각형 메시 위에서 유한요소 solver로 기준해를 만들었습니다. 모델은 앞 장의 encode → process ×6 → decode 구조로, 노드마다 한 스텝 Δt = 0.02 동안의 가속도를 예측하고 이를 더해 다음 상태를 만듭니다. 한 모델 스텝은 solver의 4개 소스텝이라 바로 옆 이웃만으로는 답이 나오지 않습니다. 비교 모델은 한 문장으로: "같은 MLP에서 메시지 전달만 뺀 것", 즉 각 노드가 자기 상태만 보고 예측합니다. 두 모델은 같은 데이터와 같은 한 스텝 손실로 학습했습니다.
+지금은 rollout step n = 1, 참 상태에서 한 스텝만 예측한 결과입니다. 세 그림이 거의 같아 보입니다. 오차는 MeshGraphNet 3.7×10⁻⁴, 메시지 없는 모델 2.7×10⁻³으로 10배 차이지만 눈으로는 구별이 안 됩니다.
+
+[click] n = 25. 이제 모델은 자기 예측을 25번 다시 입력으로 받았습니다. MeshGraphNet은 펄스가 퍼지고 원기둥에 부딪히는 모습을 따라갑니다. 메시지가 없는 모델은 이웃의 값을 모르니 파동을 옆으로 전달하지 못하고, 처음 자리에서 고리 모양으로 남아 있습니다.
+
+[click] n = 100, 물리 시간 t = 2.1. 벽과 원기둥에서 여러 번 반사된 무늬를 MeshGraphNet은 대체로 따라가고(RMSE 0.024, 파동 자체의 RMS는 0.062), 메시지 없는 모델의 오차는 파동 자체의 크기와 같아집니다(0.066). 아래 그래프의 가로축은 rollout step, 즉 물리 시간입니다. 국소 갱신이 궤적이 되려면 이웃에게서 정보를 받아야 하고, 작은 한 스텝 오차도 쌓여 가므로 MeshGraphNet의 오차도 처음 25스텝 동안 커집니다.
+
+[click] 학습 곡선. 가로축은 학습 스텝입니다. 같은 손실에서 메시지 없는 모델은 4×10⁻³에서 멈추고, MeshGraphNet은 4×10⁻⁴까지 내려갑니다.
+(슬라이더와 ▶로 rollout을 직접 돌려 볼 수 있습니다. 학습 때 입력에 작은 잡음을 넣어 rollout을 안정시키는 원 논문의 방법을 따랐습니다.)
 -->
 
 ---

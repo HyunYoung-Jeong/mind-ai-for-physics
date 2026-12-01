@@ -207,26 +207,26 @@ section: II · Continuous-time PINN · trained demo
 clicks: 3
 ---
 
-# What does the residual add between observations?
+# What does the residual add after the initial condition?
 
-<PinnStringDemo :step="$clicks" />
+<PinnBurgersDemo :step="$clicks" />
 
-<div v-if="$clicks === 1" class="qframe pq">The string is flat. Does the predicted motion carry it through to the other side?</div>
+<div v-if="$clicks === 1" class="qframe pq">Only u(0, x) was given. Does the predicted front keep steepening?</div>
 
-<Src :badge="['computed', 'trained here']">u<sub>tt</sub> = u<sub>xx</sub>, ends fixed, u(0, x) = sin πx + 0.3 sin 3πx, at rest · same tanh MLP 2-64-64-64-64-1, same seed, same 54 sensor values (t ≤ 0.2) + end values · 20k Adam steps · experiments/pinn_string.py</Src>
+<Src :badge="['computed', 'trained here']">u<sub>t</sub> + u u<sub>x</sub> = 0.01 u<sub>xx</sub> · data = IC only (u₀ at 128 pts), periodic BC built in · same MLP and seed · 30k steps · experiments/pinn_burgers.py</Src>
 
 <style>
-.pq { position: absolute; left: 648px; top: 368px; width: 292px; font-size: 15px; text-align: left; }
+.pq { position: absolute; left: 648px; top: 384px; width: 292px; font-size: 15px; text-align: left; }
 </style>
 
 <!--
-직접 학습시킨 작은 실험입니다. 양 끝을 고정한 줄을 두 모드가 섞인 모양으로 당겼다가 가만히 놓습니다. 파동방정식 u_tt = u_xx를 따르고, t = 0.5에 처음 평평해진 뒤 t = 1에 정확히 뒤집힙니다. 두 모델은 같은 tanh MLP, 같은 초기 가중치, 같은 관측(t ≤ 0.2 동안 센서 9개 × 6시각, 양 끝 값)을 씁니다. 차이는 손실 하나입니다. 회색은 관측 오차 MSE_u만, 자홍색 PINN은 여기에 영역 전체의 잔차 MSE_f를 더했습니다. 지금은 마지막 관측 시각 t = 0.2이고, 두 모델 모두 관측점(청록)을 지납니다.
+직접 학습시킨 작은 실험입니다. 4b에서 본 원 논문과 같은 점성 Burgers 방정식이고, 뒤의 FNO 데모와 같은 설정(ν = 0.01, 주기 경계, T = 0.5)과 같은 초기장을 씁니다. 원 논문의 continuous-time 설정처럼 데이터는 초기·경계값뿐입니다. 초기장 128점을 주고, 주기 경계조건은 두 모델의 입력(sin 2πx, cos 2πx)에 내장했습니다. 두 모델은 같은 tanh MLP, 같은 초기 가중치를 씁니다. 차이는 손실 하나입니다. 회색은 초기조건 오차 MSE_u만, 자홍색 PINN은 여기에 영역 전체의 잔차 MSE_f(u_t + u u_x − ν u_xx)를 더했습니다. 지금은 t = 0이고, 두 모델 모두 초기장(청록 점)을 지납니다.
 
-[click] 물리 시간 t = 0.5. 정답(초록 점선)은 완전히 평평합니다. 질문: 예측한 운동이 줄을 반대편까지 데려갈까요? PINN은 거의 평평하고(최대 변위 약 0.06), 관측만 맞춘 모델은 아직 0.55 높이에 머물러 있습니다.
+[click] t = 0.25. 질문: 주어진 것은 u(0, x)뿐입니다. 예측한 앞면이 계속 가파라질까요? 정답(초록 점선)에서 앞면의 최대 기울기는 처음 14에서 75로 커집니다. PINN도 75로 따라갑니다. 초기조건만 맞춘 모델은 14 그대로, 초기장을 거의 얼려 둡니다. t > 0에 대해서는 아무 정보도 없으니 당연합니다. 시간에 따른 변화는 전부 잔차에서 옵니다.
 
-[click] t = 0.75. PINN은 반대편으로 넘어가 정답을 따라갑니다. 관측만 맞춘 모델은 관측 구간의 모양을 늘여 놓았을 뿐, 넘어가지 못합니다. 잔차가 관측이 없는 시간에도 "가속도 = 곡률"이라는 규칙을 강제하기 때문입니다. 두 모델은 손실이 다르므로 같은 척도, 즉 정확해와의 상대 L² 오차로 비교합니다: PINN 0.075, 관측만 0.79 (t > 0.2에서는 0.09 대 0.98).
+[click] t = T = 0.5, FNO 데모의 출력 시각입니다. 상대 L² 오차는 PINN 0.0009, 초기조건만 맞춘 모델은 1.7입니다(실제 장은 감쇠하는데 처음 진폭을 그대로 유지하므로 1을 넘습니다). 손실이 서로 다르므로 같은 척도, 즉 기준 solver와의 상대 L² 오차로 비교합니다. 이 초기장은 FNO 데모에서 다시 나옵니다. PINN은 이 한 초기장을 풀려고 3만 스텝을 학습했고, 초기장이 바뀌면 다시 학습해야 합니다.
 
-[click] 학습 곡선. 가로축은 학습 스텝(옵티마이저 반복)이고 물리 시간이 아닙니다. 관측만 맞춘 모델은 관측 손실이 10⁻⁶까지 내려가도 정확해와의 오차는 0.8에 머뭅니다. 관측을 잘 맞추는 것과 운동을 맞추는 것은 다른 일입니다.
+[click] 학습 곡선. 가로축은 학습 스텝(옵티마이저 반복)이고 물리 시간이 아닙니다. 초기조건만 맞춘 모델은 초기 손실을 거의 0으로 줄여도 기준해와의 오차는 0.76에 머뭅니다.
 (슬라이더와 ▶는 즉석 보조 기능이며, 클릭하면 위의 프리셋으로 돌아갑니다.)
 
 한계와 다음 장으로의 다리: 저자들은 연속시간 모델이 영역 전체에 collocation point를 많이 깔아야 하고, 고차원에서는 그 수가 급격히 늘어 병목이 될 수 있다고 씁니다. 그래서 다음 장의 이산시간 모델을 제안합니다.
@@ -673,17 +673,18 @@ clicks: 3
 
 <FnoBurgersDemo :step="$clicks" />
 
-<Src :badge="['computed', 'trained here']">viscous Burgers u<sub>t</sub> + u u<sub>x</sub> = 0.01 u<sub>xx</sub>, periodic, T = 0.5 · u₀ ~ GRF of Li et al. · 1000 train / 200 test pairs, pseudo-spectral reference, 128 points · FNO 140k vs CNN 105k params, same loss · experiments/fno_burgers.py</Src>
+<Src :badge="['computed', 'trained here']">u<sub>t</sub> + u u<sub>x</sub> = 0.01 u<sub>xx</sub>, periodic · u₀ ↦ u(t, ·) at t = 0.01 … 0.5 (50 output channels, one pass) · 1000 train / 200 test · FNO 146k vs CNN 107k params, same loss · experiments/fno_burgers.py</Src>
 
 <!--
-직접 학습시킨 FNO입니다. 점성 Burgers 방정식, 주기 경계, ν = 0.01. 학습한 사상은 초기장 u₀에서 고정된 물리 시각 T = 0.5의 장 전체로 가는 연산자 𝒢_T 하나입니다. 그래서 시간 슬라이더는 없습니다. 모델은 그 사이 시각을 예측하지 않습니다. 기준해는 스펙트럴 solver로 구했고, 훈련 쌍 1000개, 시험 쌍 200개입니다. 비교 대상은 비슷한 크기의 평범한 CNN입니다(입력·출력·데이터·손실이 같고, 각 층이 가까운 격자점만 섞는다는 점만 다릅니다).
-지금 보이는 입력은 훈련에 쓰지 않은 시험 장입니다. 초록 점선이 solver, 자홍이 FNO, 회색이 CNN. 가중치는 고정이고 순전파 한 번으로 장 전체가 나옵니다. 가운데 급한 앞면(shock에 가까운 구배)도 FNO는 따라갑니다.
+직접 학습시킨 FNO입니다. 점성 Burgers 방정식, 주기 경계, ν = 0.01. 학습한 연산자는 초기장 u₀에서 t = 0.01, 0.02, …, 0.5의 장 50개로 가는 사상이고, 순전파 한 번에 50개 시각이 모두 나옵니다(출력 채널 50개). 그래서 시간 슬라이더는 모델이 실제로 예측한 시각만 지나갑니다. 사이를 보간하지 않습니다. 기준해는 스펙트럴 solver로 구했고, 훈련 쌍 1000개, 시험 쌍 200개입니다. 비교 대상은 비슷한 크기의 평범한 CNN입니다(입력·출력·데이터·손실이 같고, 각 층이 가까운 격자점만 섞는다는 점만 다릅니다).
+지금 보이는 입력은 훈련에 쓰지 않은 시험 장이고, PINN 데모와 같은 초기장입니다. 초록 점선이 solver, 자홍이 FNO, 회색이 CNN, 지금은 t = T = 0.5입니다. 가중치는 고정이고 순전파 한 번으로 50개 장이 나옵니다. 이 장은 시험 집합에서 FNO 오차가 큰 편(상위 7%)인데도 T에서 0.008입니다. 같은 장에서 PINN은 0.0009로 더 정확했지만, 그 한 장을 위해 3만 스텝을 학습했고 초기장이 바뀌면 다시 학습해야 합니다. FNO는 다시 학습하지 않고 답합니다.
+(▶를 누르면 50개 예측을 영상처럼 재생합니다. 처음에는 CNN도 거의 맞다가 시간이 지날수록 벌어지는 것이 보입니다. t = 0.01에서는 두 모델 모두 오차 약 0.006이고, T에서는 CNN이 0.11입니다. 짧은 시간에는 이웃 격자점만 보면 되지만, 시간이 길어질수록 멀리서 오는 정보가 필요하기 때문입니다.)
 
-[click] 시험 집합에서 FNO 오차가 상위 10%인 경우입니다. 그래도 상대 L² 0.004, CNN은 0.27입니다.
+[click] 다른 시험 장입니다. FNO 0.011, CNN 0.27.
 
-[click] 훈련 분포 밖의 모양, 순수한 sine 파형입니다. 훈련에서 본 적 없는 종류의 입력인데도 FNO 오차는 0.0007입니다. (오른쪽 칩으로 다른 입력도 바로 바꿔 볼 수 있습니다. 점선 칩이 분포 밖 모양입니다.)
+[click] 훈련 분포 밖의 모양, 순수한 sine 파형입니다. 훈련에서 본 적 없는 종류의 입력인데도 FNO 오차는 T에서 0.002입니다. (오른쪽 칩으로 다른 입력도 바로 바꿔 볼 수 있습니다. 점선 칩이 분포 밖 모양입니다.)
 
-[click] 학습 곡선. 가로축은 학습 스텝이고 물리 시간이 아닙니다. 같은 손실, 같은 스텝 수에서 시험 오차는 FNO 0.0026, CNN 0.17입니다. CNN은 훈련 데이터에서도 0.13이라 외우기 문제가 아니라, 국소 층만으로는 이 크기에서 연산자를 표현하기 어렵다는 쪽입니다. "연산자를 배운다"는 것은 새 초기조건마다 다시 학습하지 않고 같은 가중치로 답한다는 뜻입니다.
+[click] 학습 곡선. 가로축은 학습 스텝이고 물리 시간이 아닙니다. 같은 손실, 같은 스텝 수에서 시험 오차(50개 시각 평균)는 FNO 0.005, CNN 0.06이고, T에서는 0.006 대 0.15입니다. CNN은 훈련 데이터에서도 0.058이라 외우기 문제가 아니라, 국소 층만으로는 이 크기에서 연산자를 표현하기 어렵다는 쪽입니다. "연산자를 배운다"는 것은 새 초기조건마다 다시 학습하지 않고 같은 가중치로 답한다는 뜻입니다.
 -->
 
 ---

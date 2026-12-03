@@ -14,12 +14,14 @@ const props = defineProps<{ src: string, alt: string, boxes?: Box[], covers?: Co
 const { $clicks } = useSlideContext()
 const s = computed(() => props.step ?? $clicks.value)
 const active = computed(() => (props.boxes ?? []).filter(b => [b.at].flat().includes(s.value)))
+// public/ paths in a prop skip Vite's base rewrite, so prefix BASE_URL (/mind-ai-for-physics/ on Pages)
+const url = computed(() => props.src.startsWith('/') ? import.meta.env.BASE_URL + props.src.slice(1) : props.src)
 const uid = Math.random().toString(36).slice(2, 8)
 </script>
 
 <template>
   <div class="ff" :style="{ aspectRatio: String(aspect) }">
-    <img :src="src" :alt="alt">
+    <img :src="url" :alt="alt">
     <svg class="ov" viewBox="0 0 100 100" preserveAspectRatio="none">
       <defs>
         <mask :id="`m${uid}`">

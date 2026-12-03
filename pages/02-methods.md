@@ -31,7 +31,9 @@ section: II · Continuous-time PINN
 clicks: 1
 ---
 
-# What problem does a PINN solve?
+# Continuous-Time PINN
+
+<p class="subtitle">What Problem Does a PINN Solve?</p>
 
 <div class="grid grid-cols-[minmax(0,1fr)_400px] gap-6">
 <div class="lcol">
@@ -94,7 +96,9 @@ section: II · Continuous-time PINN
 clicks: 3
 ---
 
-# Where does the physics enter?
+# Continuous-Time PINN
+
+<p class="subtitle">Where Does the Physics Enter?</p>
 
 <div class="grid grid-cols-[minmax(0,1fr)_400px] gap-6">
 <div class="lcol">
@@ -157,7 +161,9 @@ section: II · Continuous-time PINN · in the paper
 clicks: 3
 ---
 
-# What did the paper actually test?
+# Continuous-Time PINN
+
+<p class="subtitle">What Did the Paper Actually Test?</p>
 
 <div class="grid grid-cols-2 gap-6">
 <div>
@@ -207,7 +213,9 @@ section: II · Continuous-time PINN · trained demo
 clicks: 3
 ---
 
-# What does the residual add after the initial condition?
+# Continuous-Time PINN
+
+<p class="subtitle">What Does the Residual Add After the Initial Condition?</p>
 
 <PinnBurgersDemo :step="$clicks" />
 
@@ -237,7 +245,9 @@ section: II · Discrete-time PINN
 clicks: 5
 ---
 
-# How can one snapshot supervise a step?
+# Discrete-Time PINN
+
+<p class="subtitle">How Can One Snapshot Supervise a Step?</p>
 
 <div class="grid grid-cols-[430px_1fr] gap-6">
 <div>
@@ -291,7 +301,9 @@ section: II · Parametric PDEs
 clicks: 4
 ---
 
-# What maps one temperature curve to another?
+# Solution Operator
+
+<p class="subtitle">From an Initial Temperature Profile to a Final Temperature Profile</p>
 
 <div class="grid grid-cols-[590px_1fr] gap-6">
 <div>
@@ -346,7 +358,9 @@ section: II · Operator notation
 clicks: 5
 ---
 
-# What exactly are 𝒜, 𝒰 and 𝒢†?
+# Notation
+
+<p class="subtitle">What Exactly Are 𝒜, 𝒰 and 𝒢†?</p>
 
 <div class="grid grid-cols-[500px_1fr] gap-6">
 <div>
@@ -402,7 +416,9 @@ section: II · Operator learning
 clicks: 1
 ---
 
-# Can we learn the map from pairs of curves?
+# Neural Operators
+
+<p class="subtitle">Operator Learning · Can We Learn the Map from Pairs of Curves?</p>
 
 <div class="grid grid-cols-[590px_1fr] gap-6">
 <div>
@@ -440,7 +456,9 @@ section: II · Neural operator
 clicks: 3
 ---
 
-# Can one network predict a curve it never saw?
+# Neural Operators
+
+<p class="subtitle">Can One Network Predict a Curve It Never Saw?</p>
 
 <div class="grid grid-cols-[590px_1fr] gap-6">
 <div>
@@ -479,7 +497,9 @@ section: II · Neural operators
 clicks: 5
 ---
 
-# One architecture, many kernels
+# Neural Operators
+
+<p class="subtitle">One Architecture, Many Kernels</p>
 
 <div class="grid grid-cols-[360px_1fr] gap-6">
 <FigFocus src="/figures/part-ii/kovachki_fig2_neural_operator.png" alt="Kovachki et al. Fig. 2: neural operator architecture and GNO, LNO, FNO layer instantiations" :aspect="1430/1417"
@@ -548,7 +568,9 @@ section: II · DeepONet
 clicks: 4
 ---
 
-# What changes when we heat a different spot?
+# DeepONet
+
+<p class="subtitle">What Changes When We Heat a Different Spot?</p>
 
 <div class="grid grid-cols-[470px_1fr] gap-5">
 <div>
@@ -596,7 +618,9 @@ clicks: 4
 section: II · Fourier Neural Operator
 ---
 
-# What does an FNO map, end to end?
+# FNO
+
+<p class="subtitle">What Does an FNO Map, End to End?</p>
 
 <div class="fnofigA"><FigFocus src="/figures/part-ii/fno_fig2.png" alt="Li et al. Fig. 2: FNO architecture and the inside of one Fourier layer" :aspect="1620/616" :step="0"
   :boxes="[{ x: 0, y: 14, w: 100, h: 22, at: 0, label: '(a) lift P → Fourier layers → project Q', below: true }]" /></div>
@@ -625,7 +649,9 @@ section: II · Fourier Neural Operator
 clicks: 3
 ---
 
-# How does one layer mix information across a field?
+# FNO
+
+<p class="subtitle">How Does One Layer Mix Information Across a Field?</p>
 
 <div class="fnofig"><FigFocus src="/figures/part-ii/fno_fig2.png" alt="Li et al. Fig. 2: FNO architecture and the inside of one Fourier layer" :aspect="1620/616" :step="$clicks + 1"
   :boxes="[
@@ -669,7 +695,9 @@ section: II · Fourier Neural Operator · trained demo
 clicks: 3
 ---
 
-# Can one trained network answer a new initial condition?
+# FNO
+
+<p class="subtitle">Can One Trained Network Answer a New Initial Condition?</p>
 
 <FnoBurgersDemo :step="$clicks" />
 
@@ -692,7 +720,9 @@ section: II · MeshGraphNet
 clicks: 5
 ---
 
-# What can one mesh node learn from its neighbors?
+# MeshGraphNet
+
+<p class="subtitle">What Can One Mesh Node Learn from Its Neighbors?</p>
 
 <div class="grid grid-cols-[470px_1fr] gap-5 items-start">
 <FigFocus src="/figures/part-ii/meshgraphnets_fig1.png" alt="Pfaff et al. Fig. 1: graph encoding, message passing, decoding and rollout on SphereDynamic" :aspect="1620/816"
@@ -748,7 +778,9 @@ section: II · MeshGraphNet · trained demo
 clicks: 3
 ---
 
-# How do local updates become a trajectory?
+# MeshGraphNet
+
+<p class="subtitle">How Do Local Updates Become a Trajectory?</p>
 
 <MgnWaveDemo :step="$clicks" />
 
@@ -770,7 +802,9 @@ clicks: 3
 section: II · Try it yourself
 ---
 
-# NVIDIA PhysicsNeMo: where can you run these models?
+# NVIDIA PhysicsNeMo
+
+<p class="subtitle">Ready-to-Run SciML Examples</p>
 
 <div class="pn-sub">An open-source PyTorch framework from NVIDIA with model implementations and training examples.</div>
 

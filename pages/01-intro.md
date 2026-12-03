@@ -1,8 +1,10 @@
 ---
 layout: section
-heading: "I. Introduction: Why AI for Physics?"
+heading: "I. Introduction"
 band: navy
 ---
+
+<div class="sec-subtitle">Why AI for Physics?</div>
 
 <div class="sec-q">Can AI go beyond solving physical equations<br>and actually learn the <span class="c-focus">principles</span> of physics?</div>
 
@@ -22,7 +24,9 @@ section: Introduction
 clicks: 2
 ---
 
-# Different physics, shared mathematics
+# Shared Mathematics
+
+<p class="subtitle">Different Physics, Shared Mathematics</p>
 
 <div class="qframe mb-3">Injected holes, a drop of dye, a hot spot on a plate: which term do their equations share?</div>
 
@@ -57,7 +61,9 @@ section: Introduction
 clicks: 2
 ---
 
-# One equation, many worlds
+# Diffusion
+
+<p class="subtitle">Four systems starting from the same initial state</p>
 
 <TermPanels :kinds="['diff', 'rea', 'adv', 'src']" :presets="[0, 0.3, 0.3]" controls :size="160"
   :mass="$clicks >= 2" :centers="$clicks >= 2" />
@@ -86,7 +92,9 @@ section: Introduction
 clicks: 2
 ---
 
-# What changes when we add a term?
+# Advection and Decay
+
+<p class="subtitle">What Changes When We Add a Term?</p>
 
 <div class="eq1c">Added to the left case: <Tex e="\htmlClass{add}{-\lambda u}" /></div>
 
@@ -131,7 +139,9 @@ section: Introduction
 clicks: 1
 ---
 
-# Can one model reuse what it learned?
+# Learning Across Systems
+
+<p class="subtitle">Can One Model Reuse What It Learned?</p>
 
 <ReuseRows />
 
@@ -159,7 +169,9 @@ section: Introduction
 clicks: 4
 ---
 
-# Why is simulation the bottleneck?
+# Simulation Cost
+
+<p class="subtitle">Why Is Simulation Expensive?</p>
 
 <div class="flow">
   <template v-for="(b, i) in ['Physical system', 'Governing equations', 'Discretization', 'Numerical solver', 'Physical fields', 'Design / optimization']" :key="b">
@@ -232,7 +244,9 @@ section: Introduction
 clicks: 1
 ---
 
-# When does a surrogate pay off?
+# Surrogate Models
+
+<p class="subtitle">When Does a Surrogate Pay Off?</p>
 
 <div class="recap">Every design change → mesh and <b>solve again</b>. A surrogate moves that cost up front.</div>
 
@@ -274,7 +288,9 @@ section: Introduction
 clicks: 3
 ---
 
-# Where does physics enter a model?
+# Scientific Machine Learning
+
+<p class="subtitle">What Is Scientific Machine Learning?</p>
 
 <div class="tasks">AI for Physics: <span>forward simulation</span><span>inverse problems</span><span>design optimization</span><span>experimental automation</span><span>scientific discovery</span></div>
 

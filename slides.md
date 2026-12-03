@@ -33,7 +33,7 @@ section: Introduction
 
 # <span class="ini">M</span>emory, <span class="ini">I</span>ntelligence, <span class="ini">N</span>ext-generation <span class="ini">D</span>evices
 
-<Roadmap :route="['SciML methods', 'Devices', 'Toward foundation models', 'Walrus', 'Can SciML learn physics?', 'Discover physics?']" :active="-1" />
+<Roadmap :route="['SciML methods', 'Devices', 'Foundation models', 'Walrus', 'Evidence of physics learning', 'AI & discovery']" :active="-1" />
 
 <style>
 .ini { color: var(--blue-bright); }

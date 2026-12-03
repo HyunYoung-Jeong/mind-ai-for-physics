@@ -31,7 +31,9 @@ section: IV · ResNet and Neural ODE
 clicks: 3
 ---
 
-# Is a residual network already a dynamical system?
+# Neural ODEs
+
+<p class="subtitle">From a residual update to continuous-time dynamics</p>
 
 <div class="grid grid-cols-[280px_1fr_300px] gap-4 items-start">
 <BlockDiagram kind="res" />
@@ -76,14 +78,16 @@ section: IV · Vector field vs. flow map
 clicks: 4
 ---
 
-# Learn the velocity, or learn the jump?
+# Vector Fields and Flow Maps
+
+<p class="subtitle">Learning the rate of change or the state after a time step</p>
 
 <div class="eqs13">
   <div><span class="hd">vector field learning</span> <Tex e="u(t+\Delta t)=u(t)+\int_t^{t+\Delta t}\htmlClass{tc-learned}{f_\theta}(u(s))\,ds" /></div>
   <div><span class="hd">flow map learning</span> <Tex e="\hat u(t+\Delta t)=\htmlClass{tc-learned}{\Phi_{\theta,\Delta t}}(u(t))\approx\Phi_{\Delta t}(u(t))" /></div>
 </div>
 
-<div class="mt-1"><FlowMapDemo /></div>
+<div class="mt-1" style="zoom: 0.94"><FlowMapDemo /></div>
 
 <Src badge="computed">u̇ = −λu: f(u) = −λu, Φ<sub>Δt</sub>(u) = e<sup>−λΔt</sup>u, Δt = 0.5 · both learners assumed perfect (f<sub>θ</sub> = f, Φ<sub>θ</sub> = Φ) to isolate the integrator</Src>
 
@@ -111,7 +115,9 @@ section: IV · Autoregressive rollout
 clicks: 3
 ---
 
-# Does a small one-step error give a correct long trajectory?
+# Autoregressive Rollouts
+
+<p class="subtitle">How one-step errors affect a predicted trajectory</p>
 
 <div class="grid grid-cols-[330px_1fr] gap-6 items-start">
 <div class="lc14">
@@ -153,7 +159,9 @@ section: IV · Foundation models
 clicks: 3
 ---
 
-# What would it take for one model to serve many systems?
+# Physics Foundation Models
+
+<p class="subtitle">From task-specific models to foundation models</p>
 
 <div class="grid grid-cols-[480px_1fr] gap-6 items-start">
 <table class="gen"><tbody>
@@ -208,7 +216,9 @@ section: IV · Poseidon & The Well
 clicks: 1
 ---
 
-# What does pretraining across PDEs look like in practice?
+# Poseidon and The Well
+
+<p class="subtitle">A pretrained PDE model and a shared format for simulation data</p>
 
 <div class="grid grid-cols-2 gap-6">
   <div class="card16">

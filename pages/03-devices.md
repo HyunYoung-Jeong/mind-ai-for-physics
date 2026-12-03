@@ -28,7 +28,9 @@ section: III · SciML for devices
 clicks: 4
 ---
 
-# Can we predict light in a chip without re-solving Maxwell?
+# SciML for Devices
+
+<p class="subtitle">NeurOLight · Predicting the electromagnetic field inside a photonic chip</p>
 
 <div v-if="$clicks <= 2">
   <FigFocus src="/figures/part-iii/neurolight_fig2.jpg" alt="NeurOLight Fig. 2: PDE encoder from domain, permittivity, frequency and source to masked fields and wave prior, Fourier backbone, recovered H_y" :aspect="2400/649"
@@ -118,7 +120,9 @@ section: III · Devices for SciML
 clicks: 4
 ---
 
-# Can light itself compute part of the Darcy operator?
+# Devices for SciML
+
+<p class="subtitle">The Optical Neural Engine · Computing a neural operator with light</p>
 
 <div class="darcy"><Tex e="-\nabla\!\cdot\big(\htmlClass{tc-field}{k}\,\nabla \htmlClass{tc-learned}{p}\big)=f,\quad f=1,\ \ p|_{\partial\Omega}=0" /> <span class="muted">permeability</span> <span class="c-field">k(x, y)</span> <span class="muted">↦ steady pressure</span> <span class="c-learned">p(x, y)</span> <span class="muted">· as on the FNO slide</span></div>
 
@@ -144,7 +148,7 @@ clicks: 4
   <div class="cap11">Each layer sets the phase of the light; while it propagates to the next layer, light from many points interferes. The camera reads the <b>intensity</b> at the end.</div>
 </div>
 
-<div v-else class="grid grid-cols-[400px_1fr] gap-6 items-start">
+<div v-else class="grid grid-cols-[370px_1fr] gap-6 items-start">
   <div>
     <FigFocus src="/figures/part-iii/one_fig5b.png" alt="Tang et al. Fig. 5b: Darcy diffractive kernel outputs, model vs experiment vs post-processing" :aspect="830/718"
       :covers="[{ x: 0, y: 67.5, w: 100, h: 32.5, until: 4 }]" />

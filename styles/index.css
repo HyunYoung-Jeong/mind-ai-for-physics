@@ -48,9 +48,9 @@
 }
 
 /* section label above the title (W1/5) */
-.sec-label { font-size: 11px; font-weight: 700; color: var(--blue); text-transform: uppercase; letter-spacing: .02em; margin: 6px 0 8px; }
+.sec-label { font-size: 11px; font-weight: 700; color: var(--blue); text-transform: uppercase; letter-spacing: .02em; margin: 2px 0 4px; }
 /* right-aligned aside in the title row (W1 p3 / W5 p24 style) */
-.crumbs { position: absolute; top: 60px; right: 40px; display: flex; gap: 14px; font-size: 14px; font-weight: 600; color: color-mix(in srgb, var(--blue) 45%, white); }
+.crumbs { position: absolute; top: 28px; right: 40px; display: flex; gap: 14px; font-size: 14px; font-weight: 600; color: color-mix(in srgb, var(--blue) 45%, white); }
 .crumbs .on { color: var(--blue); }
 /* page number bottom-right */
 .pg { position: absolute; right: 40px; bottom: 14px; font-size: 10px; color: var(--fg-muted); }
@@ -95,3 +95,7 @@
 
 /* the default theme dims the paragraph after an h1; the series style does not */
 .slidev-layout h1 + p { opacity: 1; }
+/* topic title + subtitle (the slide's question) share the title band; the rule moves under the subtitle */
+.slidev-layout h1:has(+ .subtitle) { border-bottom: none; margin-bottom: 0; padding-bottom: 2px; }
+.slidev-layout .subtitle { font-size: 15.5px; color: var(--fg-muted); margin: 0 -12px 12px; padding: 0 12px 8px; border-bottom: 1px solid var(--rule); line-height: 1.3; }
+.sec-subtitle { font-size: 18px; color: var(--fg-muted); margin: 22px 0 -24px; }

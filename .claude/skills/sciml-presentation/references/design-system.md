@@ -9,7 +9,7 @@ The Slidev canvas is 980 × 551 px (`canvasWidth: 980`, `aspectRatio: 16/9`). Ev
 ```
 +--------------------------------------------------------------+
 | margin 40px left/right, 28px top/bottom                      |
-| TITLE BAND      y 28–84    claim or question, ≤ 1 line       |
+| TITLE BAND      y 28–84    topic label, ≤ 1 line             |
 |--------------------------------------------------------------|
 | MAIN            y 96–500   x 40–940   (900 × 404)            |
 |   dual:  LEFT x 40–470 | gutter 40 | RIGHT x 510–940         |
@@ -56,7 +56,7 @@ Each slide uses one template. The template is chosen in the Gate 3 plan.
 
 - Sizes (canvas px): title 30, body 22, labels ≥ 16, source/protocol line 12. Never put anything the audience must read below 16.
 - Math is the same size as surrounding text. Display equations are 1.1–1.4× body. The final result in a derivation can be larger.
-- **Titles are claims or questions** ("Spectral truncation makes the layer grid-independent"), not topics ("Fourier layer").
+- **Titles are short topic labels** ("Fourier Neural Operator", "Simulation Cost"), not claims or questions. The slide's question goes in the narration or a question box (`.qframe`); its claim goes in the takeaway line. Slides that continue one topic may share a title.
 - Text budget: about 25 words of prose per slide, outside labels, math, and the source line. No bullet walls. If something is said aloud, it belongs in the notes, not on the slide.
 - Labels attach to their objects (principle 8, split-attention): directly adjacent, or with a short leader line. Labels are ≤ ~30 characters.
 - Numbers that change use `.num` (tabular numerals) and fixed decimals.

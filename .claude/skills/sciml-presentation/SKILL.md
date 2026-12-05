@@ -77,7 +77,7 @@ Follow the click-state contract in `manim-to-web.md` §2 exactly.
 
 ## Non-negotiables (summary; details in the references)
 
-1. **One question per slide, and one anchor visual that stays on screen for the whole slide.** Titles state a claim or ask the question. They are not topic labels.
+1. **One question per slide, and one anchor visual that stays on screen for the whole slide.** The question is asked in the narration or an on-slide question box, and the answer lands in the takeaway line. **Titles are short topic labels**: the concept, method, or model the slide covers (e.g. "Continuous-Time PINN", "Simulation Cost"), not questions or claims. Consecutive slides on the same topic may share a title.
 2. **Picture or phenomenon first, equation second.** Concrete before abstract. Pose the problem before the instruction.
 3. **Every symbol earns its place.** It is introduced with its reason to exist and labeled on the object itself, in its entity color.
 4. **Color is data.** One color means one thing for the whole talk. Use 4–5 colors at most per slide, and never rely on red versus green alone.

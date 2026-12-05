@@ -4,11 +4,11 @@ heading: "V. Walrus: A Cross-Domain Foundation Model"
 band: green
 ---
 
-<div class="sec-q">One model, many physical systems:<br>what does it predict, how is it built, and how well does it do?</div>
+<div class="sec-q">One model, many physical systems:<br>what does it predict, and how does it compute one step?</div>
 
 <div class="three5">
-  <div><b>The task</b><span>predict the next field from a short history, for 19 kinds of simulation</span></div>
-  <div><b>The design</b><span>patching and normalization for heterogeneous physics</span></div>
+  <div><b>The task</b><span>predict the next field from recent frames, across 19 simulation scenarios</span></div>
+  <div><b>One step</b><span>past fields → patch tokens → attention in time and space → change on the grid</span></div>
   <div><b>The results</b><span>one-step accuracy, rollout stability, transfer after fine-tuning</span></div>
 </div>
 
@@ -20,12 +20,12 @@ band: green
 </style>
 
 <!--
-Part V에서는 cross-domain physics foundation model인 Walrus를 봅니다. 무엇을 예측하는지, 서로 다른 물리를 어떻게 한 모델에 넣는지, 결과가 어떤지를 차례로 봅니다.
+Part V에서는 cross-domain physics foundation model인 Walrus를 봅니다. 무엇을 예측하는지, 한 스텝을 어떻게 계산하는지, 결과가 어떤지를 차례로 봅니다.
 -->
 
 ---
 section: V · Walrus
-clicks: 1
+clicks: 2
 ---
 
 # Walrus · A Cross-Domain Physics Foundation Model
@@ -33,182 +33,207 @@ clicks: 1
 <p class="subtitle">One prediction task across 19 simulation scenarios</p>
 
 <div class="wfigs">
-  <figure><img src="/figures/walrus-shear.png" alt="shear flow tracer"><figcaption>shear flow · tracer</figcaption></figure>
+  <figure><div class="pair17"><img src="/figures/walrus-shear.png" alt="shear flow tracer"><div class="blank17">?</div></div><figcaption>shear flow · tracer concentration</figcaption></figure>
   <figure><img src="/figures/walrus-mhd.png" alt="MHD turbulence density"><figcaption>MHD turbulence · density</figcaption></figure>
-  <figure><img src="/figures/walrus-grayscott.png" alt="Gray–Scott concentration A"><figcaption>Gray–Scott · concentration A</figcaption></figure>
-  <figure><img src="/figures/walrus-maze.png" alt="acoustic pressure in a maze"><figcaption>acoustics in a maze · pressure</figcaption></figure>
+  <figure><img src="/figures/walrus-grayscott.png" alt="Gray–Scott concentration A"><figcaption>Gray–Scott · species A</figcaption></figure>
+  <figure><div class="pair17"><img src="/figures/walrus-maze.png" alt="acoustic pressure in a maze"><div v-if="$clicks >= 1" class="blank17">?</div></div><figcaption>acoustics in a maze · pressure</figcaption></figure>
 </div>
 
-<div v-if="$clicks === 0" class="qframe mt-4">Part I asked whether one shared model could serve several systems. Here: four trajectories from <b>different equations</b>, one model asked for each future.</div>
-<div v-if="$clicks >= 1" class="task17 mt-4">
-  <div class="flow17"><span class="c-field">fields at past steps</span> → <span class="mdl17">Walrus · 1.3B parameters</span> → <span class="c-learned">fields at the next step</span></div>
-  <div class="facts17">pretrained on <b>19 continuum-dynamics scenarios</b> (astrophysics, acoustics, fluids, …) · one common task: <b>how will the spatial field change next?</b></div>
+<div v-if="$clicks === 0" class="qframe mt-4">Shear flow: the last frame is hidden, so the blank needs a <b>concentration</b> field. Part I asked whether one model could serve several systems.</div>
+<div v-if="$clicks === 1" class="qframe mt-4">Hide the last frame of the maze too: what has to go in this blank?</div>
+<div v-if="$clicks >= 2" class="task17 mt-4">
+  <div class="flow17"><span class="c-field">recent frames</span> → <span class="mdl17">Walrus · 1.3B parameters</span> → <span class="c-learned">the next spatial field</span></div>
+  <div class="facts17">Different variables, different equations, one shared task, pretrained on <b>19 continuum-dynamics scenarios</b>. One frame can hold several fields observed at one time; the colors show one of them.</div>
 </div>
 
-<Src badge="paper figure">McCabe et al. 2026 (Walrus), arXiv 2511.15684v2, App. Figs. 16, 35, 26, 22 (reference simulations) · model card: huggingface.co/polymathic-ai/walrus</Src>
+<Src badge="paper figure">McCabe et al. 2026 (Walrus), arXiv 2511.15684v2, Figs. 16, 35, 26, 22 (reference simulations), §§2–3</Src>
 
 <style>
-.wfigs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; align-items: end; }
+.wfigs { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1.6fr; gap: 14px; align-items: end; }
 .wfigs figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; }
-.wfigs img { height: 170px; width: auto; max-width: 100%; object-fit: contain; border: 1px solid var(--rule); }
-.wfigs figcaption { font-size: 14px; color: var(--fg-muted); }
+.wfigs img { height: 150px; width: auto; max-width: 100%; object-fit: contain; border: 1px solid var(--rule); }
+.wfigs figcaption { font-size: 13.5px; color: var(--fg-muted); text-align: center; }
+.pair17 { display: flex; gap: 6px; align-items: center; }
+.pair17 img { max-width: 150px; }
+.blank17 { width: 70px; height: 150px; display: grid; place-items: center; border: 2px dashed var(--c-learned); color: var(--c-learned); font-size: 30px; font-weight: 700; border-radius: 3px; }
 .task17 { display: flex; flex-direction: column; gap: 8px; }
 .flow17 { font-size: 18px; display: flex; gap: 10px; align-items: center; }
 .mdl17 { border: 1.5px solid var(--c-learned); color: var(--c-learned); border-radius: 4px; padding: 2px 10px; font-weight: 700; }
-.facts17 { font-size: 15px; }
+.facts17 { font-size: 15px; line-height: 1.5; }
 </style>
 
 <!--
-1d에서 던진 공유 모델 질문과 함께 네 참조 시뮬레이션을 보여줍니다. 전단류의 tracer(Fig. 16), MHD 난류의 밀도(Fig. 35), Gray–Scott의 농도 A(Fig. 26), 미로 속 음압(Fig. 22)입니다.
-"도입에서는 같은 초기 분포에 이류·감쇠·공급을 더해 서로 다른 미래를 보았습니다. 여기서는 서로 다른 방정식에서 얻은 네 궤적의 미래를 한 모델에 묻습니다."
+1d에서 던진 질문을 네 시뮬레이션으로 다시 꺼냅니다. 전단류에서는 흐름을 따라가는 추적 물질의 농도, MHD 난류에서는 밀도, Gray–Scott 반응확산에서는 화학종 A의 농도, 미로에서는 음압을 읽습니다. 전단류의 마지막 프레임을 가립니다. "여기서는 빈칸에 농도장을 채워야 합니다."
 
-[click] 온도장 한 장은 각 위치의 온도를, 속도장 한 장은 각 위치의 속도 성분을 담습니다. 이를 일정한 시간 간격으로 기록하면 모델이 따라갈 수 있는 궤적이 됩니다. Walrus는 천체물리·음향·유체 등 연속체 동역학 19개 시나리오로 사전학습한 13억 파라미터 모델입니다. 서로 다른 현상에서 다음 순간 공간 분포가 어떻게 달라질지를 공통 과제로 삼습니다.
+[click] "오른쪽 미로에서 마지막 장을 가리면 무엇을 채워야 할까요?"
+
+[click] "변수도 방정식도 다르지만, 네 경우 모두 최근 몇 장을 보고 다음 순간의 공간 분포를 예측할 수 있습니다. Walrus는 연속체 동역학 19개 시나리오로 이 공통 과제를 사전학습한 13억 파라미터 모델입니다. 이제 빈칸 한 장이 어떻게 계산되는지 보겠습니다." 프레임 하나에는 한 시각에 관측한 여러 물리장이 함께 들어갈 수 있고, 화면의 색은 그중 한 물리량을 나타냅니다.
 -->
 
 ---
 section: V · Walrus
-clicks: 6
+clicks: 3
 ---
 
-# Walrus · Training and Rollout
+# Walrus · From Observed Fields to the Next Frame
 
-<p class="subtitle">From Observed Frames to a Rollout</p>
+<p class="subtitle">How Does Walrus Predict One Step?</p>
 
-<WalrusRollout />
-
-<Src badge="schematic">procedural thumbnails · McCabe et al. 2026 (Walrus) Eqs. 1, 4 · k = 2 as in Mukhopadhyay et al. 2026</Src>
-
-<!--
-속도나 농도처럼 공간 전체에 걸친 장 하나를 u_n이라고 쓰겠습니다. 왼쪽 두 장, 파란 실선 테두리는 실제 시뮬레이션 프레임입니다. 오른쪽 빈칸 두 개를 모델이 채웁니다.
-
-[click] 학습할 때는 시뮬레이션에서 다음 프레임을 알고 있으니 정답은 두 실제 장의 차이 Δu = u_{n+1} − u_n입니다. 물리장마다 변화량의 크기로 정규화한 L1 손실을 씁니다.
-
-[click] 추론: 모델이 변화량을 예측하고 마지막 실제 장에 더합니다. 자주색 점선 테두리는 모델 출력입니다.
-
-[click] 다음 예측: 가장 오래된 프레임이 빠지고 방금 만든 예측이 들어갑니다. 노란 괄호가 모델의 입력입니다.
-
-[click] 질문: 두 번째 빈칸을 채울 때 실제 u_{n+1}을 보았나요? 이 답이 뒤의 실험들을 가릅니다.
-
-[click] 두 번째 빈칸이 채워집니다. 답: 아니요, 자기 예측을 봤습니다. 입력에 모자 쓴 예측이 섞여 있습니다.
-
-[click] 평가 방식은 두 가지입니다. 바로 다음 수조 실험은 첫 두 장만 실제이고 이후는 자기 예측을 다시 넣는 rollout입니다. 뒤에서 볼 feature probe 연구(Sparse Probes)는 매 시점 실제 과거 6장을 새로 넣습니다(오른쪽 step n, step n+1: 창이 한 칸씩 밀림). 그래서 그쪽 결과는 rollout 누적 오차로 설명할 수 없습니다.
-참고: Walrus 기본 이력은 2D에서 6장, 3D에서 3장입니다. 여기서 k = 2는 RTI 실험 설정입니다.
--->
-
----
-section: V · Walrus
-clicks: 2
----
-
-# Walrus · Patching and Normalization
-
-<p class="subtitle">How Does Walrus Handle Heterogeneous Physics?</p>
-
-<div class="grid grid-cols-2 gap-8">
-<div class="card19">
-  <div class="hd">Different spatial resolution → adaptive-compute patching</div>
-  <svg viewBox="0 0 420 170" width="420" height="170">
-    <g v-for="(c, j) in [{ x: 20, n: 4, s: 120, lab: 'coarse grid' }, { x: 230, n: 4, s: 150, lab: 'fine grid' }]" :key="j">
-      <rect :x="c.x" :y="150 - c.s" :width="c.s" :height="c.s" fill="#eef4f4" stroke="var(--c-field)" />
-      <g v-for="k in 32" :key="k" stroke="var(--grid)" stroke-width="0.5" opacity="0.6">
-        <line v-if="k % (j ? 1 : 2) === 0" :x1="c.x + k * c.s / 32" :x2="c.x + k * c.s / 32" :y1="150 - c.s" y2="150" />
-        <line v-if="k % (j ? 1 : 2) === 0" :x1="c.x" :x2="c.x + c.s" :y1="150 - c.s + k * c.s / 32" :y2="150 - c.s + k * c.s / 32" />
-      </g>
-      <g v-for="k in c.n - 1" :key="`p${k}`" stroke="var(--c-learned)" stroke-width="2">
-        <line :x1="c.x + k * c.s / c.n" :x2="c.x + k * c.s / c.n" :y1="150 - c.s" y2="150" />
-        <line :x1="c.x" :x2="c.x + c.s" :y1="150 - c.s + k * c.s / c.n" :y2="150 - c.s + k * c.s / c.n" />
-      </g>
-      <text :x="c.x + c.s / 2" y="166" text-anchor="middle" class="t19">{{ c.lab }}</text>
-    </g>
-  </svg>
-  <div class="tx19">Larger inputs are grouped into <b class="c-learned">larger patches</b>, so the number of tokens (and the compute) stays manageable.</div>
-</div>
-<div class="card19 layer" :style="{ opacity: $clicks >= 1 ? 1 : 0 }">
-  <div class="hd">Different variables and scales → asymmetric normalization</div>
-  <div class="sc19">
-    <div><span class="v">velocity</span><i style="width: 22%" /></div>
-    <div><span class="v">pressure</span><i style="width: 95%" /></div>
-    <div><span class="v">change Δu per step</span><i style="width: 6%" /></div>
+<div v-if="$clicks === 0" class="full18"><img src="/figures/part-v/walrus_fig1.png" alt="Walrus Figure 1: full architecture"></div>
+<div v-else>
+  <FigFocus src="/figures/part-v/walrus_fig1_path.png" alt="Walrus Figure 1, bottom path: past fields to patch tokens, temporal and spatial attention, unpatching, residual addition" :aspect="2019/597"
+    :boxes="[
+      { x: 2, y: 15, w: 42, h: 83, at: 1, label: '① past frames Uₜ → patch tokens', below: true },
+      { x: 45, y: 17, w: 39, h: 76, at: 2, label: '② attention ×L → change Δû on the grid', below: true },
+      { x: 21.5, y: 88, w: 64, h: 11, at: 3, label: '③ last frame uₜ, carried along' },
+      { x: 84, y: 30, w: 15.5, h: 56, at: 3, label: 'ûₜ₊Δₜ' },
+    ]" />
+  <div class="cap18">
+    <span v-if="$clicks === 1">The encoder turns the physical quantities in each small spatial region of each frame into one feature vector, a <b>patch token</b>. Adaptive-compute tokenization sets the compression to the input resolution, keeping tokens per frame manageable.</span>
+    <span v-else-if="$clicks === 2"><span style="color: #c8701e"><b>Temporal causal attention</b></span> and <span style="color: #2b86b8"><b>spatial parallel attention</b></span>, repeated L times, update each token; the decoder maps tokens back to the grid and restores the physical scale. Dye example: where will the concentration rise or fall, and by how much?</span>
+    <span v-else class="eq18"><Tex e="\hat u_{t+\Delta t}=\underbrace{u_t}_{\text{last frame}}+\underbrace{M_\theta(U_t)}_{\text{predicted change}}" /></span>
   </div>
-  <div class="tx19">Velocity and pressure differ in units and range, and the change per step is much smaller than the field itself. Inputs and changes are each scaled with their <b>own</b> statistics.</div>
-</div>
 </div>
 
-<div v-if="$clicks >= 2" class="more19 mt-4"><span class="muted">also:</span> 2D and 3D in one shared representation · factorized space–time attention · tensor-aware augmentation (scalar / vector / tensor under rotation, reflection) · patch jittering against rollout artifacts</div>
-
-<Src badge="schematic">after the Walrus model card (huggingface.co/polymathic-ai/walrus) and McCabe et al. 2026 · patch counts and bar lengths are illustrative</Src>
+<Src badge="paper figure">McCabe et al. 2026 (Walrus), arXiv 2511.15684v2, Fig. 1 (p. 3), Eq. (1); history 6 frames in 2D, 3 in 3D (Table 3)</Src>
 
 <style>
-.card19 { display: flex; flex-direction: column; gap: 8px; }
-.card19 .hd { font-size: 14px; font-weight: 700; color: var(--blue); }
-.t19 { font-size: 12px; fill: var(--fg-muted); }
-.tx19 { font-size: 15px; line-height: 1.5; }
-.sc19 { display: flex; flex-direction: column; gap: 10px; padding: 14px 0 10px; }
-.sc19 > div { display: grid; grid-template-columns: 150px 1fr; align-items: center; font-size: 14px; }
-.sc19 i { display: block; height: 14px; background: var(--c-field); border-radius: 2px; }
-.more19 { font-size: 14.5px; padding: 6px 12px; border: 1px solid var(--rule); border-radius: 4px; }
+.full18 { display: flex; justify-content: center; }
+.full18 img { height: 390px; width: auto; }
+.cap18 { font-size: 15px; line-height: 1.55; margin-top: 30px; min-height: 60px; }
+.eq18 { font-size: 22px; display: block; text-align: center; }
 </style>
 
 <!--
-화면에서는 두 가지 선택을 따라갑니다.
-첫째, 해상도가 큰 입력은 더 크게 묶어 토큰 수를 조절합니다(adaptive-compute patching). 그림의 격자와 패치 수는 설명용입니다.
+원 논문 Fig. 1 전체 구조입니다. 과거 프레임에서 시작한 예측 경로와 마지막 프레임을 가져오는 경로가 오른쪽 덧셈에서 만납니다.
 
-[click] 둘째, 속도와 압력처럼 단위와 변화 폭이 다른 변수는 각 장과 변화량의 스케일을 고려해 정규화합니다(asymmetric normalization). 한 스텝의 변화량은 장 자체보다 훨씬 작으므로 따로 스케일을 맞춥니다.
+[click] 아래쪽 가로 경로를 확대합니다. 과거 프레임 → 패치 토큰. 왼쪽의 포개진 장에서 마지막 시각의 장 u_t를 짚고, 묶음 전체에 U_t라고 붙입니다. 인코더는 각 프레임의 작은 공간 영역에 들어 있는 물리량을 특징 벡터 하나, 즉 패치 토큰으로 바꿉니다. Adaptive-compute tokenization은 입력 해상도에 맞춰 압축률을 조절해 프레임당 처리할 토큰 수를 관리합니다.
 
-[click] 나머지 설계는 질문이 나오면 설명합니다.
-- Different spatial dimensions → Shared representation: 2D/3D 시스템을 공통 모델로 처리
-- Spatial and temporal dependencies → Factorized space-time attention: 공간 상호작용과 시간 문맥을 효율적으로 결합
-- Tensor transformation → Tensor-aware augmentation: 회전·반사 등의 변환에서 scalar/vector/tensor 특성을 고려
-- Rollout artifacts → Patch jittering: 반복 patch 위치에서 나타나는 구조적인 오차를 완화하려는 설계
+[click] 토큰 → 격자 위의 변화량. 가운데의 주황색 Temporal Causal Attention과 파란색 Spatial Parallel Attention을 차례로 짚습니다. 두 연산을 반복해 각 토큰의 특징을 갱신하고, 디코더가 이를 원래 격자로 되돌립니다. 물리량의 스케일까지 복원한 지점, 즉 오른쪽 덧셈 바로 앞이 Δû_{t+Δt}입니다. 염료 예로 보면 "어느 위치에서 농도가 얼마나 늘거나 줄 것인가?"에 해당합니다.
+
+[click] 마지막 장 + 변화량 → 다음 장. 맨 아래의 긴 Full Residual Connection을 따라 u_t를 덧셈 기호까지 옮깁니다. 두 화살표가 만나는 순간에 식과 오른쪽의 예측 프레임을 공개합니다.
+"지금 보이는 유체의 상태는 이미 알고 있습니다. 학습할 때는 연속한 두 실제 장을 빼서 각 위치가 얼마나 변했는지 알려줍니다. 추론할 때는 Walrus가 예측한 변화량을 마지막 장에 더합니다. 가운데 두 블록은 그 변화량을 계산할 때 어디에서 정보를 가져올까요?"
+발표자 노트: 기본 입력 이력은 2D 6장, 3D 3장(Table 3). 학습 목표는 Δu_{t+Δt} = u_{t+Δt} − u_t이며, Eq. 4에서는 물리량마다 예측 오차의 L1 크기를 이력 안에서 계산한 변화량의 RMS로 나눠 평균합니다.
 -->
 
 ---
 section: V · Walrus
-clicks: 2
+clicks: 5
+---
+
+# Walrus · Temporal and Spatial Attention
+
+<p class="subtitle">What Can One Patch Learn Across Time and Space?</p>
+
+<div v-if="$clicks < 5" class="grid gap-5 items-start" :style="{ gridTemplateColumns: $clicks >= 4 ? '1fr' : '1fr 330px' }">
+  <div>
+    <WalrusAttention />
+    <div class="lg19"><span class="sw sel" /> selected patch · color = tokens the selected patch can attend to <span class="muted">(schematic reach, not learned weights)</span></div>
+    <div class="cap19">
+      <span v-if="$clicks === 0">The dye drifting right (Part I), three consecutive frames with one patch grid. Selected: the patch the blob's leading edge just reached.</span>
+      <span v-else-if="$clicks === 1"><b style="color: #c8701e">Temporal</b>: the <b>same position</b> in this and earlier frames. Clear two frames ago, darkening just now.</span>
+      <span v-else-if="$clicks === 2">Causal: select the same position one frame earlier, and the later frame stays dark.</span>
+      <span v-else-if="$clicks === 3"><b style="color: #2b86b8">Spatial</b>: <b>every patch of that frame</b>: the dense center to the left, the clear region to the right.</span>
+      <span v-else>Both, repeated ×L blocks (like message passing in MeshGraphNet). One pass through the model gives the field <b>one step</b> later.</span>
+    </div>
+  </div>
+  <FigFocus v-if="$clicks < 4" src="/figures/part-v/walrus_fig1_attention.png" alt="Walrus Figure 1, temporal and spatial attention panels" :aspect="990/595"
+    :boxes="[{ x: 0, y: 0, w: 50, h: 100, at: [1, 2] }, { x: 50, y: 0, w: 50, h: 100, at: 3 }]" />
+</div>
+<div v-else class="grid grid-cols-[440px_1fr] gap-6 items-center">
+  <img src="/figures/part-v/walrus_fig12.png" alt="Walrus Figure 12: rollout error vs number of input frames on linear advection without velocity" style="width: 440px">
+  <div class="r19">
+    <div class="qframe">Hide the velocity and give one snapshot of the blob: can you tell where it goes next? With the frame before as well?</div>
+    <div>2D linear advection, velocity left out of the input; only the history length τ changes. Avg VRMSE over steps 10–30 (lower is better):</div>
+    <div class="num19">τ = 1: <b>1.269</b> · τ = 2: <b class="c-learned">0.186</b> · τ = 6: 0.183</div>
+    <div class="muted">The displacement between two frames gives the direction and speed.</div>
+  </div>
+</div>
+
+<Src :badge="$clicks < 5 ? ['paper figure', 'schematic (frames)'] : 'paper figure'">McCabe et al. 2026 (Walrus), arXiv 2511.15684v2, Fig. 1 (attention panels), App. B.3, Fig. 10; App. E, Figs. 11–12 · frames: exact advection–diffusion field</Src>
+
+<style>
+.lg19 { font-size: 12.5px; color: var(--fg-muted); margin-top: 8px; display: flex; align-items: center; gap: 6px; }
+.sw.sel { display: inline-block; width: 12px; height: 12px; border: 2.5px solid #111; }
+.cap19 { font-size: 15px; line-height: 1.5; margin-top: 10px; min-height: 48px; }
+.r19 { display: flex; flex-direction: column; gap: 12px; font-size: 15px; line-height: 1.5; }
+.num19 { font-size: 18px; }
+</style>
+
+<!--
+1b의 오른쪽으로 흐르는 염료를 다시 씁니다. 연속한 세 프레임에 같은 패치 격자를 얹고 왼쪽부터 시간순으로 놓았습니다. 마지막 프레임에서 얼룩의 앞쪽 가장자리가 닿은 패치 하나를 테두리로 표시했습니다. 세 프레임은 참조 범위를 보여주는 모식도입니다. 오른쪽은 원 논문 Fig. 1의 두 attention 패널이고, 원 그림과 같은 주황·파랑을 시간·공간에 씁니다.
+
+[click] Temporal attention: 주황색 패널과 세 프레임의 동일한 위치를 밝힙니다. "여기는 두 프레임 전에는 맑았고 바로 전부터 짙어졌습니다. 이 위치의 토큰은 자기 시각과 그 이전의 같은 위치에서 정보를 모읍니다."
+
+[click] 선택을 가운데 프레임으로 잠시 옮기면 마지막 프레임은 어둡게 남습니다(causal).
+
+[click] Spatial attention: 마지막 프레임의 같은 패치로 돌아옵니다. 파란색 패널과 그 프레임의 모든 패치를 밝힙니다. "이제 왼쪽의 진한 중심과 오른쪽의 맑은 영역도 참조할 수 있습니다. 각 위치가 앞 단계에서 얻은 시간 정보를 같은 시각의 다른 위치와 나눕니다."
+
+[click] 두 연산을 합치면: 시간·공간 패널을 Figure 1 아래쪽의 ×L에 대응시킨 뒤 출력 프레임 한 장을 엽니다. "9장의 메시지 전달처럼 블록을 반복할 때마다 특징이 바뀝니다. 전체 모델을 한 번 통과해 얻는 예측은 한 스텝 뒤의 장입니다."
+
+[click] 왜 과거를 줄까? "유속을 가리고 이 얼룩 한 장만 주면 다음 위치를 정할 수 있을까요? 한 장 전의 위치까지 보이면요?" 논문은 2D 선형 이류에서 속도를 입력에서 생략하고, Walrus에 주는 이력 길이 τ를 바꾸었습니다. 같은 Walrus의 1장과 2장 막대를 먼저 가리킵니다. 10–30스텝 평균 VRMSE(낮을수록 정확)는 1장에서 1.269, 2장에서 0.186, 6장에서 0.183입니다. 이 문제에서는 두 관측 사이의 변위가 이동 방향과 속력의 단서를 줍니다. 가로축에서 바꾼 조건은 입력 프레임 수입니다.
+발표자 노트: 공간 패널의 Parallel은 spatial attention과 MLP가 병렬로 계산된다는 뜻입니다. 한 processor 블록 안에서는 temporal attention 다음에 spatial 처리를 수행합니다. 각 head에서는 선택한 토큰의 query와 참조할 토큰들의 key로 가중치를 구해 각 value를 가중합합니다. 시간 패널에서는 같은 위치의 이력에, 공간 패널에서는 같은 시각의 전체 격자에 이 계산을 적용합니다. 격자의 강조색은 참조 가능한 범위이며, 실제 가중치는 입력과 head에 따라 달라집니다.
+-->
+
+---
+section: V · Walrus
+clicks: 5
 ---
 
 # Walrus · Forecast Accuracy, Stability, and Transfer
 
 <p class="subtitle">How Well Does Walrus Predict, Roll Out, and Transfer?</p>
 
-<div class="grid grid-cols-3 gap-4">
-  <div class="mcard19"><b>one-step</b><span>error of the first prediction from true past frames</span></div>
-  <div class="mcard19"><b>rollout</b><span>error after feeding its own predictions back, over many steps</span></div>
-  <div class="mcard19"><b>transfer</b><span>error on new downstream tasks after fine-tuning</span></div>
+<div class="win19">
+  <template v-if="$clicks === 0">
+    <div class="fbx">u<sub>t−Δt</sub></div><div class="fbx">u<sub>t</sub></div><span class="arr">→ model →</span><div class="fbx pred">û<sub>t+Δt</sub></div>
+  </template>
+  <template v-else>
+    <div class="fbx gone">u<sub>t−Δt</sub></div><div class="fbx">u<sub>t</sub></div><div class="fbx pred">û<sub>t+Δt</sub></div><span class="arr">→ model →</span><div class="fbx blank">?</div>
+  </template>
+  <div class="leg">solid = observed · dashed = predicted · history of 2 frames shown</div>
 </div>
+<div v-if="$clicks === 1" class="qframe mt-3">Filling the next blank: who made the most recent frame in the window? Applying the same model again is an <b>autoregressive rollout</b>.</div>
 
-<div class="grid grid-cols-[440px_1fr] gap-6 mt-4 items-center">
-  <svg viewBox="0 0 440 116" width="440" height="116">
-    <g v-for="(b, i) in [{ l: 'one-step', v: 63.6 }, { l: 'T = 1–10', v: 56.2 }, { l: 'T = 10–30', v: 48.3 }]" :key="i">
-      <text x="86" :y="24 + i * 36" text-anchor="end" class="t19b">{{ b.l }}</text>
-      <rect x="94" :y="10 + i * 36" :width="b.v * 4.6" height="20" fill="var(--c-learned)" rx="2" />
-      <text :x="100 + b.v * 4.6" :y="25 + i * 36" class="t19b v">−{{ b.v }}%</text>
-    </g>
-  </svg>
-  <div class="tx19b">Downstream, fine-tuned: average error <b>reduction</b> vs. the best of MPP-AViT-L, Poseidon-L and DPOT-H. <span class="muted">(paper's comparison, its data and protocol)</span></div>
-</div>
+<table v-if="$clicks >= 2" class="t19"><tbody>
+  <tr><th>evaluation</th><th>what to read</th><th>Walrus</th></tr>
+  <tr><td>one-step</td><td>Table 1, Shear Flow: true past → the very next frame</td><td><b>0.0012</b></td></tr>
+  <tr v-if="$clicks >= 3"><td>rollout</td><td>same row: average over steps 1–20 / 21–60, fed its own predictions</td><td><b>0.0146</b> / <b>0.0810</b></td></tr>
+  <tr v-if="$clicks >= 4"><td>transfer</td><td>Fig. 4, PoolBoil-Subcooled: each model fine-tuned on new boiling data, one-step</td><td><b class="c-learned">0.0618</b> <span class="muted">vs. Poseidon-L 0.0829</span></td></tr>
+</tbody></table>
+<div v-if="$clicks === 3" class="lbl mt-2">Patch jittering shifts the patch start every step and undoes it on output, so grid-shaped errors don't pile up in long rollouts.</div>
+<div v-if="$clicks >= 5" class="qframe mt-3">So far the answer was the simulator's next frame. Now feed two frames from a real tank: when simulation and experiment grow at different rates, which will the model follow?</div>
 
-<div v-if="$clicks >= 1" class="key k19 mt-2">Reading one result: with vs. without patch jittering, long-horizon rollout stability improved on <b>17 of 19</b> pretraining datasets → patch handling affects rollouts.</div>
-<div v-if="$clicks >= 2" class="qframe mt-2">Whether the physics still holds in a laboratory needs a new test: in the next experiment, simulation and tank growth rates differ about threefold.</div>
-
-<Src badge="paper figure values">McCabe et al. 2026 (Walrus), arXiv 2511.15684v2, §5.1, Fig. 4 (bar values) · patch-jittering ablation: model card / paper</Src>
+<Src badge="paper values">McCabe et al. 2026 (Walrus), arXiv 2511.15684v2, Table 1 (p. 7), Fig. 4 and §5.1 (p. 6) · VRMSE = √(MSE / variance of the reference), lower is better</Src>
 
 <style>
-.mcard19 { border: 1.5px solid var(--key-line); border-radius: 4px; padding: 8px 12px; display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
-.mcard19 b { color: var(--blue); font-size: 16px; }
-.t19b { font-size: 13px; fill: var(--fg-muted); }
-.t19b.v { fill: var(--c-learned); font-weight: 700; }
-.tx19b { font-size: 15px; line-height: 1.5; }
-.k19 { font-size: 15.5px; }
+.win19 { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
+.fbx { width: 90px; height: 70px; display: flex; align-items: center; justify-content: center; border: 2px solid var(--c-field); border-radius: 4px; font-size: 18px; color: var(--c-field); background: #eef6f6; }
+.fbx.pred { border-style: dashed; border-color: var(--c-learned); color: var(--c-learned); background: #f9eef6; }
+.fbx.gone { opacity: 0.25; }
+.fbx.blank { border: 2px dashed var(--c-focus); color: var(--c-focus); background: #fff; font-size: 26px; font-weight: 700; }
+.arr { color: var(--fg-muted); font-size: 15px; }
+.leg { width: 100%; font-size: 12.5px; color: var(--fg-muted); }
+.t19 { width: 100%; border-collapse: collapse; font-size: 15px; margin-top: 14px; }
+.t19 th { text-align: left; color: var(--blue); border-bottom: 2px solid var(--navy); padding: 4px 8px; font-size: 13.5px; }
+.t19 td { border-bottom: 1px solid var(--rule); padding: 7px 8px; }
+.t19 td:first-child { font-weight: 700; width: 110px; }
+.t19 td:last-child { width: 230px; }
 </style>
 
 <!--
-같은 초기 장에서 출발한 참조 궤적과 모델 궤적을 비교할 때 세 가지를 구분합니다. 첫 예측의 오차, 자기 예측을 되먹인 뒤의 오차, 새 과제에 맞춰 미세조정한 결과입니다. 각각 어떤 비교에서 얻었는지 짚습니다. Walrus 논문은 사전학습 및 다운스트림 평가에서 비교한 기존 foundation model들(MPP-AViT-L, Poseidon-L, DPOT-H)에 대한 단기·장기 예측 향상을 보고합니다. 막대는 미세조정한 다운스트림 과제에서의 평균 오차 감소율입니다(한 스텝 −63.6%, T = 1–10 −56.2%, T = 10–30 −48.3%).
+18장에서 계산한 û_{t+Δt}를 점선 테두리로 가져옵니다. 과거 관측은 실선입니다.
 
-[click] 하나의 결과를 읽는 법: patch jittering을 켜고 끈 ablation에서는 사전학습 데이터셋 19개 중 17개에서 장기 예측 안정성이 개선됐습니다. 이 비교가 지지하는 주장은 패치 처리 방식이 rollout에 영향을 준다는 것입니다. (원고 메모: 16/19, MHD 포함 시 17/19로 셀 수 있어 질문이 나오면 집계 기준을 밝힙니다.)
+[click] 한 칸 밀기: 가장 오래된 프레임을 빼고 예측을 창 끝에 넣은 뒤 "이제 오른쪽 빈칸을 채울 때 가장 최근에 본 장은 누가 만들었나요?"라고 묻습니다. 답을 듣고 같은 모델을 다시 적용합니다. 이력 두 장으로 그리면 창은 (u_{t−Δt}, u_t)에서 (u_t, û_{t+Δt})로 바뀝니다. 이 동작이 autoregressive rollout입니다.
 
-[click] 실험실로 옮겨도 물리가 맞는지는 새 평가가 필요합니다.
-전환: "다음 실험에서는 학습용 시뮬레이션과 실제 실험의 성장 속도가 세 배가량 다릅니다. 어느 쪽이 나오는지 보면 전이를 직접 시험할 수 있습니다."
+[click] 한 스텝 예측: Table 1의 Shear Flow 한 행에서 Walrus의 one-step VRMSE 0.0012를 먼저 엽니다. 실제 과거를 주고 바로 다음 장을 맞힌 오차입니다.
+
+[click] 긴 rollout: 같은 행의 1–20스텝 평균 0.0146, 21–60스텝 평균 0.0810을 차례로 엽니다. 둘 다 초기 이력에서 출발해 자기 예측을 되먹인 궤적의 구간 평균입니다. Patch jittering은 스텝마다 패치 시작 위치를 옮기고 복원할 때 되돌려, 긴 rollout에 격자무늬 오차가 쌓이는 것을 줄입니다.
+
+[click] 새 과제로의 전이: Fig. 4의 PoolBoil-Subcooled 행. 각 모델을 새 비등 시뮬레이션 데이터에 미세조정한 뒤 첫 열의 한 스텝 오차를 비교합니다. 빨간 Walrus 막대는 0.0618, 파란 Poseidon-L 막대는 0.0829입니다.
+발표자 노트: VRMSE는 MSE를 참조장의 분산으로 나눈 뒤 제곱근을 취한 값이고 작을수록 기준해와 가깝습니다. Table 1은 사전학습 시나리오에서의 평가, Fig. 4는 다운스트림 미세조정 평가입니다. 이후 21장의 수조 실험은 실제 관측 두 장에서 시작해 자기 예측을 되먹이고, 24장의 Sparse Probes는 평가 시각마다 실제 과거 여섯 장을 다시 넣습니다.
+
+[click] 20장으로 넘기는 말: "지금까지 정답은 시뮬레이터가 만든 다음 장이었습니다. 이제 실제 수조에서 찍은 두 장을 넣어 봅시다. 시뮬레이션과 실험에서 혼합층이 서로 다른 속도로 자랄 때, 모델은 어느 쪽을 따라갈까요?"
 -->
 
 ---

@@ -60,9 +60,17 @@ src: ./pages/p1-mesh.md
 ---
 
 ---
-src: ./pages/04-foundation.md
+src: ./pages/p2-dynamics.md
 ---
 
 ---
-src: ./pages/prototypes.md
+src: ./pages/p2-walrus.md
+---
+
+---
+src: ./pages/p3-possible.md
+---
+
+---
+src: ./pages/p4-impossible.md
 ---

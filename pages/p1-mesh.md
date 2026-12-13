@@ -261,7 +261,7 @@ section: Part 1 · Towards Faster Simulation
     <tr><td>Physics</td><td>PDE residual</td><td>Simulation data and operator structure</td><td>Mesh connectivity and geometry</td></tr>
     <tr><td>Learning target</td><td>Single solution</td><td>Solution operator</td><td>Dynamics on a mesh</td></tr>
     <tr><td>Prediction</td><td>Coordinate query</td><td>Operator evaluation</td><td>Iterative rollout</td></tr>
-    <tr class="eqrow"><td></td><td><Tex e="\underbrace{u_\theta(t,x)}_{\mathrm{PINN}}" /></td><td><Tex e="\underbrace{\mathcal G_\theta(a)}_{\mathrm{FNO}}" /></td><td><Tex e="\underbrace{M^t\rightarrow M^{t+1}}_{\mathrm{MeshGraphNets}}" /></td></tr>
+    <tr class="eqrow"><td></td><td><Tex e="u_\theta(t,x)" /></td><td><Tex e="\mathcal G_\theta(a)" /></td><td><Tex e="M^t\rightarrow M^{t+1}" /></td></tr>
   </tbody>
 </table>
 

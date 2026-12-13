@@ -21,7 +21,10 @@ clicks: 4
   <div v-if="$clicks === 1" class="so-t">Fix one input condition → one solution <Tex e="u" />; read it at a position <Tex e="x\in D" />: the value <Tex e="u(x)" /></div>
   <div v-else-if="$clicks === 2" class="so-t">One point = one whole function: input <Tex e="\htmlClass{tc-field}{a\in\mathcal A}" /> → output <Tex e="\htmlClass{tc-physics}{u\in\mathcal U}" /></div>
   <Tex v-else-if="$clicks === 3" display e="\mathcal G^\dagger:\htmlClass{tc-field}{\mathcal A}\longrightarrow\htmlClass{tc-physics}{\mathcal U},\qquad \htmlClass{tc-field}{a}\longmapsto \htmlClass{tc-physics}{u}=\mathcal G^\dagger(\htmlClass{tc-field}{a})" />
-  <Tex v-else-if="$clicks === 4" display e="\mathcal G_T^\dagger:\underbrace{\htmlClass{tc-field}{a(\cdot)}}_{\text{Initial temperature}}\longmapsto \underbrace{\htmlClass{tc-physics}{u(T,\cdot)}}_{\text{Temperature at }T}" />
+  <div v-else-if="$clicks === 4">
+    <Tex display e="\mathcal G_T^\dagger:\htmlClass{tc-field}{a(\cdot)}\longmapsto \htmlClass{tc-physics}{u(T,\cdot)}" />
+    <div class="eqlab"><span><Tex e="\htmlClass{tc-field}{a(\cdot)}" /> Initial temperature</span><span class="sep">·</span><span><Tex e="\htmlClass{tc-physics}{u(T,\cdot)}" /> Temperature at <i>T</i></span></div>
+  </div>
 </div>
 
 <Src badge="paper figure">Li et al., PINO (arXiv 2111.03794), Fig. 3 · 2D fields illustrate function spaces; example: slide 17's heat equation</Src>
@@ -136,7 +139,10 @@ clicks: 6
     <div class="ph">Embed input functions into higher-dimensional feature spaces.</div>
   </template>
   <div v-else-if="$clicks <= 4" class="it">
-    <Tex display e="v_{\ell+1}(x)=\htmlClass{t-s}{\sigma}\left(\underbrace{\htmlClass{t-w}{W_\ell v_\ell(x)}}_{\text{Local}}+\underbrace{\htmlClass{t-k}{(\mathcal K_\ell v_\ell)(x)}}_{\text{Global}}+b_\ell(x)\right)" />
+    <div>
+      <Tex display e="v_{\ell+1}(x)=\htmlClass{t-s}{\sigma}\left(\htmlClass{t-w}{W_\ell v_\ell(x)}+\htmlClass{t-k}{(\mathcal K_\ell v_\ell)(x)}+b_\ell(x)\right)" />
+      <div class="eqlab"><span><Tex e="W_\ell v_\ell(x)" /> Local</span><span class="sep">·</span><span><Tex e="(\mathcal K_\ell v_\ell)(x)" /> Global</span></div>
+    </div>
     <ul class="paths">
       <li :class="{ on: $clicks === 2 }"><b>Local path</b> — Pointwise linear transformation</li>
       <li :class="{ on: $clicks === 3 }"><b>Global path</b> — Kernel integral operator</li>
@@ -193,7 +199,8 @@ clicks: 4
 <div v-show="$clicks >= 1" class="kio-vis" :class="{ cost: $clicks >= 3 }">
   <KernelIntegral :stage="$clicks" />
   <div v-if="$clicks >= 3" class="kio-cost">
-    <Tex display e="\underbrace{N}_{\text{Target points}}\times\underbrace{N}_{\text{Source points}}=N^2\ \Longrightarrow\ \boxed{\mathcal O(N^2)}" />
+    <Tex display e="N\times N=N^2\ \Longrightarrow\ \boxed{\mathcal O(N^2)}" />
+    <div class="eqlab">target points × source points</div>
     <table class="ptab">
       <thead><tr><th>Grid</th><th class="r">Total points</th><th class="r">Pairwise interactions</th></tr></thead>
       <tbody>
@@ -243,9 +250,13 @@ clicks: 4
   <template v-else>
     <Tex v-if="$clicks <= 3" display e="\mathcal F(\kappa_\theta*v)=\htmlClass{tc-focus}{\mathcal F(\kappa_\theta)\cdot\mathcal F(v)}" />
     <Tex v-if="$clicks <= 3" display e="\boxed{\mathcal K_\theta v=\mathcal F^{-1}\!\left[\mathcal F(\kappa_\theta)\cdot\mathcal F(v)\right]}" />
-    <Tex v-if="$clicks === 3" display e="\underbrace{\mathcal O(N^2)}_{\text{Dense kernel}}\quad\longrightarrow\quad\underbrace{\htmlClass{tc-focus}{\mathcal O(N\log N)}}_{\text{FFT-based convolution}}" />
+    <template v-if="$clicks === 3">
+      <Tex display e="\mathcal O(N^2)\quad\longrightarrow\quad\htmlClass{tc-focus}{\mathcal O(N\log N)}" />
+      <div class="eqlab"><span><Tex e="\mathcal O(N^2)" /> Dense kernel</span><span class="sep">·</span><span><Tex e="\htmlClass{tc-focus}{\mathcal O(N\log N)}" /> FFT-based convolution</span></div>
+    </template>
     <template v-if="$clicks === 4">
-      <Tex display e="\mathcal K_\theta v=\mathcal F^{-1}\Big[\underbrace{\htmlClass{tc-focus}{\mathcal F(\kappa_\theta)}}_{\text{Frequency response}}\cdot\mathcal F(v)\Big]" />
+      <Tex display e="\mathcal K_\theta v=\mathcal F^{-1}\big[\htmlClass{tc-focus}{\mathcal F(\kappa_\theta)}\cdot\mathcal F(v)\big]" />
+      <div class="eqlab"><span><Tex e="\htmlClass{tc-focus}{\mathcal F(\kappa_\theta)}" /> Frequency response</span></div>
       <div class="qframe ct-q">Why not learn the frequency response directly?</div>
     </template>
   </template>
@@ -270,7 +281,8 @@ clicks: 6
 <p class="subtitle">Fourier Layer</p>
 
 <div v-if="$clicks === 0" class="fl0">
-  <Tex display e="\mathcal K_\theta v=\mathcal F^{-1}\Big[\underbrace{\htmlClass{tc-prior}{\mathcal F(\kappa_\theta)}}_{\text{Frequency response}}\cdot\mathcal F(v)\Big]" />
+  <Tex display e="\mathcal K_\theta v=\mathcal F^{-1}\big[\htmlClass{tc-prior}{\mathcal F(\kappa_\theta)}\cdot\mathcal F(v)\big]" />
+  <div class="eqlab"><span><Tex e="\htmlClass{tc-prior}{\mathcal F(\kappa_\theta)}" /> Frequency response</span></div>
   <Tex display e="\boxed{\mathcal K_\theta v=\mathcal F^{-1}\!\left[\htmlClass{tc-learned}{R_\theta}\cdot\mathcal F(v)\right]}" />
   <div class="ph">Directly parameterize the integral kernel in Fourier space.</div>
 </div>
@@ -287,7 +299,10 @@ clicks: 6
   </div>
   <div class="fl-eq" :class="`s${$clicks}`">
     <Tex v-if="$clicks === 1" display e="\mathcal G_\theta=Q\circ\mathcal L_{L-1}\circ\cdots\circ\mathcal L_0\circ P" />
-    <Tex v-else display e="v_{\ell+1}(x)=\htmlClass{t-s}{\sigma}\Big(\underbrace{\htmlClass{t-w}{W_\ell v_\ell(x)}}_{\text{Pointwise path}}\htmlClass{t-s}{\,+\,}\underbrace{\htmlClass{t-k}{\mathcal F^{-1}\Big[R_\ell\cdot\mathcal F(v_\ell)\Big](x)}}_{\text{Spectral path}}\Big)" />
+    <template v-else>
+      <Tex display e="v_{\ell+1}(x)=\htmlClass{t-s}{\sigma}\big(\htmlClass{t-w}{W_\ell v_\ell(x)}\htmlClass{t-s}{\,+\,}\htmlClass{t-k}{\mathcal F^{-1}\big[R_\ell\cdot\mathcal F(v_\ell)\big](x)}\big)" />
+      <div class="eqlab"><span><Tex e="W_\ell v_\ell(x)" /> Pointwise path</span><span class="sep">·</span><span><Tex e="\mathcal F^{-1}[R_\ell\cdot\mathcal F(v_\ell)](x)" /> Spectral path</span></div>
+    </template>
     <div v-if="$clicks >= 3" class="fl-steps">
       <span :class="{ on: $clicks === 3 || $clicks === 6 }">1 · Spectral path <Tex e="\mathcal F\to R_\ell\to\mathcal F^{-1}" /></span>
       <span :class="{ on: $clicks === 4 }">2 · Pointwise path <Tex e="W_\ell" /></span>
@@ -358,7 +373,10 @@ clicks: 6
 <div v-if="$clicks <= 2" class="hr0">
   <Tex display e="u_t=\alpha u_{xx},\qquad u(0,x)=\htmlClass{tc-field}{a(x)},\qquad u(t,x+2\pi)=u(t,x)" />
   <Tex v-if="$clicks >= 1" display e="\partial_t\hat u(k,t)=-\alpha k^2\hat u(k,t),\qquad k\in\mathbb Z" />
-  <Tex v-if="$clicks >= 2" display e="\boxed{\hat u(k,T)=\underbrace{\htmlClass{tc-focus}{e^{-\alpha k^2T}}}_{\text{Decay factor}}\hat a(k)}" />
+  <template v-if="$clicks >= 2">
+    <Tex display e="\boxed{\hat u(k,T)=\htmlClass{tc-focus}{e^{-\alpha k^2T}}\,\hat a(k)}" />
+    <div class="eqlab"><span><Tex e="\htmlClass{tc-focus}{e^{-\alpha k^2T}}" /> Decay factor</span></div>
+  </template>
 </div>
 <template v-else>
   <div class="hr-top"><Tex e="\hat u(k,T)=\htmlClass{tc-focus}{e^{-\alpha k^2T}}\,\hat a(k)" /></div>
@@ -391,8 +409,12 @@ clicks: 4
 
 <div class="pi" :class="[`s${$clicks}`, { split: $clicks === 2 || $clicks === 3 }]">
   <div v-if="$clicks <= 3" class="pi-l">
-    <Tex display e="\mathcal G_T^\dagger(\htmlClass{t-a}{a})=\mathcal F^{-1}\Big[\underbrace{\htmlClass{t-r1}{e^{-\alpha k^2T}}}_{\text{Physical response}}\mathcal F(\htmlClass{t-a}{a})\Big]" />
-    <Tex v-if="$clicks >= 1" display e="\mathcal K_\ell v_\ell=\mathcal F^{-1}\Big[\underbrace{\htmlClass{t-r2}{R_\ell(k)}}_{\text{Learned response}}\mathcal F(\htmlClass{t-a}{v_\ell})\Big]" />
+    <Tex display e="\mathcal G_T^\dagger(\htmlClass{t-a}{a})=\mathcal F^{-1}\big[\htmlClass{t-r1}{e^{-\alpha k^2T}}\,\mathcal F(\htmlClass{t-a}{a})\big]" />
+    <div class="eqlab"><span><Tex e="\htmlClass{tc-physics}{e^{-\alpha k^2T}}" /> Physical response</span></div>
+    <template v-if="$clicks >= 1">
+      <Tex display e="\mathcal K_\ell v_\ell=\mathcal F^{-1}\big[\htmlClass{t-r2}{R_\ell(k)}\,\mathcal F(\htmlClass{t-a}{v_\ell})\big]" />
+      <div class="eqlab"><span><Tex e="\htmlClass{tc-learned}{R_\ell(k)}" /> Learned response</span></div>
+    </template>
   </div>
   <table v-if="$clicks === 2" class="ptab pi-tab">
     <thead><tr><th></th><th>Heat Equation</th><th>FNO Spectral Branch</th></tr></thead>

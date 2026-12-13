@@ -286,7 +286,10 @@ clicks: 1
 
 <div class="sb-eq">
   <Tex e="u_{xx}=f(x),\qquad x\in(0,1),\qquad u(0)=u(1)=0" />
-  <Tex e="u(x)=\underbrace{\htmlClass{lo}{\sin(2\pi x)}}_{\text{Low frequency}}+\underbrace{\htmlClass{hi}{0.1\sin(50\pi x)}}_{\text{High frequency}}" />
+  <div>
+    <Tex e="u(x)=\htmlClass{lo}{\sin(2\pi x)}+\htmlClass{hi}{0.1\sin(50\pi x)}" />
+    <div class="eqlab"><span><Tex e="\htmlClass{lo}{\sin(2\pi x)}" /> Low frequency</span><span class="sep">·</span><span><Tex e="\htmlClass{hi}{0.1\sin(50\pi x)}" /> High frequency</span></div>
+  </div>
 </div>
 
 <div class="sb-row fade" :class="{ off: $clicks < 1 }">
@@ -299,8 +302,9 @@ clicks: 1
 <Src badge="paper figure">Wang, Wang &amp; Perdikaris, CMAME 2021 (arXiv 2012.10047), §2, Eq. (2.6); Fig. 1 left and middle panels (p. 4) · plain PINN</Src>
 
 <style>
-.sb-eq { display: flex; justify-content: center; align-items: center; gap: 50px; font-size: 19px; margin: 4px 0 6px; }
+.sb-eq { display: flex; justify-content: center; align-items: flex-start; gap: 40px; font-size: 19px; margin: 4px 0 6px; }
 .sb-eq :deep(.lo) { color: #1971c2; } .sb-eq :deep(.hi) { color: #b8860b; }
+.sb-eq :deep(.katex) { white-space: nowrap; } .sb-eq .eqlab { flex-wrap: nowrap; white-space: nowrap; }
 .sb-row { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 .sb-row .col { display: flex; flex-direction: column; align-items: center; }
 .sb-row img { height: 248px; }

@@ -117,7 +117,7 @@ clicks: 1
 <div class="eqc cc-eq">
 
 $$
-\Delta t\leq\underbrace{\frac{\Delta x^2}{2d\alpha}}_{\Delta t_{\max}}
+\Delta t\leq\frac{\Delta x^2}{2d\alpha}=\Delta t_{\max}
 \qquad
 \Delta x\to\frac{\Delta x}{2}
 \quad\Rightarrow\quad

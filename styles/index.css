@@ -121,3 +121,8 @@
 /* figure caption under a paper figure */
 .figcap { font-size: 13.5px; color: var(--fg-muted); text-align: center; margin-top: 3px; }
 .figlbl { font-size: 15px; font-weight: 700; color: var(--navy); text-align: center; }
+
+/* term labels under an equation (instead of \underbrace labels, which inflate spacing) */
+.eqlab { display: flex; justify-content: center; align-items: baseline; flex-wrap: wrap; gap: 0 4px; font-size: 14px; line-height: 1.4; color: var(--fg-muted); margin: -2px 0 4px; }
+.eqlab .sep { margin: 0 10px; }
+.eqlab .katex { font-size: 1.25em; }

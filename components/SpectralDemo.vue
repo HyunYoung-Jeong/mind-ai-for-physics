@@ -105,7 +105,8 @@ const kSel = computed(() => selLive.value ?? 4)
     </div>
 
     <div v-if="mode === 'conv' && stage === 3" class="mat">
-      <Tex display :e="`\\begin{bmatrix}\\hat w_1(${kSel})\\\\\\hat w_2(${kSel})\\\\\\hat w_3(${kSel})\\end{bmatrix}=\\htmlClass{tc-learned}{\\underbrace{\\begin{bmatrix}R_{11}&R_{12}&R_{13}\\\\R_{21}&R_{22}&R_{23}\\\\R_{31}&R_{32}&R_{33}\\end{bmatrix}}_{R_\\ell(${kSel})}}\\begin{bmatrix}\\hat v_{\\ell,1}(${kSel})\\\\\\hat v_{\\ell,2}(${kSel})\\\\\\hat v_{\\ell,3}(${kSel})\\end{bmatrix}`" />
+      <Tex display :e="`\\begin{bmatrix}\\hat w_1(${kSel})\\\\\\hat w_2(${kSel})\\\\\\hat w_3(${kSel})\\end{bmatrix}=\\htmlClass{tc-learned}{\\begin{bmatrix}R_{11}&R_{12}&R_{13}\\\\R_{21}&R_{22}&R_{23}\\\\R_{31}&R_{32}&R_{33}\\end{bmatrix}}\\begin{bmatrix}\\hat v_{\\ell,1}(${kSel})\\\\\\hat v_{\\ell,2}(${kSel})\\\\\\hat v_{\\ell,3}(${kSel})\\end{bmatrix}`" />
+      <div class="eqlab"><span><Tex :e="`\\htmlClass{tc-learned}{R_\\ell(${kSel})}`" /> learnable matrix of mode k = {{ kSel }}</span></div>
       <div class="matnote">mode <b :style="{ color: MODES.find(m => m.k === kSel)?.c }">k = {{ kSel }}</b> fixed · 3 feature channels mixed · click another bar</div>
     </div>
   </div>

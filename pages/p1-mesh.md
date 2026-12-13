@@ -256,12 +256,12 @@ section: Part 1 · Towards Faster Simulation
 <table class="ptab cm-tab">
   <thead><tr><th></th><th>PINN</th><th>FNO</th><th>MeshGraphNets</th></tr></thead>
   <tbody>
+    <tr class="eqrow"><td>Model</td><td><Tex e="u_\theta(t,x)" /></td><td><Tex e="\mathcal G_\theta(a)" /></td><td><Tex e="M^t\rightarrow M^{t+1}" /></td></tr>
     <tr><td>Input</td><td>Coordinates</td><td>Input function</td><td>Mesh state</td></tr>
     <tr><td>Output</td><td>Solution value</td><td>Solution function</td><td>State derivatives and auxiliary fields</td></tr>
     <tr><td>Physics</td><td>PDE residual</td><td>Simulation data and operator structure</td><td>Mesh connectivity and geometry</td></tr>
     <tr><td>Learning target</td><td>Single solution</td><td>Solution operator</td><td>Dynamics on a mesh</td></tr>
     <tr><td>Prediction</td><td>Coordinate query</td><td>Operator evaluation</td><td>Iterative rollout</td></tr>
-    <tr class="eqrow"><td></td><td><Tex e="u_\theta(t,x)" /></td><td><Tex e="\mathcal G_\theta(a)" /></td><td><Tex e="M^t\rightarrow M^{t+1}" /></td></tr>
   </tbody>
 </table>
 
@@ -272,7 +272,7 @@ section: Part 1 · Towards Faster Simulation
 .cm-tab th { font-size: 16px; }
 .cm-tab td { padding: 7px 10px; }
 .cm-tab td:first-child, .cm-tab th:first-child { width: 150px; color: var(--navy); font-weight: 600; }
-.cm-tab tr.eqrow td { border-bottom: none; padding-top: 8px; font-size: 18px; text-align: center; }
+.cm-tab tr.eqrow td:not(:first-child) { font-size: 18px; }
 </style>
 
 ---

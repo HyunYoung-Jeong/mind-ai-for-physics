@@ -30,7 +30,7 @@ const uid = Math.random().toString(36).slice(2, 8)
         </mask>
       </defs>
       <rect v-if="active.length" x="0" y="0" width="100" height="100" fill="#fff" fill-opacity="0.72" :mask="`url(#m${uid})`" />
-      <rect v-for="(c, i) in (covers ?? []).filter(c => s < c.until)" :key="`c${i}`" :x="c.x" :y="c.y" :width="c.w" :height="c.h" fill="#eef0f3" />
+      <rect v-for="(c, i) in (covers ?? []).filter(c => s < c.until)" :key="`c${i}`" :x="c.x" :y="c.y" :width="c.w" :height="c.h" fill="#fff" />
       <rect v-for="(b, i) in active" :key="`s${i}`" :x="b.x" :y="b.y" :width="b.w" :height="b.h" fill="none"
             stroke="var(--c-focus)" stroke-width="2.5" vector-effect="non-scaling-stroke" rx="0.6" />
     </svg>

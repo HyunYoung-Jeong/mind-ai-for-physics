@@ -1,101 +1,88 @@
 <!--
-  PINN concept on the heated rod (ends held at 0) and its space–time domain.
-  step (prop, defaults to $clicks):  0 rod + initial temperature g(x), empty (t, x) domain
-                   1 one query point (t, x) → the network (drawn on the slide)
-                   2 collocation points (where the residual is evaluated) + IC / BC edges
-                   4 domain filled with the EXACT solution = the target a trained PINN must match
-  The heatmap is the exact sine-series solution (utils/heat.ts), not a trained network.
+  Continuous-time PINN on viscous Burgers: the (t, x) domain, t ∈ [0, 1] across, x ∈ [−1, 1] up.
+  The SVG uses the pixel frame of Raissi et al. Part I Fig. 1 (top panel, 1612 × 500 crop), so at step 4 the
+  paper's predicted field fades in on exactly the same axes.
+  step: 0 empty axes + IC/BC edges   1 × = 100 IC/BC data points (seeded, schematic positions)
+        2–3 + interior collocation points (schematic; the paper uses N_f = 10,000)   4 paper panel: PINN prediction
 -->
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useSlideContext } from '@slidev/client'
 import * as d3 from 'd3'
-import { bump, fromCoeffs, samples, sineCoeffs } from '../utils/heat'
 
-const props = defineProps<{ step?: number }>()
-const { $clicks } = useSlideContext()
-const s = computed(() => props.step ?? $clicks.value)
+const props = defineProps<{ step: number }>()
+const s = computed(() => props.step)
+const base = import.meta.env.BASE_URL
+const W = 1612, H = 500
+const X0 = 253, X1 = 1383, Y0 = 62, Y1 = 380           // frame of the paper panel
+const tx = d3.scaleLinear([0, 0.99], [X0, X1])
+const xy = d3.scaleLinear([1, -1], [Y0, Y1])
 
-const T_MAX = 0.06
-const g = bump(0.5, 0.09)
-const b = sineCoeffs(g, 60)
-
-const W = 400, H = 330
-const x = d3.scaleLinear([0, 1], [46, W - 14])
-const yt = d3.scaleLinear([0, T_MAX], [H - 34, 92])          // domain: t upward
-const color = (v: number) => d3.interpolateInferno(0.08 + 0.9 * Math.max(0, Math.min(1, v)))
-
-// domain heatmap, rendered once to an image (deterministic, export-safe)
-const heat = (() => {
-  if (typeof document === 'undefined') return ''
-  const nx = 120, nt = 70
-  const c = document.createElement('canvas'); c.width = nx; c.height = nt
-  const ctx = c.getContext('2d')!
-  for (let j = 0; j < nt; j++) {
-    const t = T_MAX * (1 - j / (nt - 1))
-    const u = fromCoeffs(b, t)
-    for (let i = 0; i < nx; i++) { ctx.fillStyle = color(u(i / (nx - 1))); ctx.fillRect(i, j, 1, 1) }
-  }
-  return c.toDataURL()
-})()
-
-const rod = samples(g, 60)
-const rng = d3.randomLcg(7)
-const colloc = Array.from({ length: 46 }, () => [0.04 + 0.92 * rng(), T_MAX * (0.05 + 0.92 * rng())])
-const q = [0.32, 0.028] // the query point shown at step 1: [x, t]
+const rng = d3.randomLcg(3)
+const data: [number, number][] = Array.from({ length: 100 }, (_, k) => {
+  const r = rng()
+  if (k < 50) return [0, -1 + 2 * rng()]                // initial condition, t = 0
+  return [0.03 + 0.95 * r, k % 2 ? 1 : -1]              // boundaries x = ±1
+})
+const colloc: [number, number][] = Array.from({ length: 160 }, () => [0.02 + 0.95 * rng(), -0.94 + 1.88 * rng()])
+const cross = (t: number, x: number, r = 11) => `M${tx(t) - r},${xy(x) - r}L${tx(t) + r},${xy(x) + r}M${tx(t) - r},${xy(x) + r}L${tx(t) + r},${xy(x) - r}`
 </script>
 
 <template>
-  <svg :viewBox="`0 0 ${W} ${H}`" :width="W" :height="H">
-    <!-- rod at t = 0 -->
-    <g>
-      <rect v-for="([xx, v], i) in rod" :key="i" :x="x(xx) - 3.5" y="22" width="7.6" height="26" :fill="color(v)" />
-      <rect :x="x(0) - 14" y="18" width="12" height="34" rx="2" fill="var(--c-field)" />
-      <rect :x="x(1) + 2" y="18" width="12" height="34" rx="2" fill="var(--c-field)" />
-      <text :x="x(0) - 8" y="66" text-anchor="middle" class="sm c-field">0°</text>
-      <text :x="x(1) + 8" y="66" text-anchor="middle" class="sm c-field">0°</text>
-      <text :x="x(0.5)" y="14" text-anchor="middle" class="sm muted">rod heated in the middle: g(x)</text>
-    </g>
+  <div class="pd">
+    <svg :viewBox="`0 0 ${W} ${H}`" class="layer" :style="{ opacity: s >= 4 ? 0 : 1 }">
+      <rect :x="X0" :y="Y0" :width="X1 - X0" :height="Y1 - Y0" fill="#fafbfc" stroke="var(--fg)" stroke-width="3" />
+      <g class="tk">
+        <g v-for="t in [0, 0.2, 0.4, 0.6, 0.8]" :key="`t${t}`">
+          <line :x1="tx(t)" :x2="tx(t)" :y1="Y1" :y2="Y1 + 12" stroke="var(--fg)" stroke-width="3" />
+          <text :x="tx(t)" :y="Y1 + 56" text-anchor="middle">{{ t.toFixed(1) }}</text>
+        </g>
+        <g v-for="x in [1, 0.5, 0, -0.5, -1]" :key="`x${x}`">
+          <line :x1="X0 - 12" :x2="X0" :y1="xy(x)" :y2="xy(x)" stroke="var(--fg)" stroke-width="3" />
+          <text :x="X0 - 22" :y="xy(x) + 14" text-anchor="end">{{ x.toFixed(1).replace('-', '−') }}</text>
+        </g>
+        <text :x="(X0 + X1) / 2" :y="H - 8" text-anchor="middle" class="ax">t</text>
+        <text x="40" :y="(Y0 + Y1) / 2 + 14" text-anchor="middle" class="ax">x</text>
+      </g>
 
-    <!-- domain frame -->
-    <rect :x="x(0)" :y="yt(T_MAX)" :width="x(1) - x(0)" :height="yt(0) - yt(T_MAX)" fill="none" stroke="var(--grid)" class="is-grid" />
-    <image v-if="heat" :href="heat" :x="x(0)" :y="yt(T_MAX)" :width="x(1) - x(0)" :height="yt(0) - yt(T_MAX)"
-           preserveAspectRatio="none" class="layer" :style="{ opacity: s >= 4 ? 1 : 0 }" />
-    <text :x="x(1)" :y="H - 8" text-anchor="end" class="ax">x</text>
-    <text :x="x(0) - 10" :y="yt(T_MAX) + 4" text-anchor="end" class="ax">t</text>
-    <text :x="x(0) - 8" :y="yt(0) + 4" text-anchor="end" class="sm muted">0</text>
-    <text :x="x(0)" :y="H - 8" class="sm muted">0</text>
-    <text :x="x(1) - 12" :y="H - 8" text-anchor="end" class="sm muted">1</text>
+      <!-- IC / BC edges -->
+      <line :x1="X0" :x2="X0" :y1="Y0" :y2="Y1" stroke="var(--c-physics)" stroke-width="12" />
+      <line :x1="X0" :x2="X1" :y1="Y0" :y2="Y0" stroke="var(--c-physics)" stroke-width="12" />
+      <line :x1="X0" :x2="X1" :y1="Y1" :y2="Y1" stroke="var(--c-physics)" stroke-width="12" />
+      <g v-if="s === 0" class="lab">
+        <text :x="X0 + 30" :y="(Y0 + Y1) / 2 + 16" class="c-physics">initial condition at t = 0</text>
+        <text :x="X1 - 20" :y="Y0 + 60" text-anchor="end" class="c-physics">boundary x = 1</text>
+        <text :x="X1 - 20" :y="Y1 - 30" text-anchor="end" class="c-physics">boundary x = −1</text>
+      </g>
 
-    <!-- IC / BC edges -->
-    <g class="layer" :style="{ opacity: s >= 2 ? 1 : 0 }">
-      <line :x1="x(0)" :x2="x(1)" :y1="yt(0)" :y2="yt(0)" stroke="var(--c-physics)" stroke-width="4" />
-      <line :x1="x(0)" :x2="x(0)" :y1="yt(0)" :y2="yt(T_MAX)" stroke="var(--c-physics)" stroke-width="4" />
-      <line :x1="x(1)" :x2="x(1)" :y1="yt(0)" :y2="yt(T_MAX)" stroke="var(--c-physics)" stroke-width="4" />
-      <text :x="x(0.5)" :y="yt(0) + 16" text-anchor="middle" class="sm c-physics">IC: u(0, x) = g(x)</text>
-      <text :x="x(1) - 6" :y="yt(T_MAX) + 16" text-anchor="end" class="sm c-physics halo">BC: u = 0</text>
-    </g>
+      <!-- collocation points -->
+      <g class="layer" :style="{ opacity: s >= 2 ? 1 : 0 }">
+        <circle v-for="([t, x], i) in colloc" :key="i" :cx="tx(t)" :cy="xy(x)" r="9" fill="var(--c-error)" fill-opacity="0.8" />
+      </g>
+      <!-- IC/BC data points -->
+      <g class="layer" :style="{ opacity: s >= 1 ? 1 : 0 }">
+        <path v-for="([t, x], i) in data" :key="i" :d="cross(t, x)" stroke="var(--fg)" stroke-width="5" />
+      </g>
 
-    <!-- collocation points -->
-    <g class="layer" :style="{ opacity: s >= 2 && s < 4 ? 1 : s >= 4 ? 0.5 : 0 }">
-      <circle v-for="([cx, ct], i) in colloc" :key="i" :cx="x(cx)" :cy="yt(ct)" r="3.2" fill="var(--c-error)" />
-    </g>
-
-    <!-- one query point -->
-    <g class="layer" :style="{ opacity: s >= 1 ? 1 : 0 }">
-      <circle :cx="x(q[0])" :cy="yt(q[1])" r="6" fill="var(--c-focus)" stroke="#fff" stroke-width="1.5" />
-      <text :x="x(q[0]) + 10" :y="yt(q[1]) - 8" class="sm c-focus halo">(t, x)</text>
-    </g>
-
-    <text v-if="s >= 4" :x="x(0.5)" :y="yt(T_MAX) - 8" text-anchor="middle" class="sm muted">exact solution = the target a trained PINN must fit</text>
-    <text v-else-if="s >= 2" :x="x(0.5)" :y="yt(T_MAX) - 8" text-anchor="middle" class="sm c-error">● collocation points: residual evaluated here</text>
-  </svg>
+    </svg>
+    <img :src="`${base}figures/part-i/pinn_burgers_top.png`" alt="Raissi et al. Fig. 1 (top): PINN prediction u(t, x) for viscous Burgers with the 100 IC/BC data points"
+         class="layer" :style="{ opacity: s >= 4 ? 1 : 0 }">
+  </div>
+  <div class="lg">
+    <span class="layer" :style="{ opacity: s >= 1 && s < 4 ? 1 : 0 }"><b>×</b> data <Tex e="N_u=100" /></span>
+    <span class="layer c-err" :style="{ opacity: s >= 2 && s < 4 ? 1 : 0 }">● residual points <Tex e="N_f=10{,}000" /> <i>(not all drawn)</i></span>
+  </div>
 </template>
 
 <style scoped>
-.sm { font-size: 12.5px; }
-.ax { font-size: 15px; font-style: italic; fill: var(--fg-muted); }
-.sm.c-field { fill: var(--c-field); } .sm.c-physics { fill: var(--c-physics); } .sm.c-error { fill: var(--c-error); }
-.sm.c-focus { fill: var(--c-focus); font-weight: 600; } .sm.muted { fill: var(--fg-muted); }
-.halo { paint-order: stroke; stroke: #fff; stroke-width: 2px; stroke-linejoin: round; }
+.lg { display: flex; flex-direction: column; align-items: center; font-size: 13.5px; margin-top: 2px; }
+.lg span { white-space: nowrap; }
+.lg i { color: var(--fg-muted); font-style: normal; } .c-err { color: var(--c-error); }
+.pd { position: relative; width: 100%; aspect-ratio: 1612 / 500; }
+.pd > svg, .pd > img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tk text { font-size: 44px; fill: var(--fg); font-family: var(--font-sans); }
+.tk .ax { font-size: 54px; font-style: italic; }
+.lab text { font-size: 46px; font-weight: 600; fill: var(--fg); }
+.lab .sm { font-size: 40px; font-weight: 500; }
+.lab .muted { fill: var(--fg-muted); }
+.c-physics { fill: var(--c-physics) !important; } .c-error { fill: var(--c-error) !important; }
 </style>

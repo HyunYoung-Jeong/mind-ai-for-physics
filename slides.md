@@ -44,15 +44,19 @@ MIND 세미나의 마지막 주제입니다. 메모리, 지능, 차세대 소자
 -->
 
 ---
-src: ./pages/01-intro.md
+src: ./pages/p1-simulation.md
 ---
 
 ---
-src: ./pages/02-methods.md
+src: ./pages/p1-pinn.md
 ---
 
 ---
-src: ./pages/03-devices.md
+src: ./pages/p1-operators.md
+---
+
+---
+src: ./pages/p1-mesh.md
 ---
 
 ---

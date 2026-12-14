@@ -44,6 +44,21 @@ MIND 세미나의 마지막 주제입니다. 메모리, 지능, 차세대 소자
 -->
 
 ---
+layout: none
+title: AlphaFold
+---
+
+<div class="af-pair">
+  <img src="/figures/alphafold-structures-experimental.png" alt="Protein structures determined experimentally" />
+  <img src="/figures/alphafold-structures-predicted.png" alt="Protein structures predicted by AlphaFold" />
+</div>
+
+<style>
+.af-pair { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 8px; padding: 0 8px; background: #000; }
+.af-pair img { display: block; width: 100%; height: auto; }
+</style>
+
+---
 src: ./pages/p1-simulation.md
 ---
 

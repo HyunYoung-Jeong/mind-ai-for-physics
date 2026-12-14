@@ -33,20 +33,6 @@ section: Part 1 · Towards Faster Simulation
 
 ---
 section: Part 1 · Towards Faster Simulation
----
-
-# Computational Fluid Dynamics
-
-<p class="subtitle">My Experience with CFD</p>
-
-<div class="cfd-ph">Presenter's CFD work · figures to be added</div>
-
-<style>
-.cfd-ph { margin: 24px auto 0; height: 360px; border: 2px dashed var(--key-line); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 18px; color: var(--fg-muted); }
-</style>
-
----
-section: Part 1 · Towards Faster Simulation
 clicks: 4
 ---
 

@@ -44,7 +44,7 @@ MIND 세미나의 마지막 주제입니다. 메모리, 지능, 차세대 소자
 -->
 
 ---
-layout: none
+section: Introduction
 title: AlphaFold
 ---
 
@@ -54,8 +54,8 @@ title: AlphaFold
 </div>
 
 <style>
-.af-pair { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 8px; padding: 0 8px; background: #000; }
-.af-pair img { display: block; width: 100%; height: auto; }
+.af-pair { position: absolute; left: 36px; right: 36px; top: 0; bottom: 0; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 14px; }
+.af-pair img { display: block; width: 100%; height: auto; border-radius: 4px; }
 </style>
 
 ---

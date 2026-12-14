@@ -6,6 +6,12 @@ layout: part
 <div class="pt-q">What if neural networks are already learning more physics than we can see?</div>
 <div class="pt-flow"><span>Grokking</span><span class="p3-ar">→</span><span>Hidden Breakthroughs</span><span class="p3-ar">→</span><span>Open Discussion</span></div>
 
+<!--
+이제부터는 같은 질문에 대해 두 입장을 차례로 취해 보겠습니다. 먼저 **가능하다**는 쪽에서 생각해 보죠.
+
+우리가 찾는 물리적 구조가 모델 안에 이미 생겼는데, 우리가 보는 지표에 잘 드러나지 않고 있다면 어떨까요? 학습이 진행되는 동안 무슨 일이 일어나는지 살펴보겠습니다. Grokking에서 시작해서 hidden breakthroughs를 거쳐, 마지막에 같이 이야기해 볼 질문으로 가겠습니다.
+-->
+
 ---
 section: Part 3 · A Physics Foundation Model Is Possible
 clicks: 3
@@ -59,6 +65,19 @@ clicks: 3
 .td-qq { position: absolute; left: 230px; right: 230px; top: 440px; font-size: 19px; }
 </style>
 
+<!--
+방금 세 연구는 무엇이 다른 계로 옮겨 갔는지(Transfer), 무엇을 바꿀 수 있는지(Steering), 무엇을 읽어 낼 수 있는지(Probing)를 물었습니다. 세 연구가 본 건 모두 **학습을 마친 모델**입니다.
+
+[click]
+왼쪽 수조 그래프의 가로축을 보세요. 물리적 시간입니다. 오른쪽으로 가면 물이 점점 섞입니다.
+
+[click]
+이제 가로축을 바꾸겠습니다. 이 축에서 오른쪽으로 갈수록 달라지는 건 **모델이 얼마나 학습했는가**입니다. 초기화된 θ₀에서 시작해 학습을 마친 θ_N까지 가는 거죠. 지금까지 본 세 연구는 모두 맨 끝 θ_N 하나만 본 셈입니다.
+
+[click]
+그럼 그 앞의 체크포인트로 거슬러 가 보면 어떨까요? 같은 수조의 첫 두 장을 학습 초반, 중간, 마지막에 저장한 모델에 각각 넣어 보면, 언제부터 실험과 비슷한 성장률을 예측하기 시작했는지 물을 수 있습니다. 이런 능력은 학습 중 언제 생겨날까요?
+-->
+
 ---
 section: Part 3 · A Physics Foundation Model Is Possible
 clicks: 3
@@ -103,6 +122,19 @@ clicks: 3
 .gk-txt .key { font-size: 19px; }
 .gk-txt .qframe { font-size: 18px; }
 </style>
+
+<!--
+이건 모듈러 나눗셈 문제입니다. 지금 보이는 구간에서 훈련 정확도는 거의 100%입니다.
+
+[click]
+그런데 검증 정확도는 1% 근처입니다. 여러분이라면 여기서 학습을 더 돌리시겠어요?
+
+[click]
+뒤쪽을 열어 보죠. 훈련 문제를 다 맞힌 뒤에도 한참을 더 지나서야 처음 보는 문제의 정확도가 올라갑니다. 이렇게 일반화가 뒤늦게 나타나는 현상을 **grokking**이라고 합니다.
+
+[click]
+제일 궁금한 부분은 두 점선 사이, 색칠한 구간입니다. 겉으로는 달라지는 게 거의 없어 보이는데, 신경망 안에서도 그랬을까요?
+-->
 
 ---
 section: Part 3 · A Physics Foundation Model Is Possible
@@ -149,6 +181,19 @@ clicks: 3
 .gd-h { font-weight: 700; color: var(--c-physics); font-size: 19px; margin-bottom: 4px; }
 .gd-q { position: absolute; left: 110px; right: 110px; top: 210px; text-align: center; font-size: 27px; font-weight: 700; color: var(--navy); line-height: 1.35; background: rgba(255, 255, 255, .9); padding: 18px 10px; }
 </style>
+
+<!--
+이번에는 사전 영상에서 본 모듈러 **덧셈** 실험입니다. 파란 훈련 손실이 충분히 낮아진 뒤에도 빨간 테스트 손실은 한동안 높습니다.
+
+[click]
+연구진은 마지막 모델이 계산에 쓰는 핵심 Fourier 성분을 알아낸 다음, 과거의 각 체크포인트에서 그 성분만 남겨 손실을 다시 계산했습니다. 그게 초록색 **restricted loss**입니다.
+
+[click]
+색칠한 두 점선 사이를 보면 빨간 선보다 초록색 선이 먼저 내려갑니다. 나중에 답을 구할 때 쓰는 구조가 학습되는 과정을 이 지표가 먼저 포착한 겁니다. 겉으로 보이는 일반화보다 내부의 진전이 앞설 수 있다는 거죠.
+
+[click]
+신경망이 수학적 구조를 찾아낼 수 있다면, 물리적 구조도 찾아낼 수 있을까요? 물리 문제에서는 어떤 양을 찾아보면 좋을까요?
+-->
 
 ---
 section: Part 3 · A Physics Foundation Model Is Possible
@@ -201,6 +246,25 @@ clicks: 5
 .is-no { font-size: 18px; color: var(--fg-muted); }
 .is-q { font-size: 19px; }
 </style>
+
+<!--
+흑백 두 색은 서로 반대인 스핀 방향입니다. A와 B, 이 두 배열 중 어느 쪽의 에너지가 더 낮아 보이세요?
+
+[click]
+여기서는 이웃한 두 칸의 방향이 같으면 에너지에 -J, 다르면 +J를 더합니다. 표시한 칸처럼, 같은 색 두 칸은 -J, 다른 색 두 칸은 +J입니다.
+
+[click]
+그래서 검은색 칸이 총 몇 개인지보다 **서로 다른 색이 맞닿은 곳**을 세는 게 중요합니다. 그 경계를 표시해 보면, 반대 방향인 이웃 쌍이 A에는 62개, B에는 222개 있습니다. 따라서 A의 에너지가 더 낮습니다. A는 낮은 온도의 질서상, B는 높은 온도의 무질서상입니다.
+
+[click]
+이제 식과 숫자를 치우겠습니다. CNN에는 배열을 주고, 정답으로 질서상인지 무질서상인지만 알려 줍니다.
+
+[click]
+온도도, 에너지 라벨도, 이 식도 주지 않습니다.
+
+[click]
+이 상태에서, 모델 안에 에너지 정보가 스스로 생길까요?
+-->
 
 ---
 section: Part 3 · A Physics Foundation Model Is Possible
@@ -255,6 +319,19 @@ clicks: 3
 .gi-take .katex-display { margin: 0; }
 .gi-take .key { font-size: 18px; }
 </style>
+
+<!--
+먼저 진한 빨간색 두 선을 보세요. 훈련 정확도인 점선이 먼저 올라가고, 테스트 정확도인 실선은 한참 뒤에 따라옵니다. 색은 초기 가중치 크기를 나타냅니다. 이 물리 문제에서도 grokking이 관찰됩니다.
+
+[click]
+이제 점 하나가 스핀 배열 하나입니다. 가로축은 우리가 식으로 계산한 에너지이고, 세로축은 마지막 층 뉴런 하나가 활성화 함수를 통과하기 전의 값입니다. 왼쪽, grokking이 일어난 모델은 거의 한 줄로 오른쪽 위로 올라갑니다.
+
+[click]
+오른쪽은 **서서히 학습한 모델**입니다. 이쪽은 오른쪽 아래로 기울지만, 역시 거의 선을 이룹니다.
+
+[click]
+그러니까 두 모델 모두 에너지와 강하게 연결된 내부 표현을 만들었습니다. 그런데 뉴런 하나로 에너지를 꽤 잘 읽어 낼 수 있다는 것만으로, 모델이 분류할 때 실제로 그 정보를 썼는지도 알 수 있을까요?
+-->
 
 ---
 section: Part 3 · A Physics Foundation Model Is Possible
@@ -317,6 +394,25 @@ clicks: 5
 .em-q { text-align: center; font-size: 22px; font-weight: 700; color: var(--navy); margin-top: 18px; }
 </style>
 
+<!--
+왼쪽 덧셈 실험에선 테스트 손실이 떨어지기 전에 초록색 선이 먼저 움직였습니다. 오른쪽 Ising 실험에서도 비슷한 신호가 보일까요? 점선 사이에서 에너지와 뉴런 반응의 상관을 나타내는 빨간 실선은 거의 평평합니다.
+
+[click]
+적어도 이 실험의 이 지표에서는 같은 식의 선행 신호가 뚜렷하지 않았습니다. 표현이 학습되는 양상은 과제에 따라 다를 수 있습니다.
+
+[click]
+그래서 학습 축 위에서 세 시점을 따로 물어보고 싶습니다. 먼저, 언제부터 에너지를 읽을 수 있었는지.
+
+[click]
+언제부터 분류기가 그 정보를 실제로 썼는지.
+
+[click]
+그리고 언제부터 새로운 온도의 배열에도 일반화했는지입니다.
+
+[click]
+손실 곡선이 매끈해 보일 때도 의미 있는 변화가 일어날 수 있을까요? 여러 결과를 한 숫자로 평균 내는 과정에서 이런 변화를 놓칠 수도 있지 않을까요?
+-->
+
 ---
 section: Part 3 · A Physics Foundation Model Is Possible
 clicks: 4
@@ -360,6 +456,22 @@ clicks: 4
 .hb-tab { font-size: 15px; }
 .hb-key { font-size: 17px; margin-top: 4px; }
 </style>
+
+<!--
+이 빨간 평균 손실 곡선만 보면 모델이 조금씩 고르게 좋아진 것처럼 보입니다. 정말 그럴까요?
+
+[click]
+뒤에 가려진 개별 곡선을 열어 보겠습니다. 회색 선 하나씩은 어느 순간 뚝 떨어집니다.
+
+[click]
+청록색처럼 일찍 떨어지는 것도, 주황색처럼 늦게 떨어지는 것도 있습니다. 그 시점이 서로 달라서 전부 평균을 내면 빨간 선처럼 매끈해질 수 있습니다.
+
+[click]
+전체 손실은 각 집단의 평균 손실 L_k에 그 집단의 비중 w_k를 곱해 더한 겁니다. 전체의 1%를 차지하는 문제에서만 손실이 1만큼 줄었다고 해 보죠.
+
+[click]
+그 집단에서는 큰 변화지만 전체 평균은 0.01만 내려갑니다. 매끈한 손실 곡선이 개별 능력의 급격한 변화를 가릴 수 있다는 거죠. 그럼 실제 모델에서 비슷한 능력을 쓰는 문제들을 어떻게 찾아서 묶을 수 있을까요?
+-->
 
 ---
 section: Part 3 · A Physics Foundation Model Is Possible
@@ -420,6 +532,31 @@ clicks: 7
 .lc-q { position: absolute; left: 110px; right: 110px; top: 230px; text-align: center; font-size: 27px; font-weight: 700; color: var(--navy); line-height: 1.35; background: rgba(255, 255, 255, .85); padding: 18px 10px; }
 </style>
 
+<!--
+두 문제의 십의 자리 숫자는 모두 2와 1이고, 답의 일의 자리도 7입니다. 빈칸에 들어갈 숫자는 각각 얼마인가요?
+
+[click]
+왼쪽은 3입니다. 오른쪽은 8 더하기 9가 17이어서 1을 올려 줘야 하니까 4입니다. 오른쪽 십의 자리를 맞히려면 한 자리 전의 계산까지 이용해야 하죠.
+
+[click]
+연구진은 POLCA로 먼저 각 출력 토큰의 손실 변화에 어떤 파라미터 방향이 기여했는지 나눴습니다.
+
+[click]
+그다음 학습 양상이 비슷한 토큰을 묶었습니다.
+
+[click]
+그리고 각 묶음이 어떤 능력을 공유하는지 봅니다. 오른쪽 그림은 묶음마다 토큰이 몇 자리 숫자인지를 색으로 나눈 겁니다.
+
+[click]
+빗금이 받아올림이 필요한 토큰입니다.
+
+[click]
+**첫 번째 집단 안에서 약 90%**가 그런 토큰이었습니다. 전체 평균에서는 잘 안 보이던 받아올림이라는 공통점이 이렇게 드러납니다.
+
+[click]
+그렇다면 물리 시뮬레이션 모델의 손실 곡선에는 뭐가 숨어 있을까요?
+-->
+
 ---
 section: Part 3 · A Physics Foundation Model Is Possible
 clicks: 3
@@ -438,6 +575,21 @@ clicks: 3
 .pe-q { position: absolute; left: 60px; right: 60px; top: 452px; font-size: 19px; }
 </style>
 
+<!--
+여기부터는 제가 어떤 실험을 해 보면 좋을지 그려 본 **가상의 예시**입니다. 학습 중인 모델을 일정한 간격으로 저장하고, 매번 같은 문제를 세 가지 기준으로 평가한다고 해 보겠습니다.
+
+첫째는 각 격자점의 예측 오차, field MSE입니다. 이 곡선은 매끄럽게 내려갑니다.
+
+[click]
+둘째로, 질량이 드나들거나 생기고 사라지지 않는 계에서 예측한 총질량이 처음과 얼마나 다른지 재 보겠습니다. 이 오차는 어느 시점에 갑자기 줄어듭니다.
+
+[click]
+셋째로, 같은 초기조건에서 같은 길이 H만큼 자기 출력을 다시 넣어 보는 rollout 오차입니다. 질량 오차가 줄어드는 시점과 장기 예측이 좋아지는 시점이 그림처럼 서로 다를 수도 있겠죠.
+
+[click]
+세로축은 각 오차를 자기 초기값으로 나눈 겁니다. 여기선 세 선의 높이보다 **언제 달라졌는지**를 비교하고 싶습니다. 모델이 학습의 서로 다른 단계에서 서로 다른 물리적 능력을 얻을 수 있을까요?
+-->
+
 ---
 section: Part 3 · A Physics Foundation Model Is Possible
 ---
@@ -454,3 +606,11 @@ section: Part 3 · A Physics Foundation Model Is Possible
 .od .p3-q1 { font-size: 30px; font-weight: 800; color: var(--navy); line-height: 1.35; }
 .od .p3-q2 { font-size: 22px; color: var(--fg-muted); line-height: 1.4; }
 </style>
+
+<!--
+혹시 신경망 안에서는 이미 물리적 구조가 생겨나고 있는데, 우리가 아직 그걸 관찰하는 방법을 못 찾은 걸까요?
+
+여러분이라면 **어떤 증거를 봤을 때 이 신경망이 물리를 배웠다고 납득하시겠어요?**
+
+(답을 기다린 뒤, 필요하면) 아까 Ising 모델에서 뉴런 하나의 반응으로 에너지를 읽을 수 있었죠. 그 정도면 충분한지, 한 가지 더 확인한다면 뭘 해 보고 싶은지 편하게 말씀해 주세요.
+-->

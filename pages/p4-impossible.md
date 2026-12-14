@@ -11,6 +11,18 @@ clicks: 2
 .p4t .lw { display: inline-block; min-width: 5.3em; text-align: left; color: var(--c-focus); }
 </style>
 
+<!--
+이번에는 Part 3의 제목을 그대로 띄워 두었습니다. "A Physics Foundation Model Is Possible."
+
+[click]
+제목 앞쪽은 그대로 두고 마지막 단어에 두 글자만 붙여 보겠습니다. **Impossible**, Part 4는 이 입장에서 생각해 볼게요.
+
+[click]
+신경망이 물리적 구조를 배운다 해도, 그게 물리를 이해한 걸까요?
+- 지금까지 우리가 관측한 모든 결과를 두 설명이 똑같이 잘 맞힌다고 해 보죠. 모델을 아무리 키워도 그 자료만 보고 어느 설명이 맞는지 하나로 정할 수 있을까요?
+- 아래 흐름처럼, 예측과 설명 사이에 어떤 간격이 있는지(Prediction & Explanation), 같은 자료로 설명을 하나로 정할 수 있는지(Model Identifiability), 그리고 그 간격을 좁히려면 무엇이 필요한지(Scientific Discovery) 차례로 보겠습니다.
+-->
+
 ---
 section: Part 4 · A Physics Foundation Model Is Impossible
 clicks: 4
@@ -61,6 +73,22 @@ clicks: 4
 .ed-two .figlbl { margin-bottom: 4px; }
 .ed-msg { position: absolute; left: 40px; right: 40px; top: 462px; text-align: center; font-size: 21px; font-weight: 700; color: var(--navy); }
 </style>
+
+<!--
+축 이름을 잠시 가렸습니다. 여기까지 점을 봤을 때 오른쪽에는 어떤 모양이 이어질 것 같으세요?
+
+[click]
+모델은 이렇게 예측했습니다. 새로 그려진 선이 모델의 예측입니다.
+
+[click]
+이제 실제 값(Ground truth)을 열어 보면 전부 선 위에 놓입니다. 이번 사고실험에서는 오차가 정확히 0입니다. 완벽한 예측이죠.
+
+[click]
+그러면 한 가지만 더 여쭤볼게요. **지금 무엇이 줄어들고 있었을까요?**
+
+[click]
+왼쪽은 방사성 붕괴로, 붕괴하지 않고 남을 것으로 기대되는 원자핵의 개수 N̄(t)입니다. 오른쪽은 뉴턴의 냉각 법칙으로, 물체와 주변의 온도 차이 ΔT(t)입니다. 축을 열기 전까지 두 그림은 같았습니다. 같은 곡선이 전혀 다른 물리 현상을 기술할 수 있습니다.
+-->
 
 ---
 section: Part 4 · A Physics Foundation Model Is Impossible
@@ -135,6 +163,28 @@ clicks: 6
 .pe-final { margin-top: 70px; text-align: center; font-size: 27px; font-weight: 800; color: var(--navy); line-height: 1.35; padding: 0 60px; }
 </style>
 
+<!--
+위에 방금 본 두 곡선을 작게 띄워 두었습니다. 먼저 **prediction**입니다. 오른쪽 물체가 1분 뒤에 주변보다 몇 도 더 뜨거울지, 즉 y(t+Δt)가 얼마인지를 묻는 게 prediction입니다. 방금 모델은 이 질문에 완벽하게 답했습니다.
+
+[click]
+**Explanation**은 왜 줄어드느냐를 묻습니다. 왼쪽은 원자핵의 붕괴, 오른쪽은 물체와 주변이 열을 주고받는 과정으로 설명합니다. 위의 두 이름이 바로 이 설명에 해당합니다.
+
+[click]
+**Discovery**까지 가려면 새로운 관계를 제안하고, 그 관계가 옳을 때와 그렇지 않을 때 관측이 어떻게 달라질지 알아낸 뒤 실제로 시험해 봐야 합니다.
+
+[click]
+정리하면, prediction은 앞으로 무엇이 관측될지를 맞히는 일입니다.
+
+[click]
+Explanation은 그 뒤에 있는 물리적 메커니즘을 찾는 일입니다.
+
+[click]
+Discovery는 새로운 물리 지식을 찾고 검증하는 일입니다.
+
+[click]
+그럼 질문은 이겁니다. **완벽한 예측이 그 밑에 있는 물리를 하나로 정해 줄까요?** 처음 곡선을 정확히 맞히고도 이 두 현상을 구별하기 어려웠던 이유부터 보죠.
+-->
+
 ---
 section: Part 4 · A Physics Foundation Model Is Impossible
 clicks: 5
@@ -195,6 +245,25 @@ clicks: 5
 .xd-key { color: var(--navy); margin-top: 6px; font-size: 20px; }
 </style>
 
+<!--
+왼쪽은 아직 남아 있는 핵이 많을수록 단위 시간에 붕괴할 것으로 기대되는 수도 많습니다. dN̄/dt = −λN̄입니다. 오른쪽은 주변과 온도 차이가 클수록 더 빠르게 식습니다. dΔT/dt = −γΔT입니다.
+
+[click]
+두 경우 모두 지금 남아 있는 양에 비례해 줄어듭니다. 감소하는 양 N̄과 ΔT를 y로, 비례상수 λ와 γ를 k로 바꿔 쓰면 같은 미분방정식이 됩니다.
+
+[click]
+세로축을 처음 값으로 나누고, 가로축을 각 계의 고유한 시간 단위 s = kt로 바꾸면 두 곡선이 하나로 겹칩니다. 실선이 방사성 붕괴, 점선이 뉴턴의 냉각입니다.
+
+[click]
+그리고 남는 건 이 식 하나입니다. dy/dt = −ky, y(t) = y₀e^(−kt).
+
+[click]
+여기서 계의 이름을 지워 볼게요. 식만 보고 **y가 무엇을 세거나 재는 값인지** 알아낼 수 있을까요?
+
+[click]
+수학적 구조만으로는 물리적 의미가 정해지지 않습니다.
+-->
+
 ---
 section: Part 4 · A Physics Foundation Model Is Impossible
 clicks: 6
@@ -238,6 +307,28 @@ clicks: 6
 .mp-cmp { width: 820px; margin: 18px auto 0; font-size: 17px; }
 .mp-cmp th { font-size: 16px; }
 </style>
+
+<!--
+수학에서 그래프를 연구한다면 정점과 변을 정의하는 순간, 우리가 다룰 대상이 정해집니다. G = (V, E)에서 먼저 정점 V입니다.
+
+[click]
+그리고 정점을 잇는 변 E입니다.
+
+[click]
+이 두 점 사이에 경로가 있는지는 이 구조만 보고도 물을 수 있습니다. 수학에서는 그래프 자체가 연구 대상입니다.
+
+[click]
+이제 똑같은 격자 세 개를 물리계에 써 보죠. 왼쪽은 Ising 모델, 가운데는 열전달, 오른쪽은 역학계입니다.
+
+[click]
+같은 위치의 점이 왼쪽에선 스핀 s_i, 가운데에선 온도 T_i, 오른쪽에선 질점의 변위 u_i를 담습니다.
+
+[click]
+그 점 옆의 선도 스핀 사이의 상호작용, 열이 전달되는 경로, 스프링에 의한 탄성력으로 의미가 바뀝니다.
+
+[click]
+수학에서는 이 구조가 어떤 성질을 갖는지 연구할 수 있었습니다. 물리에서는 한 가지 질문이 더 필요합니다. **이 구조가 무엇을 나타내는가**, 즉 자연에서 무엇을 이 점과 선에 대응시킬까요?
+-->
 
 ---
 section: Part 4 · A Physics Foundation Model Is Impossible
@@ -295,6 +386,34 @@ clicks: 8
 .qm.hot { color: var(--c-focus); background: color-mix(in srgb, var(--c-focus) 12%, white); }
 .of-q { margin-top: 18px; text-align: center; font-size: 20px; font-weight: 700; color: var(--navy); }
 </style>
+
+<!--
+여기서 **ontology**는 어떤 대상과 물리량을 기본으로 놓을지, **formalism**은 그걸 어떤 수학적 언어로 표현할지를 뜻합니다.
+
+[click]
+입자 운동이라면 입자, 힘, 위치를 정하고 상공간에서 운동방정식을 씁니다.
+
+[click]
+유체라면 밀도, 속도, 압력을 공간에 펼쳐 놓고 연속체 장의 PDE로 변화를 씁니다.
+
+[click]
+전자기학은 전하와 전기장, 자기장을 놓고 벡터 미적분으로 장 방정식을 씁니다.
+
+[click]
+양자역학에선 상태와 관측량을 놓고 Hilbert 공간과 연산자를 씁니다.
+
+[click]
+통계역학은 미시상태와 앙상블을 놓고 확률분포와 분배함수를 씁니다. 각 분야 안에서는 이런 선택과 기술 방식이 아주 잘 정리돼 있습니다.
+
+[click]
+제가 질문을 던지고 싶은 곳은 맨 아래 **General Physics** 행입니다. 먼저 ontology 칸입니다. 낯선 현상 앞에서 어떤 대상을 기본으로 택해야 할까요?
+
+[click]
+그리고 formalism 칸입니다. 그걸 어떤 식으로 기술해야 할까요?
+
+[click]
+여러 분야가 수학적 도구를 공유하더라도, 이 두 칸을 분야와 상관없이 일괄해서 정해 주는 하나의 기준이 있을까요?
+-->
 
 ---
 section: Part 4 · A Physics Foundation Model Is Impossible
@@ -357,6 +476,19 @@ clicks: 3
 .gs-cmp td { padding: 4px 10px; }
 .gs-q { text-align: center; margin-top: 10px; font-size: 20px; font-weight: 700; color: var(--c-focus); }
 </style>
+
+<!--
+굳이 다른 분야까지 갈 필요도 없습니다. 이 상자 안의 같은 기체를 같은 시각에 세 가지 방식으로 보겠습니다. 먼저 미시적 기술입니다. 분자 하나를 따라가면 위치와 속도가 필요하고, 분자마다 뉴턴 제2법칙을 씁니다.
+
+[click]
+반대로 공간 한 곳을 정해 놓고 그곳을 지나는 분자들을 모으면, 어떤 속도가 얼마나 자주 나타나는지 분포 f(x, v, t)를 만들 수 있습니다. 이게 운동론이고, 외력이 없을 때 Boltzmann 방정식으로 기술합니다.
+
+[click]
+더 큰 규모에서 흐름을 보고 싶다면 작은 영역마다 입자가 얼마나 모였는지, 평균적으로 어느 방향으로 움직이는지로 밀도장과 유속장을 만듭니다. 이 수준에서는 질량 보존식으로 흐름을 기술할 수 있습니다.
+
+[click]
+세 기술을 나란히 놓았습니다. 특정 분자와의 충돌이 궁금할 때와 상자 전체의 흐름이 궁금할 때, 같은 입력을 고를까요? **범용 모델이라면 이 셋 중 무엇을 기준으로 선택해야 할까요?**
+-->
 
 ---
 section: Part 4 · A Physics Foundation Model Is Impossible
@@ -431,6 +563,31 @@ clicks: 7
 .cd-q { position: absolute; left: 40px; right: 40px; top: 240px; text-align: center; font-size: 30px; font-weight: 800; color: var(--navy); background: rgba(255,255,255,.92); padding: 16px 0; }
 </style>
 
+<!--
+Walrus의 구조도를 한 번만 더 보겠습니다. 이번에는 그림 맨 왼쪽, 모델에 들어가기 직전의 입력 스택에서 멈춰 보죠. 이 입력 U_t가 들어가서 다음 장 û_{t+Δt}가 나옵니다.
+
+[click]
+우리가 이 입력을 넣는 순간 이미 많은 걸 정했습니다. 먼저 분자들을 어떤 물리량으로 요약할지, 여기서는 밀도 ρ와 속도 u입니다.
+
+[click]
+공간을 몇 차원으로 볼지도 정했습니다.
+
+[click]
+공간을 얼마나 잘게 나눌지, 즉 격자도 정했습니다.
+
+[click]
+몇 초 간격으로 저장할지, 시간 해상도도 정했습니다.
+
+[click]
+그리고 이 모든 걸 장(field)으로 표현한다는 것 자체도 우리가 고른 겁니다.
+
+[click]
+그림을 위로 한 칸 더 늘려 보면, 실제 현상에서 ontology와 formalism을 골라 모델이 읽을 물리적 표현을 만드는 과정이 보입니다. 그 아래가 앞에서 본 foundation model의 예측입니다.
+
+[click]
+AI가 이 앞단, ontology와 formalism까지 맡아서 **물리를 기술할 언어 자체를 스스로 찾을 수 있을까요?** 설령 좋은 언어를 제안했다 해도, 그게 자연에 맞는지는 어떻게 확인할까요?
+-->
+
 ---
 section: Part 4 · A Physics Foundation Model Is Impossible
 clicks: 4
@@ -476,6 +633,22 @@ clicks: 4
 .vv-end.ok { color: var(--c-physics); } .vv-end.q { color: var(--c-learned); }
 .vv-msg { text-align: center; margin-top: 22px; font-size: 19px; font-weight: 700; color: var(--navy); line-height: 1.5; }
 </style>
+
+<!--
+수학에서 먼저 보겠습니다. 추측이 있고, AlphaProof가 형식 증명을 제안하면, Lean은 정해진 가정과 추론 규칙 안에서 그 증명이 유효한지 검사할 수 있습니다.
+
+[click]
+그러면 여기서 체크 표시를 할 수 있습니다.
+
+[click]
+물리학에서도 가설을 세우고 그 가설에서 어떤 예측이 나오는지 수학적으로 유도하고 검증할 수 있습니다. 그런데 오른쪽에서 체크 표시를 하려면 한 가지가 더 필요합니다.
+
+[click]
+바로 실험적 검증입니다. 가령 열방정식의 해를 완벽하게 구했다고 해 보죠. 손에 들고 있는 실제 물체에서도 열이 그 방식으로 전달되는지는 무엇과 비교해야 할까요? 그래서 끝이 체크가 아니라 물음표입니다.
+
+[click]
+증명은 가정에서 무엇이 따라오는지 알려 줍니다. 실험은 그 가정이 실제 세계를 얼마나 잘 설명하는지 시험합니다.
+-->
 
 ---
 section: Part 4 · A Physics Foundation Model Is Impossible
@@ -534,6 +707,27 @@ clicks: 5
 .ex-msg { text-align: center; font-size: 19px; font-weight: 700; color: var(--navy); margin-top: 4px; }
 </style>
 
+<!--
+AI에 무한한 계산 능력을 줬다고 가정해 보겠습니다.
+
+[click]
+완벽한 수치해법도 줍니다.
+
+[click]
+그리고 지금까지 얻은 모든 실험 데이터도 줍니다.
+
+[click]
+지금까지는 고리를 따라 온도가 한 번 오르내리도록 해 두고(sin x), 모든 위치의 온도 변화를 빠짐없이 관측했습니다.
+- 가설 A는 이웃끼리 열을 주고받는다는 것, 열확산입니다. 가설 B는 각 지점이 주변과 독립적으로 열을 주고받는다는 것, 국소 냉각입니다.
+- 각각의 계수를 맞추면 두 설명이 지금까지 모든 위치와 시각에서 같은 예측을 냅니다. 둘 다 같은 시간 뒤 50%가 남는다고 말합니다. 이 시각을 기억해 두죠.
+
+[click]
+이번에는 처음 진폭을 유지한 채 고리를 따라 **두 번** 오르내리게 하고(sin 2x), 똑같은 시간이 지난 뒤를 보겠습니다. 열확산은 파수가 두 배라 감쇠율이 네 배가 됩니다. 그래서 절반을 네 번 곱한 **6.25%**가 남습니다. 각 점이 주변과 독립적으로 식는다면 여전히 **50%**가 남습니다.
+
+[click]
+둘 다 계산한 값입니다. 오른쪽 빈칸에는 실제 센서가 읽은 값을 써야 합니다. **계산을 더 오래 돌리는 것만으로 이 물음표를 채울 수 있을까요?**
+-->
+
 ---
 section: Part 4 · A Physics Foundation Model Is Impossible
 clicks: 8
@@ -577,6 +771,34 @@ clicks: 8
 .ae-key { font-size: 30px; font-weight: 800; color: var(--navy); max-width: 760px; line-height: 1.3; }
 .ae-q { font-size: 22px; font-weight: 600; color: var(--c-focus); margin-top: 30px; }
 </style>
+
+<!--
+AI가 할 수 있는 일을 하나씩 늘려 보겠습니다. 먼저 가설을 제안할 수 있습니다.
+
+[click]
+그 가설에서 예측을 유도할 수 있습니다.
+
+[click]
+시뮬레이션을 돌릴 수 있습니다.
+
+[click]
+두 가설을 가려낼 실험을 설계할 수 있습니다.
+
+[click]
+실험 장비를 제어하는 일도 자동화할 수 있습니다.
+
+[click]
+측정 결과를 분석하는 일도 마찬가지입니다. 실제로 초저온 원자 실험에서는 머신러닝이 실험 결과를 받아 다음 실험 조건을 조정한 사례가 있습니다.
+
+[click]
+이 과정을 전부 자동화하더라도 아래쪽 화살표를 따라가 보세요. AI가 실험을 설계해 내보내도, 새 측정값은 여전히 **실제 물리계**에서 돌아옵니다.
+
+[click]
+기존 증거로 두 설명을 구별할 수 없을 때, 계산만 늘려서는 둘을 가를 새 증거가 생기지 않습니다. 어떤 계산도 새로운 경험적 증거를 대신할 수 없습니다.
+
+[click]
+그렇다면 AI에게 다음에 무슨 일이 일어날지와 함께, **다음에 무엇을 측정할지**도 정하게 하면 어떨까요?
+-->
 
 ---
 section: Part 4 · A Physics Foundation Model Is Impossible
@@ -623,6 +845,15 @@ clicks: 1
 .bs-msg { text-align: center; font-size: 16px; color: var(--fg); margin-top: 6px; line-height: 1.45; }
 .bs-msg .bs-strong { font-weight: 800; color: var(--navy); font-size: 18px; }
 </style>
+
+<!--
+방금은 제가 고리의 초기 온도 분포를 바꿨습니다. 이번에는 모델이 먼저 이렇게 제안한다고 상상해 보죠. 이건 연구 비전입니다.
+- "지금 조건에서는 두 설명 모두 50%를 예측합니다." 왼쪽처럼 실선과 점선이 겹칩니다.
+
+[click]
+- "처음에 물결을 두 번 만들고, 같은 시간이 지난 뒤 진폭을 재 주세요. 그러면 열확산은 6.25%, 국소 냉각은 50%를 예측합니다."
+- 이렇게 측정만 제안하는 게 아니라 **왜 그 측정이 두 설명을 구별하는 데 도움이 되는지**까지 제시하는 모델이 제가 생각하는 다음 단계입니다.
+-->
 
 ---
 section: Closing · Beyond Prediction
@@ -679,6 +910,21 @@ clicks: 3
 .sd-q { text-align: center; margin-top: 26px; font-size: 30px; font-weight: 800; color: var(--navy); }
 </style>
 
+<!--
+처음엔 방정식과 초기·경계 조건을 주고 문제 하나의 해를 구했습니다. PINN입니다. Neural operator에는 입력과 출력 함수 쌍을 줘서 입력에서 해로 가는 사상을 배우게 했고, MeshGraphNets에는 메시와 시뮬레이션 궤적을 주고 상태를 갱신하는 국소 규칙을 배우게 했습니다.
+
+[click]
+Walrus 같은 physics foundation model에서는 여러 물리계의 궤적을 한 모델에 보여 주고 무엇이 다른 계로 옮겨 가는지 봤습니다.
+
+[click]
+표 맨 아래에는 미래의 AI scientist를 놓았습니다. 관측과 실험 접근권을 주면, 모델이 어떤 물리량을 볼지, 어떤 가설을 세울지, 둘을 가려낼 실험은 뭔지까지 제안하는 미래입니다.
+
+[click]
+오늘 두 장면을 같이 기억해 주시면 좋겠습니다. 왼쪽은 Part 3의 정렬된 스핀 배치입니다. 에너지를 알려 주지 않았는데도 모델 안에서 에너지와 함께 변하는 신호가 나타났습니다. 오른쪽은 Part 4입니다. 지금 조건에서는 열확산과 국소 냉각의 예측이 완벽하게 겹쳐서, 온도를 다 맞히고도 어느 설명이 맞는지 알 수 없었습니다. 물결을 두 번 만드는 새 실험에서야 두 예측이 갈라졌습니다.
+
+그래서 처음 질문으로 돌아가겠습니다. **AI는 물리를 배운 걸까요, 아니면 그 결과를 예측하는 법을 배운 걸까요?** 여러분이 지금 이 둘을 구별하려고 어떤 증거를 떠올리셨는지가 궁금합니다.
+-->
+
 ---
 layout: part
 clicks: 1
@@ -692,3 +938,12 @@ clicks: 1
 <style>
 .fq { display: flex; flex-direction: column; gap: 34px; max-width: 820px; font-size: 34px; font-weight: 700; color: var(--navy); line-height: 1.3; }
 </style>
+
+<!--
+마지막으로 두 가지 질문을 남기겠습니다. **AI가 물리 현상을 설명하기 위한 자신만의 수학적 언어를 만들어 낼 수 있을까요?**
+
+[click]
+*[잠시 멈춘 뒤]* **그리고 그 언어로 인류가 아직 한 번도 관측하지 못한 현상을 예측할 수 있을까요?**
+
+들어 주셔서 감사합니다.
+-->

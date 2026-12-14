@@ -6,6 +6,11 @@ layout: part
 <div class="pt-q">Can a single model predict the dynamics of different physical systems?</div>
 <div class="pt-flow"><span>Learning Dynamics</span><span class="ar">→</span><span>Physics Foundation Models</span><span class="ar">→</span><span>Walrus</span></div>
 
+<!--
+- 지금까지는 풀고 싶은 물리 문제에 맞춰 모델을 골랐습니다. 이번에는 모델 하나를 두고 물리 문제를 바꿔 보겠습니다.
+- 서로 다른 물리계의 다음 상태를 하나의 모델이 예측할 수 있을까요? 먼저 ‘다음 상태를 배운다’는 말의 의미를 구분한 뒤, physics foundation model이 무엇인지 보고, 실제로 이 시도를 한 Walrus를 보겠습니다.
+-->
+
 ---
 section: Part 2 · Towards a Foundation Model
 clicks: 3
@@ -50,6 +55,19 @@ clicks: 3
 .rn .ph { font-size: 16px; color: var(--fg-muted); font-style: italic; }
 .rn .eqlab { font-size: 15px; }
 </style>
+
+<!--
+ResNet 블록 하나를 보죠. 자홍색 경로에서는 두 층의 가중치와 그 사이의 ReLU를 거쳐 입력에 얼마를 더할지 계산합니다. 이게 residual function F_θk(h_k)입니다.
+
+[click]
+청록색 선을 따라가면 같은 입력이 아무 변환 없이 덧셈 기호까지 갑니다. 이 지름길 덕분에 원래 특징 h_k를 유지하면서 필요한 부분만 고쳐 갈 수 있습니다. 더한 값이 y = h_k + F_θk(h_k)입니다.
+
+[click]
+원 논문 그림에서는 더한 뒤에 ReLU가 한 번 더 있습니다. 그래서 다음 층의 상태는 h_k+1 = ReLU(y)입니다.
+
+[click]
+다음 식과 비교하는 동안만 이 마지막 활성화를 잠시 빼겠습니다. 그러면 h_k+1 = h_k + F_θk(h_k), **기존 값에 학습한 변화량을 더한다**는 모양이 남습니다. 이 모양을 기억해 주세요.
+-->
 
 ---
 section: Part 2 · Towards a Foundation Model
@@ -111,6 +129,19 @@ clicks: 3
 .ir .eqlab { font-size: 14.5px; }
 </style>
 
+<!--
+위에 방금 본 ResNet 식을 올려 두었습니다. 아래는 상미분방정식 du/dt = f(u, t)입니다. 현재 상태에서 순간 변화율을 안다고 해 보겠습니다.
+
+[click]
+아주 짧은 시간 동안 그 기울기가 유지된다고 보면, 얼마나 움직일지는 기울기에 시간 간격을 곱해 구할 수 있죠. 그만큼을 현재 상태에 더하는 게 explicit Euler 한 스텝, u_n+1 = u_n + Δt·f(u_n, t_n)입니다.
+
+[click]
+이제 두 식을 나란히 놓았습니다. 위의 ResNet 식과 아래의 Euler 식에서 덧셈 기호 왼쪽은 둘 다 현재 상태입니다. 덧셈 기호 오른쪽을 비교해 보세요. 한쪽은 학습한 변화량, 다른 쪽은 추정한 변화량입니다.
+
+[click]
+Euler 쪽은 시간 간격 Δt와 변화율 f를 구분해서 썼습니다. ResNet 쪽은 블록이 변화량 전체를 출력합니다. 이 블록에도 시간 간격과 공통된 변화율 함수를 넣어 보겠습니다.
+-->
+
 ---
 section: Part 2 · Towards a Foundation Model
 clicks: 6
@@ -155,6 +186,28 @@ clicks: 6
 .no-cap { min-height: 24px; margin-top: 6px; color: var(--c-focus); font-weight: 600; }
 .no-key { margin-top: 26px; }
 </style>
+
+<!--
+출발점은 방금 본 ResNet 식입니다. 여기서는 층마다 가중치 θ_k가 달라도 됐습니다.
+
+[click]
+이제는 어느 단계에서든 같은 신경망 f_θ에 현재 상태와 시각을 넣어 변화율을 얻고, 스텝 크기 Δt를 곱합니다. θ는 모든 스텝이 공유합니다. 이렇게 쓰면 Euler 방법으로 한 스텝 계산한 모양입니다.
+
+[click]
+Δt를 0으로 보내면 여기에 대응하는 연속적인 변화 법칙 dh/dt = f_θ(h(t), t)가 나옵니다. 이 변화 법칙을 신경망으로 정의한 게 **Neural ODE**입니다.
+
+[click]
+그러면 목표 시각 t₁의 상태는 시작 상태 h(t₀)에 f_θ를 t₀부터 t₁까지 적분한 값을 더해서 얻습니다.
+
+[click]
+여기서 신경망이 주는 건 f_θ, 즉 그때그때의 순간 변화율, 기울기입니다.
+
+[click]
+이 적분은 ODE solver가 수치적으로 계산합니다. 목표 시각까지 가는 동안 solver가 필요한 여러 지점에서 같은 신경망을 호출합니다.
+
+[click]
+solver가 그 기울기들을 이용해 목표 시각의 상태 h(t₁)를 구합니다. 정리하면, 신경망 하나를 ODE solver가 반복해서 호출하는 구조입니다.
+-->
 
 ---
 section: Part 2 · Towards a Foundation Model
@@ -209,6 +262,25 @@ clicks: 5
 .ld-end { display: flex; flex-direction: column; align-items: center; gap: 24px; margin-top: 70px; font-size: 1.4em; }
 .ld-q { font-size: 19px; padding: 10px 22px; }
 </style>
+
+<!--
+그런데 신경망을 열 번 호출했다면, 실제로도 시간이 열 스텝 흘렀을까요? 한 스텝이 무엇을 뜻하는지 정리해 보겠습니다. ResNet의 k는 몇 번째 층인지, 즉 layer depth를 나타냅니다.
+
+[click]
+Neural ODE의 t는 모델을 어떻게 정의하느냐에 따라 연속적인 깊이일 수도 있고, 실제 관측 시각일 수도 있습니다.
+
+[click]
+물리 시뮬레이션에서는 u(t_n)에서 u(t_n+1)로 갈 때 실제 물리 시간이 Δt만큼 흐릅니다.
+
+[click]
+아까 MeshGraphNets를 떠올려 보세요. G⁰에서 G^L까지 메시지 패싱을 거듭해 이웃의 이웃까지 메시지가 전달돼도, 모두 같은 물리 시각 t_n에서 일어난 일입니다. 천은 아직 움직이지 않았습니다.
+
+[click]
+마지막에 가속도로 위치를 바꿨을 때, 즉 메시 M^t_n이 M^t_n+1로 바뀔 때 비로소 물리 시간 한 스텝이 흘렀죠.
+
+[click]
+그럼 물리 상태에 모델 출력값을 더하는 식을 봤을 때, 그 값이 시간 미분인지 어떻게 구별할 수 있을까요? residual update를 배운다는 게 곧 물리적인 시간 미분을 배운다는 뜻일까요?
+-->
 
 ---
 section: Part 2 · Towards a Foundation Model
@@ -268,6 +340,18 @@ clicks: 2
 .vf-key { font-size: 17px; margin-top: 14px; }
 </style>
 
+<!--
+주변과 온도 차이가 지금 20 K이고, 1분마다 그 차이가 절반으로 줄어드는 물체입니다. **지금 얼마나 빨리 식고 있나요?** 접선의 기울기는 분당 약 마이너스 13.9 K입니다. 이런 순간 변화율을 상태마다 주는 게 vector field입니다. 모델이 f_θ를 배웠다면 다음 상태는 ODE solver로 구합니다.
+
+[click]
+이번에는 **1분 뒤 온도 차이가 얼마인가요?** 곡선을 따라가면 10 K입니다. 현재 상태에서 정해진 시간 뒤의 상태로 바로 보내는 게 flow map입니다.
+
+1분 내내 처음 기울기로 식지는 않습니다. 온도 차이가 줄면서 식는 속도도 느려지니까요. 실제로 1분 동안 바뀐 양은 마이너스 10 K입니다.
+
+[click]
+이걸 residual update로 써 보면, 모델 출력 M_θ는 1분이라는 유한한 시간 동안의 변화량입니다. 모델이 20에 마이너스 10을 더해서 답을 맞혔다면, 모델 출력의 단위는 K입니다. 이걸 곧바로 분당 몇 K라는 순간 변화율로 읽을 수는 없습니다. residual update가 꼭 시간 미분을 나타내는 건 아닙니다.
+-->
+
 ---
 section: Part 2 · Towards a Foundation Model
 clicks: 2
@@ -282,6 +366,16 @@ clicks: 2
 <style>
 .ar-wrap { margin-top: 40px; }
 </style>
+
+<!--
+여기서는 관측한 세 장 u₀, u₁, u₂로 바로 다음 한 장 û₃를 예측합니다. 그다음에도 실제 관측값이 계속 들어온다고 가정하지 않겠습니다.
+
+[click]
+맨 앞 장을 빼고 방금 예측한 장을 맨 뒤에 넣습니다. 같은 모델에 이 세 장을 다시 주면 한 스텝 더 갈 수 있습니다. 이게 **autoregressive rollout**입니다.
+
+[click]
+점선 테두리를 따라가 보세요. 맨 오른쪽 û₆를 예측할 때는 입력 세 장이 모두 모델이 만든 값입니다. 한 번의 작은 오차도 다음 입력에 섞여 rollout 동안 쌓일 수 있기 때문에 장기 예측은 따로 평가해야 합니다.
+-->
 
 ---
 section: Part 2 · Towards a Foundation Model
@@ -317,6 +411,18 @@ clicks: 2
 .gz-ex .thumb { border: 1px solid var(--rule); border-radius: 2px; }
 .gz-q { margin: 16px auto 0; width: 640px; }
 </style>
+
+<!--
+‘처음 보는 문제에서도 잘했다’는 말을 들으면 무엇이 달라졌는지부터 확인해야 합니다.
+
+같은 원기둥 유동에서도 초기 속도장, Reynolds 수, 장애물 모양, 격자 간격을 바꿀 수 있습니다. 조건이 달라지면서 층류가 난류로 바뀔 수도 있습니다.
+
+[click]
+유체의 속도장에서 배운 걸 화학종의 농도 패턴, 즉 reaction–diffusion에 쓴다면 물리계 자체를 건너가는 **cross-system**입니다.
+
+[click]
+시뮬레이션으로 배운 모델에 실제 실험을 보여 주면 **sim-to-real**이고요. 이 구분들은 겹칠 수 있습니다. 앞으로 볼 결과마다 어떤 경계를 넘은 건지 짚어 보겠습니다. 오늘의 질문은 이겁니다. 하나의 모델이 서로 다른 물리계의 dynamics를 예측할 수 있을까요?
+-->
 
 ---
 section: Part 2 · Towards a Foundation Model
@@ -368,6 +474,16 @@ clicks: 2
 .fmb.big.tall { height: 276px; }
 .fm-key { margin-top: 10px; font-size: 17px; }
 </style>
+
+<!--
+첫째 줄은 유체가 움직이고, 둘째 줄은 음파가 퍼지고, 셋째 줄은 반응과 확산으로 농도 무늬가 바뀝니다. 지금은 Model A, B, C처럼 각자 전용 모델을 씁니다.
+
+[click]
+가운데 세 모델을 하나로 합쳐 보겠습니다. 물리량은 서로 달라도 과거 몇 장에서 다음 한 장을 예측한다는 문제를 공유할 수 있습니다. 이렇게 여러 물리계로 사전학습한 모델이 오늘 이야기하는 **physics foundation model**입니다.
+
+[click]
+진짜 시험대는 맨 아래 물음표 칸입니다. 학습에서 통째로 빼 둔 물리계를 가져왔을 때도 더 적은 데이터와 학습으로 잘 적응할 수 있을까요?
+-->
 
 ---
 section: Part 2 · Towards a Foundation Model
@@ -436,3 +552,28 @@ clicks: 7
 .tw-lines { display: flex; flex-direction: column; align-items: center; gap: 2px; margin-top: 12px; font-size: 17px; font-weight: 600; color: var(--fg); }
 .tw-q { margin: 12px auto 0; width: 600px; }
 </style>
+
+<!--
+여기서는 질문을 두 개로 나눠야 합니다. 첫째, 사전학습 때 이 종류의 물리계를 봤나요? 이미 본 계의 새 초기조건과, 물리계 전체를 사전학습에서 빼 둔 held-out system은 다릅니다.
+
+[click]
+둘째, 평가할 문제에 맞춰 가중치를 다시 바꿨나요? θ를 그대로 쓰면 **zero-shot**입니다.
+
+[click]
+추가 데이터로 가중치를 θ′로 조정하면 **fine-tuning**입니다. 그리고 실험의 첫 두 프레임을 입력으로 보여 줘도 가중치는 그대로일 수 있습니다. 잠시 뒤 실제 수조 결과를 볼 때 이 점이 중요합니다.
+
+[click]
+그 전에 입력부터 맞춰야 합니다. 2차원 온도는 한 점에 값 하나지만 3차원 속도는 방향별 값이 필요합니다. 3차원 압력은 다시 스칼라고요.
+
+[click]
+우선 물리량 자체가 다릅니다.
+
+[click]
+공간 차원도 2차원과 3차원으로 다릅니다.
+
+[click]
+해상도와 시간 스케일도 데이터마다 다릅니다.
+
+[click]
+이걸 한 모델이 어떻게 받을까요?
+-->

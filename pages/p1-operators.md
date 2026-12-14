@@ -35,6 +35,22 @@ clicks: 4
 .so-t { font-size: 18px; }
 </style>
 
+<!--
+이 그림에서 검은 점의 의미가 중간에 바뀝니다. 먼저 그림 전체를 한번 보시죠.
+
+[click]
+왼쪽 영역의 점은 공간의 한 위치입니다. 입력 조건을 하나 정하면 해 u가 하나 정해지고, 그 위치 x에서 함수값 u(x) 하나를 읽을 수 있죠.
+
+[click]
+가운데 타원 안의 점 하나는 옆에 붙은 작은 그림 전체, 즉 **입력 함수 하나**입니다. 점선을 따라 오른쪽으로 가면 그 입력에 대응하는 해 함수 하나가 나옵니다.
+
+[click]
+모든 입력 a에 대해 이렇게 해 u를 짝지어 주는 규칙이 **solution operator**, 해 연산자 G†입니다.
+
+[click]
+아까 온도 문제라면 처음 온도 분포 a를 통째로 받아서, 정해진 시간 T가 지난 뒤의 온도 분포 u(T, ·) 전체를 돌려줍니다.
+-->
+
 ---
 section: Part 1 · Towards Faster Simulation
 clicks: 3
@@ -77,6 +93,19 @@ clicks: 3
 .ol-key { position: absolute; right: 60px; bottom: 60px; font-size: 20px; }
 </style>
 
+<!--
+바로 앞 그림의 점선 한 줄이 이제 훈련 표본 하나입니다. 초기조건을 여러 번 바꿔 수치해법으로 풀어 놓으면 입력 함수 a_j와 해 함수 u_j의 쌍이 N개 쌓입니다.
+
+[click]
+그 쌍마다 같은 모델 G_θ를 적용합니다. 여기서 한 번의 오차는 예측한 온도 분포 전체가 기준 분포와 얼마나 다른지를 재고, 그걸 여러 문제에 걸쳐 평균합니다.
+
+[click]
+학습이 끝나면 비슷한 범위의 새 초기조건 a_new에 같은 가중치를 그대로 씁니다.
+
+[click]
+**Train once, infer many times.** 처음에 데이터를 만들고 학습하는 비용을 치른 뒤, 반복해서 풀 때 그 비용을 나눠 부담하는 셈입니다.
+-->
+
 ---
 section: Part 1 · Towards Faster Simulation
 clicks: 2
@@ -108,6 +137,22 @@ clicks: 2
 .di-tab td, .di-tab th { width: 50%; padding: 6px 14px; }
 .di-lines { position: absolute; left: 40px; bottom: 120px; width: 150px; font-size: 15px; font-weight: 700; color: var(--navy); line-height: 1.4; display: flex; flex-direction: column; gap: 10px; }
 </style>
+
+<!--
+위 표처럼 보통 신경망은 정해진 길이의 벡터를 벡터로 보내고, neural operator는 함수를 함수로 보냅니다.
+
+방금은 초기 온도 분포를 바꿨습니다. 이번에는 뜨거운 곳 두 군데를 그대로 두고, 같은 온도장을 몇 개의 숫자로 표현할지만 바꿔 보죠. 지금은 한 변이 16칸입니다.
+
+[click]
+32칸으로 늘려도 두 장 사이의 θ는 그대로입니다.
+
+[click]
+64칸까지 늘려도 마찬가지입니다. 격자점의 개수가 달라져도 **같은 파라미터**로 계산한다는 뜻입니다.
+
+여기서 말하는 **discretization invariance**에는 조건이 하나 더 있습니다. 격자를 촘촘하게 할수록 서로 다른 격자에서 계산한 결과가 같은 연산자의 출력으로 수렴해야 합니다.
+
+그 출력이 실제 물리 해와 얼마나 가까운지는 별도로 확인해야 합니다. 화면의 열지도는 같은 함수를 서로 다른 격자로 표현한 예시입니다.
+-->
 
 ---
 section: Part 1 · Towards Faster Simulation
@@ -172,6 +217,28 @@ clicks: 6
 .na-eq.s2 :deep(.t-w), .na-eq.s3 :deep(.t-k), .na-eq.s4 :deep(.t-s) { color: var(--c-focus); }
 </style>
 
+<!--
+neural operator 전체는 lifting P, 여러 층 L, projection Q를 차례로 합성한 구조입니다. 하나씩 보겠습니다.
+
+[click]
+온도장 위의 한 점을 정해 보겠습니다. 맨 앞의 **lifting** P는 그 지점의 온도와 두 좌표를 받아 여러 채널의 특징 벡터로 바꿉니다.
+
+[click]
+그다음 한 층을 확대해 볼게요. 아래쪽 W는 같은 위치의 채널끼리 섞습니다. 이 경로만 따라가면 멀리 떨어진 곳의 온도가 바뀌어도 여기선 알 길이 없겠죠.
+
+[click]
+위쪽 K가 그 정보를 가져옵니다. 다른 위치의 값들을 모아 오는 전역 경로입니다.
+
+[click]
+두 경로의 결과를 합쳐 비선형 함수 σ를 거치고, 이 과정을 여러 층 반복합니다.
+
+[click]
+마지막 **projection** Q는 각 위치의 특징을 다시 온도 한 값으로 바꿉니다.
+
+[click]
+그럼 중간에 다른 위치의 정보를 모으는 이 연산 K는 어떻게 생겼을까요?
+-->
+
 ---
 section: Part 1 · Towards Faster Simulation
 clicks: 4
@@ -229,6 +296,22 @@ clicks: 4
 .kio-cost .ptab td { padding: 4px 10px; }
 </style>
 
+<!--
+식의 x는 출력을 구할 자리이고, y는 정보를 가져올 모든 자리입니다. v(y)는 y에서의 특징, κ_θ(x, y)가 학습하는 커널입니다.
+
+[click]
+격자 위에서는 이 적분이 오른쪽 합으로 바뀝니다. 오른쪽에서 출력 한 칸 x_i를 골라 보죠. 왼쪽의 각 입력값에 가운데 커널이 정한 가중치와 각 칸이 대표하는 면적 w_j를 곱해 더합니다. 그 합이 오른쪽 한 칸에 들어갑니다.
+
+[click]
+다른 칸을 고르면 왼쪽 입력은 그대로인데 가운데 가중치가 바뀝니다. 어디의 출력을 구하느냐에 따라 같은 정보도 다르게 반영합니다. (출력 칸을 직접 클릭해 옮겨 볼 수 있습니다.)
+
+[click]
+출력점이 N개이고 매번 입력점 N개를 다 보면 N²쌍입니다. 한 변이 16칸에서 64칸으로 늘면 계산할 점 쌍은 6만 5천여 개에서 1,600만 개 넘게, **256배**가 됩니다.
+
+[click]
+반복되는 계산을 줄여 볼 수 있을까요?
+-->
+
 ---
 section: Part 1 · Towards Faster Simulation
 clicks: 4
@@ -270,6 +353,24 @@ clicks: 4
 .ct .as { font-size: 17px; color: var(--fg-muted); font-style: italic; }
 .ct-q { font-size: 18px; margin-top: 14px; }
 </style>
+
+<!--
+앞의 커널 적분에서 시작합니다.
+
+[click]
+커널에 조건 하나를 걸어 보겠습니다. 두 점을 같이 옮겨도 둘 사이의 관계가 같다면, 커널에는 상대적인 변위 x−y만 남습니다.
+
+주기 영역에서 이렇게 놓으면 위 적분이 익숙한 **convolution**이 됩니다. 출력 위치가 바뀌어도 같은 커널을 옮겨 가며 쓰는 셈이죠.
+
+[click]
+합성곱 정리를 쓰면 Fourier 공간에서 주파수별로 곱한 뒤 다시 돌아오면 됩니다.
+
+[click]
+균일한 격자에서 FFT를 쓰면 이 계산량이 N²에서 N log N 규모로 줄어듭니다.
+
+[click]
+그런데 어차피 여기서 곱하는 건 커널의 주파수 응답 F(κ_θ)입니다. 이 부분을 바로 학습하면 어떨까요?
+-->
 
 ---
 section: Part 1 · Towards Faster Simulation
@@ -325,6 +426,28 @@ clicks: 6
 .fl-eq.s3 :deep(.t-k), .fl-eq.s6 :deep(.t-k), .fl-eq.s4 :deep(.t-w), .fl-eq.s5 :deep(.t-s) { color: var(--c-focus); }
 </style>
 
+<!--
+그 아이디어가 **Fourier Neural Operator**, FNO입니다. 방금 커널을 Fourier 변환한 자리에 학습할 파라미터 R_θ를 넣었습니다.
+
+[click]
+전체 구조를 보면 앞의 lifting P와 뒤의 projection Q는 그대로입니다. 달라진 건 중간 층에서 멀리 떨어진 위치끼리 정보를 주고받는 방식입니다.
+
+[click]
+Fourier layer 하나를 확대하면 두 경로가 있습니다.
+
+[click]
+위쪽 spectral path는 특징을 Fourier 변환해서 모드별로 R로 바꾼 다음 공간으로 돌아옵니다.
+
+[click]
+아래쪽 pointwise path W는 각 위치에서 채널을 섞습니다.
+
+[click]
+두 결과를 더하고 활성화 함수 σ를 통과시키면 한 층이 끝납니다.
+
+[click]
+이제 위쪽 경로만 떼서, 파형 하나가 어떻게 달라지는지 보겠습니다.
+-->
+
 ---
 section: Part 1 · Towards Faster Simulation
 clicks: 6
@@ -361,6 +484,28 @@ clicks: 6
 .sc-eq .ph { font-size: 14px; color: var(--fg-muted); font-style: italic; }
 </style>
 
+<!--
+왼쪽 파형은 한 바퀴에 한 번, 네 번, 아홉 번 진동하는 세 성분을 합친 겁니다.
+
+[click]
+FFT를 해 보면 가운데 막대 세 개가 각각의 크기를 보여 줍니다.
+
+[click]
+이제 남길 모드의 상한 K를 정합니다. K가 9면 세 성분이 모두 남습니다.
+
+[click]
+상한을 9에서 4로 내리겠습니다. 오른쪽에서 가장 촘촘한 물결이 사라지죠.
+
+[click]
+1까지 내리면 큰 사인파 하나만 남습니다.
+
+[click]
+다시 세 성분을 살리고 막대 하나, 4번 모드를 골라 보겠습니다. 실제 층에서는 이 주파수에 특징 채널이 여러 개 있습니다. **주파수 번호는 그대로 두고**, 그 안의 채널들을 복소수 행렬로 섞습니다. 유지한 모드마다 서로 다른 행렬을 학습합니다.
+
+[click]
+바뀐 계수들을 역변환하면 오른쪽 공간 파형을 얻습니다.
+-->
+
 ---
 section: Part 1 · Towards Faster Simulation
 clicks: 6
@@ -395,6 +540,28 @@ clicks: 6
 .hr-op .katex-display { margin: 2px 0; }
 .hr-op .muted { font-size: 15px; }
 </style>
+
+<!--
+아까 파형을 그대로 고리의 초기 온도라고 생각해 보죠. 주기 경계를 둔 열방정식입니다. 이번에 움직이는 건 실제로 열이 퍼지는 시간입니다.
+
+[click]
+Fourier 공간으로 가면, 공간에 대해 두 번 미분할 때 각 모드에 −k²이 곱해집니다. 그래서 파수가 두 배면 감쇠율은 네 배가 됩니다. 이 관계를 뒤에서 한 번 더 쓰겠습니다.
+
+[click]
+풀면 시간 T 뒤 각 모드는 감쇠 인자 e^(−αk²T)만큼 줄어듭니다.
+
+[click]
+화면 아래에 초기 온도, 모드별 막대, 시간 T 뒤 온도가 나와 있습니다. 지금은 T = 0이라 그대로입니다.
+
+[click]
+시간을 조금만 흘려도 아홉 번 진동하는 성분부터 빠르게 작아집니다.
+
+[click]
+앞에선 기준을 정해 막대를 잘라 냈고, 여기선 각 막대가 자기 속도로 연속적으로 줄어듭니다.
+
+[click]
+파수가 0이면 감쇠 인자가 1입니다. 평균 온도는 그대로라는 뜻이죠. 이 물리계의 해 연산자를 쓰고 보니 방금 본 FNO와 모양이 꽤 비슷합니다.
+-->
 
 ---
 section: Part 1 · Towards Faster Simulation
@@ -446,6 +613,22 @@ clicks: 4
 .pi-q { font-size: 20px; margin-top: 20px; max-width: 760px; }
 </style>
 
+<!--
+위 식은 열방정식의 해 연산자입니다. 실제 온도를 받아 물리 법칙으로 정해진 숫자 하나를 모드마다 곱합니다. 이 식 하나로 최종 온도까지 나옵니다.
+
+[click]
+아래는 FNO의 spectral path입니다. 두 식 모두 변환하고, 곱하고, 다시 돌아옵니다. 그러면 아래 R_ℓ을 들여다보면 열확산계수를 읽을 수 있을까요?
+
+[click]
+표로 비교해 보면, 아래에서 곱하는 건 실수 하나가 아니라 숨은 특징들을 섞는 복소수 행렬입니다. 그리고 한 층의 한쪽 경로만 보고 있고, 그 뒤에도 다른 경로와 비선형 연산이 남아 있습니다.
+
+[click]
+그래서 먼저 모델 전체에 같은 초기 온도를 넣고 응답을 비교해야 합니다.
+
+[click]
+모든 모드에서 감쇠하는 정도를 잘 맞힌다면, 그때는 확산을 이해했다고 말해도 될까요?
+-->
+
 ---
 section: Part 1 · Towards Faster Simulation
 clicks: 3
@@ -491,3 +674,16 @@ clicks: 3
 .gm .col { display: flex; flex-direction: column; align-items: center; gap: 4px; }
 .fx-q { font-size: 18px; margin-top: 4px; }
 </style>
+
+<!--
+첫째, 아까 상한을 4로 두면 9번 모드는 Fourier 경로에서 직접 변환하지 못합니다. 다만 다른 경로와 비선형 연산을 거친 최종 출력에는 고주파가 나타날 수도 있습니다.
+
+[click]
+둘째, 예측 오차가 작아도 평균 온도가 정확히 보존될까요? 아래 등호는 앞에서 본 0번 모드 얘기입니다. 데이터 오차만 줄여서는 새 입력에서도 이 등호가 성립한다고 보장하기 어렵습니다.
+
+[click]
+셋째, 오른쪽 판의 구멍 둘레를 보세요. 표준 FFT가 쓰는 직교 격자보다 삼각형 메시가 곡선 경계를 따라가기 편합니다.
+
+[click]
+그렇다면 이 메시의 점과 선을 그대로 써서 물리량이 어떻게 변할지 배울 수 있을까요?
+-->

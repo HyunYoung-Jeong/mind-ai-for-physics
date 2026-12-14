@@ -57,6 +57,20 @@ clicks: 3
 .mg-tab td:first-child { color: var(--navy); font-weight: 600; width: 130px; }
 </style>
 
+<!--
+같은 점에 연결된 두 이웃이 모두 이 점보다 10 K 높다고 해 보죠. Case A는 1 cm, Case B는 2 cm 떨어져 있습니다. 온도 차이는 같지만 거리당 변화는 각각 10 K/cm와 5 K/cm입니다.
+- 그래서 메시에서는 값뿐 아니라 **점들 사이의 공간 관계**도 같이 알아야 합니다.
+
+[click]
+**MeshGraphNets**에서는 메시를 그래프 G = (V, E)로 옮깁니다. 먼저 꼭짓점, 즉 노드에는 물리량 q_i와 노드 종류 n_i를 담습니다.
+
+[click]
+연결선, 즉 엣지에는 두 점이 어느 방향으로 얼마나 떨어져 있는지, 상대 위치와 거리를 담습니다.
+
+[click]
+CylinderFlow에서는 노드마다 운동량과 노드 종류를 줍니다. 노드 종류는 유체, 벽, 입구, 출구입니다. 같은 운동량이라도 유체 내부인지, 벽이나 입구에 있는 점인지를 모델이 구별할 수 있습니다.
+-->
+
 ---
 section: Part 1 · Towards Faster Simulation
 clicks: 6
@@ -113,6 +127,28 @@ clicks: 6
 .hops span.on { color: var(--c-learned); }
 .mp-key { font-size: 16px; }
 </style>
+
+<!--
+원기둥 뒤의 한 점 i를 골랐습니다. 이 점에서 다음 상태를 예측하려면 이웃에게 어떤 정보를 받아야 할까요? 이웃은 i와 엣지로 연결된 점들입니다.
+
+[click]
+먼저 연결선 하나를 따라가 보죠. 양 끝점의 특징과 그 사이의 엣지 정보를 같이 넣어, 이웃이 보내는 **message** e′_ij를 계산합니다.
+
+[click]
+같은 계산을 모든 이웃에 대해 합니다. 이웃마다 메시지가 하나씩 들어옵니다.
+
+[click]
+들어오는 메시지를 모두 더한 뒤, 원래 그 점이 가지고 있던 특징과 함께 써서 새 특징 v′_i를 만듭니다. 실제로는 모든 점에서 이 계산이 동시에 일어납니다.
+
+[click]
+이게 한 번의 message passing입니다. 바로 옆 이웃까지의 정보가 들어왔습니다.
+
+[click]
+한 번 더 반복하면 이웃의 이웃 정보까지 옵니다.
+
+[click]
+세 번째에서 영역이 한 겹 더 넓어집니다. 이렇게 세 겹으로 넓어지는 동안에도 왼쪽 위의 **물리 시각 t_n은 그대로**입니다. L번의 message passing이 모두 한 물리 시간 스텝 안에서 일어납니다.
+-->
 
 ---
 section: Part 1 · Towards Faster Simulation
@@ -178,6 +214,25 @@ clicks: 5
 .ep-tab td { padding: 4px 6px; }
 .ep-tab td:first-child { font-weight: 700; width: 110px; }
 </style>
+
+<!--
+천이 구에 닿거나 접히는 장면을 보겠습니다. 천을 따라가면 멀리 돌아가야 하는 두 점도 공간에서는 바로 맞닿을 수 있습니다.
+
+[click]
+Encoder는 현재 메시 M^t를 그래프로 바꿉니다. 회색 선은 원래 천의 연결, mesh-space edge이고, 빨간 선은 실제 공간에서 가까워져 접촉할 수 있는 점들을 잇는 world-space edge입니다.
+
+[click]
+Processor가 두 종류의 엣지 위에서 메시지를 L번 주고받습니다. 이 동안 시각은 계속 t입니다.
+
+[click]
+Decoder에서 파란 화살표로 나온 값은 각 점의 가속도입니다.
+
+[click]
+현재 위치와 이전 위치에 이 가속도를 반영해 다음 위치를 구하는 순간, 비로소 물리 시간이 한 칸 갑니다.
+
+[click]
+새 상태 M^{t+1}에서 이 과정을 다시 시작하면, 한 스텝씩 학습한 모델로 천이 움직이는 전체 궤적을 만들 수 있습니다. 이걸 iterative rollout이라고 합니다.
+-->
 
 ---
 section: Part 1 · Towards Faster Simulation
@@ -245,6 +300,19 @@ clicks: 3
 .sp .ph { font-size: 13px; }
 </style>
 
+<!--
+원기둥 유동에선 메시 자체가 고정된 삼각형 메시입니다. 입력은 운동량과 노드 종류이고, 다음 시각으로 넘겨야 할 물리량은 운동량입니다.
+
+[click]
+모델은 운동량의 시간 변화율과 압력을 출력합니다. 변화율은 시간 간격 Δt만큼 적분해 운동량을 갱신하고, 압력은 출력에서 바로 읽습니다.
+
+[click]
+갱신한 운동량을 다음 입력에 다시 넣으면 지금 같은 영상이 나옵니다. 색은 가로 방향 속도입니다. 원기둥 뒤에서 와류가 번갈아 떨어져 하류로 이동하는 모습을 봐 주세요.
+
+[click]
+이 실험에서 같은 8코어 CPU로 한 스텝 전체를 비교하면 COMSOL은 820 ms, MeshGraphNets는 그래프 구성까지 포함해 168 ms입니다. 약 4.9배 차이입니다.
+-->
+
 ---
 section: Part 1 · Towards Faster Simulation
 ---
@@ -272,6 +340,15 @@ section: Part 1 · Towards Faster Simulation
 .cm-tab td:first-child, .cm-tab th:first-child { width: 150px; color: var(--navy); font-weight: 600; }
 .cm-tab tr.eqrow td:not(:first-child) { font-size: 18px; }
 </style>
+
+<!--
+세 방법을 구분할 때는 **학습한 모델에 다음번에 뭘 넣을 수 있나**를 생각해 보시면 됩니다. 표의 Input 줄입니다.
+- PINN에는 좌표를 넣습니다. 이미 풀어 놓은 한 문제에서 원하는 지점의 값을 꺼냅니다.
+- FNO에는 새로운 입력 함수, 예를 들어 새 초기 분포를 넣습니다. 같은 모델로 해 함수 전체를 한 번에 받습니다.
+- MeshGraphNets에는 현재 메시 상태를 넣습니다. 상태를 갱신하고 그 결과를 다시 넣어서 미래로 진행합니다.
+
+이 중 두 번째, FNO처럼 입력과 출력이 모두 장인 문제를 광소자에서도 볼 수 있습니다.
+-->
 
 ---
 section: Part 1 · Towards Faster Simulation
@@ -314,6 +391,12 @@ section: Part 1 · Towards Faster Simulation
 .cbar { height: 86px; }
 </style>
 
+<!--
+광소자를 설계할 때는 소자 모양을 조금씩 바꿔 가며 빛이 어디로 가는지 확인하고 싶습니다. NeurOLight는 소자 구조와 파장, 광원 조건을 받아 내부 전자기장을 예측합니다. 위 그림에서 강조한 왼쪽이 입력, 오른쪽이 예측한 장입니다.
+- 아래 두 줄은 같은 소자에서 자기장의 실수부를 비교한 겁니다. 위가 NeurOLight 예측, 아래가 수치해, Ground Truth입니다. 밝고 어두운 간섭무늬가 어디에서 겹치는지 보시면 됩니다.
+- 이런 모델을 쓰면 많은 설계 후보를 빠르게 살펴볼 수 있습니다. 반대로 광소자가 이 계산을 도와줄 수도 있을까요?
+-->
+
 ---
 section: Part 1 · Towards Faster Simulation
 ---
@@ -348,6 +431,12 @@ section: Part 1 · Towards Faster Simulation
 .one-key { position: absolute; left: 40px; bottom: 42px; font-size: 22px; }
 </style>
 
+<!--
+이번에는 **빛으로 neural operator를 계산**하려는 연구입니다. 왼쪽 Architecture에서 강조한 두 경로, 실공간과 Fourier 공간을 나란히 처리하는 구조가 앞의 FNO와 닮았죠.
+- 오른쪽 사진은 그중 Fourier 경로의 회절 커널 하나를 구현하고 시험한 장치입니다. 사진이 보여 주는 실험 범위는 여기까지입니다.
+- 방금은 AI가 광소자 설계를 도왔고, 이번에는 광소자가 AI 연산을 맡았습니다.
+-->
+
 ---
 section: Part 1 · Towards Faster Simulation
 ---
@@ -375,6 +464,12 @@ section: Part 1 · Towards Faster Simulation
 .pn3 .mgw img { height: auto; width: 100%; }
 .pn3 .figcap { font-size: 16px; color: var(--fg); font-weight: 600; }
 </style>
+
+<!--
+앞에서 보신 방법들을 직접 써 볼 수 있는 도구도 있습니다. NVIDIA PhysicsNeMo는 물리 AI 모델을 개발하고 배포하는 PyTorch 기반 오픈소스 프레임워크입니다.
+- 왼쪽부터 윗벽을 움직였을 때의 유동, 다공성 물질 안의 압력, 원기둥 뒤의 와류입니다. 각각 PINN, FNO, MeshGraphNet으로 다루는 문제입니다.
+- 그러면 실제 반도체 설계에서는 이 도구를 계산의 어느 부분에 썼을까요?
+-->
 
 ---
 section: Part 1 · Towards Faster Simulation
@@ -413,3 +508,10 @@ section: Part 1 · Towards Faster Simulation
 .ss-perf .acc { font-size: 15px; border-left: 4px solid var(--blue); padding-left: 12px; }
 .ss-perf .acc b { font-size: 22px; color: var(--navy); }
 </style>
+
+<!--
+삼성전자와 NVIDIA가 소개한 사례입니다. 칩 안의 미세 배선과 여러 재료를 하나하나 구분해서 계산하면 격자가 아주 많아집니다.
+- 그래서 합성 레이아웃으로 작은 영역의 복잡한 구조를 보고, 그 영역이 전체적으로 열을 얼마나 잘 전달하는지 PhysicsNeMo 기반 AI로 예측합니다. 이 **유효 열전도도**를 더 큰 셀에 넣고 칩 전체의 열전달을 계산합니다. 그림 아래 흐름이 이 세 단계입니다.
+- 발표된 시간은 약 18시간과 41초입니다. 왼쪽은 약 10억 개의 복셀과 32코어 CPU, 오른쪽은 약 100만 개의 셀과 Hopper GPU 한 대입니다. 격자 규모와 하드웨어가 함께 바뀐 결과입니다.
+- 오른쪽 끝 99.17%도 범위를 짚고 넘어가겠습니다. 이 숫자는 **수직 방향 유효 열전도도**의 정확도입니다.
+-->

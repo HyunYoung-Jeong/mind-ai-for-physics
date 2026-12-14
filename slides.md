@@ -14,8 +14,8 @@ drawings:
   persist: false
 layout: cover
 week: 11
-speaker: "[Presenter name]"
-affiliation: "[Department] · Seoul National University"
+speaker: "Hyun Young Jeong"
+affiliation: "Rural Systems Engineering · Electric & Computer Engineering | Seoul National University"
 ---
 
 # AI for Physics:

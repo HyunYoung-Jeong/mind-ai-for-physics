@@ -42,7 +42,7 @@ clicks: 3
   </div>
 </div>
 
-<Src badge="schematic">Pfaff et al., ICLR 2021 (arXiv 2010.03409), §§3–4 · fixed mesh coordinates x<sub>i</sub> · the temperature gradient example motivates edge features</Src>
+<Src><a href="https://openreview.net/forum?id=roNqYL0_XP" target="_blank">Pfaff et al., ICLR 2021</a></Src>
 
 <style>
 .mg { display: grid; grid-template-columns: 560px 1fr; gap: 16px; align-items: center; margin-top: 18px; }
@@ -97,7 +97,7 @@ clicks: 6
   </div>
 </div>
 
-<Src badge="schematic">Pfaff et al., ICLR 2021 (arXiv 2010.03409), Eq. (1), fixed-mesh path only · f<sup>E</sup><sub>θ</sub>, f<sup>V</sup><sub>θ</sub> are learned MLPs; v<sub>i</sub>, e<sub>ij</sub> are encoded features · in practice every node and edge is updated · three rounds shown as an example</Src>
+<Src><a href="https://openreview.net/forum?id=roNqYL0_XP" target="_blank">Pfaff et al., ICLR 2021</a></Src>
 
 <style>
 .mp { display: grid; grid-template-columns: 590px 1fr; gap: 10px; align-items: center; margin-top: 6px; }
@@ -166,7 +166,7 @@ clicks: 5
   </div>
 </div>
 
-<Src badge="paper figure">Pfaff et al., ICLR 2021 (arXiv 2010.03409), Fig. 1 and §§3–4 · SphereDynamic · decoder output p<sub>i</sub> = acceleration a<sub>i</sub><sup>t</sup>; the paper's Δt = 1 written as a general time step</Src>
+<Src><a href="https://openreview.net/forum?id=roNqYL0_XP" target="_blank">Pfaff et al., ICLR 2021</a></Src>
 
 <style>
 .ep { display: grid; grid-template-columns: 620px 1fr; gap: 18px; align-items: center; margin-top: 10px; }
@@ -226,7 +226,7 @@ clicks: 3
 </div>
 </div>
 
-<Src :badge="$clicks >= 3 ? [] : ['paper video']">Pfaff et al., ICLR 2021 (arXiv 2010.03409), §4, Appendix A.5.1 (t<sub>full</sub> incl. graph construction vs. t<sub>GT</sub>) · video: authors' site sites.google.com/view/meshgraphnets, CylinderFlow rollouts (top: ground truth, bottom: prediction)</Src>
+<Src><a href="https://openreview.net/forum?id=roNqYL0_XP" target="_blank">Pfaff et al., ICLR 2021</a> · <a href="https://sites.google.com/view/meshgraphnets" target="_blank">MeshGraphNets project page</a></Src>
 
 <style>
 .cf { display: grid; grid-template-columns: 520px 1fr; gap: 24px; align-items: center; margin-top: 14px; }
@@ -265,8 +265,6 @@ section: Part 1 · Towards Faster Simulation
   </tbody>
 </table>
 
-<Src>Representative settings in this talk: PINN with fixed IC/BC, FNO from an input function to the solution at a fixed time, MeshGraphNets one step at a time</Src>
-
 <style>
 .cm-tab { font-size: 16.5px; margin-top: 10px; table-layout: fixed; }
 .cm-tab th { font-size: 16px; }
@@ -301,7 +299,7 @@ section: Part 1 · Towards Faster Simulation
   <img class="cbar" src="/figures/part-i/nl_cbar.png" alt="shared color scale">
 </div>
 
-<Src badge="paper figure">Gu et al., NeurIPS 2022, Fig. 2 (p. 3) and Fig. 8 (p. 7), NeurOLight column: predicted vs. numerical (FDFD) magnetic field, same device and color scale</Src>
+<Src><a href="https://proceedings.neurips.cc/paper_files/paper/2022/hash/5ddfb189c022a317ff1c72e6639079de-Abstract.html" target="_blank">Gu et al., NeurIPS 2022</a></Src>
 
 <style>
 .w-sci { color: var(--c-learned); font-weight: 700; } .w-dev { color: var(--blue); font-weight: 700; }
@@ -339,7 +337,7 @@ section: Part 1 · Towards Faster Simulation
 
 <div class="key one-key">Computing neural operators with light.</div>
 
-<Src badge="paper figure">Tang et al., Nature Communications 2025, Fig. 1a and Fig. 5a · the photo shows the setup that verified one diffractive-network kernel, not the full ONE</Src>
+<Src><a href="https://doi.org/10.1038/s41467-025-59847-3" target="_blank">Tang et al., Nat. Commun. 2025</a></Src>
 
 <style>
 .w-sci { color: var(--c-learned); font-weight: 700; } .w-dev { color: var(--blue); font-weight: 700; }
@@ -366,7 +364,7 @@ section: Part 1 · Towards Faster Simulation
   <div class="col"><div class="figlbl">MeshGraphNet</div><div class="mgw"><img src="/figures/part-i/cylinderflow_pred.png" alt="MeshGraphNets prediction of vortex shedding behind a cylinder"></div><div class="figcap">Vortex Shedding</div></div>
 </div>
 
-<Src>github.com/NVIDIA/physicsnemo · docs.nvidia.com/physicsnemo examples (LDC PINN, Darcy FNO, Vortex Shedding MGN) · images: PhysicsNeMo user guide (PINN, FNO); MeshGraphNet frame from Pfaff et al.'s CylinderFlow rollout (original authors' result)</Src>
+<Src><a href="https://docs.nvidia.com/physicsnemo/26.11/physicsnemo/examples_index.html" target="_blank">NVIDIA PhysicsNeMo</a> · <a href="https://openreview.net/forum?id=roNqYL0_XP" target="_blank">Pfaff et al., ICLR 2021</a></Src>
 
 <style>
 .pn-def { font-size: 19px; margin: 16px 0 26px; }
@@ -399,7 +397,7 @@ section: Part 1 · Towards Faster Simulation
   <div class="acc"><b>99.17%</b> accuracy in effective vertical thermal conductivity</div>
 </div>
 
-<Src>Samsung Semiconductor tech blog, NVIDIA AI Day Seoul 2026 joint session · ≈1,600× from coarser grid and GPU acceleration combined</Src>
+<Src><a href="https://semiconductor.samsung.com/news-events/tech-blog/samsung-showcases-ai-driven-semiconductor-engineering-research-and-collaboration-with-nvidia-at-nvidia-ai-day-seoul-2026/" target="_blank">Samsung Semiconductor</a></Src>
 
 <style>
 .ss-fig { width: 700px; margin: 0 auto; }

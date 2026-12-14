@@ -27,7 +27,7 @@ clicks: 4
   </div>
 </div>
 
-<Src badge="paper figure">Li et al., PINO (arXiv 2111.03794), Fig. 3 · 2D fields illustrate function spaces; example: slide 17's heat equation</Src>
+<Src><a href="https://doi.org/10.1145/3648506" target="_blank">Li et al., ACM/IMS J. Data Sci. 2024</a></Src>
 
 <style>
 .so-fig { width: 720px; margin: 0 auto; }
@@ -65,7 +65,7 @@ clicks: 3
 
 <div class="key ol-key fade" :class="{ off: $clicks < 3 }">Train once, infer many times.</div>
 
-<Src>Li et al., FNO (arXiv 2010.08895), §2 · observation time T fixed and omitted · reference solutions in practice are numerical solutions</Src>
+<Src><a href="https://openreview.net/forum?id=c8P9NQVtmnO" target="_blank">Li et al., ICLR 2021</a></Src>
 
 <style>
 .ol { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
@@ -101,7 +101,7 @@ clicks: 2
   <div>Convergence under grid refinement</div>
 </div>
 
-<Src badge="illustration">Same fields resampled at cell centres, α and T fixed · Kovachki et al., JMLR 2023, Def. 4 · Li et al., FNO, §5.4 · convergence of 𝒢<sub>θ</sub>(a); accuracy vs. 𝒢†(a) is tested separately</Src>
+<Src><a href="https://jmlr.org/papers/v24/21-1524.html" target="_blank">Kovachki et al., JMLR 2023</a> · <a href="https://openreview.net/forum?id=c8P9NQVtmnO" target="_blank">Li et al., ICLR 2021</a></Src>
 
 <style>
 .di-tab { width: 620px; margin: 0 auto 14px; font-size: 17px; }
@@ -156,7 +156,7 @@ clicks: 6
   <Tex v-else display e="v_{\ell+1}(x)=\sigma\left(W_\ell v_\ell(x)+\boxed{\htmlClass{tc-focus}{(\mathcal K_\ell v_\ell)(x)}}+b_\ell(x)\right)" />
 </div>
 
-<Src badge="paper figure">Kovachki et al., JMLR 2023, Fig. 2 (top) · ℓ = layer index; x = a position in space (two coordinates in 2D); label Q added on the last arrow</Src>
+<Src><a href="https://jmlr.org/papers/v24/21-1524.html" target="_blank">Kovachki et al., JMLR 2023</a></Src>
 
 <style>
 .na-fig { position: relative; width: 760px; margin: 2px auto 0; }
@@ -213,7 +213,7 @@ clicks: 4
   </div>
 </div>
 
-<Src :badge="$clicks >= 1 ? 'illustration' : []">Li et al., FNO (arXiv 2010.08895), §3 · one layer, ℓ omitted · illustrative single-channel kernel · w<sub>j</sub> = 1/N quadrature weights ≠ kernel weights</Src>
+<Src><a href="https://openreview.net/forum?id=c8P9NQVtmnO" target="_blank">Li et al., ICLR 2021</a></Src>
 
 <style>
 .kio-eq { font-size: 1.05em; display: flex; flex-direction: column; align-items: center; }
@@ -262,7 +262,7 @@ clicks: 4
   </template>
 </div>
 
-<Src>Li et al., FNO (arXiv 2010.08895), §§3–4 · periodic domain · cost: one layer, uniform grid of N points, channels fixed</Src>
+<Src><a href="https://openreview.net/forum?id=c8P9NQVtmnO" target="_blank">Li et al., ICLR 2021</a></Src>
 
 <style>
 .ct { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 360px; font-size: 1.3em; gap: 4px; }
@@ -311,7 +311,7 @@ clicks: 6
   </div>
 </template>
 
-<Src :badge="$clicks >= 1 ? 'paper figure' : []">Li et al., FNO (arXiv 2010.08895), Fig. 2 and §4 · bias omitted as in the paper's figure · the paper's last layer index T = our L</Src>
+<Src><a href="https://openreview.net/forum?id=c8P9NQVtmnO" target="_blank">Li et al., ICLR 2021</a></Src>
 
 <style>
 .fl0 { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 340px; font-size: 1.3em; }
@@ -350,7 +350,7 @@ clicks: 6
   <Tex v-else display e="w(x)=\mathcal F^{-1}\!\left[\htmlClass{tc-learned}{R_\ell}\cdot\mathcal F(v_\ell)\right](x)" />
 </div>
 
-<Src badge="illustration">Spectral branch only · Illustrative weights (retained modes × 1 in truncation) · bars = sine amplitudes of positive modes; the real transform pairs ±k to keep the output real · Li et al., FNO, §4</Src>
+<Src><a href="https://openreview.net/forum?id=c8P9NQVtmnO" target="_blank">Li et al., ICLR 2021</a></Src>
 
 <style>
 .sc-eq { display: flex; justify-content: center; font-size: 1.05em; min-height: 60px; }
@@ -386,8 +386,6 @@ clicks: 6
     <span class="muted"><Tex e="k=0" />: factor 1 → the mean temperature is preserved</span>
   </div>
 </template>
-
-<Src :badge="$clicks >= 3 ? 'computed' : []">Exact solution, α = 1; amplitudes × e<sup>−αk²T</sup> (k = 1: 0.970 / 0.819, k = 4: 0.278 / 0.018, k = 9: 0.018 / ≈0 at T = 0.03 / 0.2) · dashed bars = initial amplitudes</Src>
 
 <style>
 .hr0 { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 340px; font-size: 1.3em; }
@@ -430,7 +428,7 @@ clicks: 4
   <div v-if="$clicks === 4" class="qframe pi-q">If a neural network learns the correct frequency response, has it learned the physics of diffusion?</div>
 </div>
 
-<Src>Li et al., FNO (arXiv 2010.08895), Fig. 2 and §4 · each FNO layer adds a pointwise path and applies a nonlinearity, so single entries of R<sub>ℓ</sub>(k) are not physical decay rates</Src>
+<Src><a href="https://openreview.net/forum?id=c8P9NQVtmnO" target="_blank">Li et al., ICLR 2021</a></Src>
 
 <style>
 .pi { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 370px; font-size: 1.2em; }
@@ -481,7 +479,7 @@ clicks: 3
   <div v-else class="qframe fx-q">Can we learn physical interactions directly on computational meshes?</div>
 </div>
 
-<Src :badge="$clicks >= 2 ? 'schematic' : []">Li et al., FNO (arXiv 2010.08895), p. 9 (spectral analysis) · periodic heat equation without sources conserves the mean · Li et al., Geo-FNO (arXiv 2207.05209): the regular-grid constraint of standard FFT-based FNO</Src>
+<Src><a href="https://openreview.net/forum?id=c8P9NQVtmnO" target="_blank">Li et al., ICLR 2021</a> · <a href="https://jmlr.org/papers/v24/23-0064.html" target="_blank">Li et al., JMLR 2023</a></Src>
 
 <style>
 .fx { display: flex; flex-direction: column; align-items: center; gap: 4px; }

@@ -51,8 +51,6 @@ clicks: 4
   <span v-else>The same curve can describe different physical phenomena.</span>
 </div>
 
-<Src badge="thought experiment">Exact exponential decay; prediction and ground truth assumed identical · cooling curve of slide 43</Src>
-
 <style>
 .ed-one { display: flex; flex-direction: column; align-items: center; margin-top: 4px; }
 .ed-leg { display: flex; gap: 26px; font-size: 14px; color: var(--fg-muted); margin-top: 2px; }
@@ -118,8 +116,6 @@ clicks: 6
 </div>
 <div v-else class="pe-final">Does perfect prediction uniquely determine the underlying physics?</div>
 
-<Src badge="schematic">Curves of slide 67</Src>
-
 <style>
 .pe-graphs { display: flex; justify-content: center; gap: 60px; transition: opacity var(--t-fast); }
 .pe-nm { font-size: 14px; font-weight: 700; color: var(--navy); text-align: center; padding: 1px 6px; border-radius: 3px; transition: background var(--t-fast), color var(--t-fast); }
@@ -184,8 +180,6 @@ clicks: 5
   </div>
 </div>
 
-<Src badge="computed">τ = 1/k; both curves follow y(t)/y₀ = e<sup>−s</sup> in dimensionless time s = t/τ</Src>
-
 <style>
 .xd-two { display: flex; justify-content: center; gap: 36px; margin-top: 2px; }
 .xd-col { display: flex; flex-direction: column; align-items: center; }
@@ -231,7 +225,7 @@ clicks: 6
   </table>
 </template>
 
-<Src badge="schematic">Stanford Encyclopedia of Philosophy: “Structuralism in the Philosophy of Mathematics” · “Models in Science”</Src>
+<Src><a href="https://plato.stanford.edu/entries/structuralism-mathematics/" target="_blank">Stanford Encyclopedia of Philosophy</a></Src>
 
 <style>
 .mp-one { display: flex; flex-direction: column; align-items: center; margin-top: 8px; }
@@ -281,8 +275,6 @@ clicks: 8
   </table>
   <div class="of-q fade" :class="{ off: $clicks < 8 }">Can a single framework determine the right physical entities and representations across domains?</div>
 </template>
-
-<Src badge="schematic">Representative entities and formalisms of each domain</Src>
 
 <style>
 .of-cards { display: flex; justify-content: center; gap: 50px; margin-top: 70px; }
@@ -347,7 +339,7 @@ clicks: 3
   <div class="gs-q">Which representation should a foundation model choose?</div>
 </template>
 
-<Src badge="illustration">G. I. Ogilvie, Astrophysical Fluid Dynamics notes, Univ. of Cambridge, §1.3 “Microphysical basis” · one illustrative snapshot</Src>
+<Src><a href="https://www.damtp.cam.ac.uk/user/gio10/afd_notes.pdf" target="_blank">Ogilvie, University of Cambridge</a></Src>
 
 <style>
 .gs-row { display: flex; gap: 40px; align-items: flex-start; margin-top: 6px; padding-left: 30px; }
@@ -415,7 +407,7 @@ clicks: 7
   <div v-if="$clicks === 7" class="cd-q">Can AI discover the language of physics itself?</div>
 </div>
 
-<Src badge="paper figure">McCabe et al., “Walrus”, arXiv 2511.15684v2, Fig. 1 and §3.1</Src>
+<Src><a href="https://proceedings.mlr.press/v306/mccabe26a.html" target="_blank">McCabe et al., ICML 2026</a></Src>
 
 <style>
 .cd-one { margin-top: 10px; }
@@ -470,7 +462,7 @@ clicks: 4
   <div>An experiment tests how well those assumptions describe the world.</div>
 </div>
 
-<Src badge="schematic">AlphaProof: Google DeepMind, Nature (2025), doi:10.1038/s41586-025-09833-y · formal proofs checked in Lean</Src>
+<Src><a href="https://doi.org/10.1038/s41586-025-09833-y" target="_blank">Hubert et al., Nature 2025</a></Src>
 
 <style>
 .vv { display: flex; justify-content: center; gap: 120px; margin-top: 4px; }
@@ -527,8 +519,6 @@ clicks: 5
   </div>
 </template>
 
-<Src :badge="$clicks >= 3 ? 'thought experiment' : []">Amplitudes at s = ln 2, coefficients fitted to the sin x data: diffusion e<sup>−k²s</sup> (k = 2 → 1/16), local cooling e<sup>−s</sup> = 1/2</Src>
-
 <style>
 .ex-list { list-style: none; padding: 0; margin: 90px auto 0; width: 520px; font-size: 26px; font-weight: 700; color: var(--navy); }
 .ex-list li { padding: 10px 0 10px 18px; border-left: 4px solid var(--blue); margin: 14px 0; }
@@ -574,7 +564,7 @@ clicks: 8
   <div class="ae-q fade" :class="{ off: $clicks < 8 }">What if AI could decide what to measure next?</div>
 </div>
 
-<Src badge="schematic">Wigley et al., “Fast machine-learning online optimization of ultra-cold-atom experiments”, Scientific Reports (2016)</Src>
+<Src><a href="https://doi.org/10.1038/srep25890" target="_blank">Wigley et al., Sci. Rep. 2016</a></Src>
 
 <style>
 .ae-list { list-style: none; padding: 0; margin: 26px auto 0; width: 480px; font-size: 23px; font-weight: 700; color: var(--navy); }
@@ -619,8 +609,6 @@ clicks: 1
   <div class="bs-strong">Double the spatial frequency. Measure the amplitude after the same interval.</div>
   <div>Diffusion leaves 6.25% of the initial amplitude. Local cooling leaves 50%.</div>
 </div>
-
-<Src badge="thought experiment">Predictions of the two hypotheses of slide 75 at s = ln 2; no new measurement shown</Src>
 
 <style>
 .rv { margin-left: 10px; font-size: 11px; font-weight: 700; color: var(--c-focus); border: 1px solid currentColor; border-radius: 3px; padding: 0 5px; text-transform: uppercase; vertical-align: 1px; }
@@ -676,7 +664,7 @@ clicks: 3
   <div class="sd-q">Has AI Learned Physics, or Just Its Outcomes?</div>
 </template>
 
-<Src>Raissi et al. 2017 · Kovachki et al., JMLR 2023 · Pfaff et al., ICLR 2021 · McCabe et al. 2025 · Manning-Coe et al., arXiv 2502.01739</Src>
+<Src><a href="https://doi.org/10.1016/j.jcp.2018.10.045" target="_blank">Raissi et al., J. Comput. Phys. 2019</a> · <a href="https://jmlr.org/papers/v24/21-1524.html" target="_blank">Kovachki et al., JMLR 2023</a> · <a href="https://openreview.net/forum?id=roNqYL0_XP" target="_blank">Pfaff et al., ICLR 2021</a> · <a href="https://proceedings.mlr.press/v306/mccabe26a.html" target="_blank">McCabe et al., ICML 2026</a> · <a href="https://arxiv.org/abs/2502.01739" target="_blank">Manning-Coe et al., arXiv 2025</a></Src>
 
 <style>
 .sd-tab { font-size: 16px; margin-top: 10px; }

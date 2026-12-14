@@ -22,8 +22,6 @@ section: Part 1 · Towards Faster Simulation
   </div>
 </div>
 
-<Src badge="illustration">Incompressible Navier–Stokes (momentum) · Maxwell–Ampère law · heat equation</Src>
-
 <style>
 .laws { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 34px; }
 .laws .col { display: flex; flex-direction: column; align-items: center; gap: 14px; }
@@ -77,8 +75,6 @@ section: Part 1 · Towards Faster Simulation
   </div>
 </div>
 
-<Src badge="schematic">FDM: explicit scheme for the heat equation u<sub>t</sub> = αu<sub>xx</sub> · FEM: plate with a hole; shaded = support of the linear basis function φ<sub>j</sub></Src>
-
 <style>
 .nm2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
 .nm2 .half { display: flex; flex-direction: column; align-items: center; }
@@ -120,8 +116,6 @@ $$
   </tbody>
 </table>
 
-<Src>Stability limit of the explicit (FTCS) scheme in d dimensions; both resolutions run at their stability limit; equal cost per grid point per step</Src>
-
 <style>
 .cc-tag { display: inline-block; font-size: 14px; color: var(--fg-muted); border: 1px solid var(--rule); border-radius: 3px; padding: 2px 10px; margin-top: 6px; }
 .cc-eq { font-size: 1.15em; margin: 14px 0 22px; }
@@ -149,7 +143,7 @@ section: Part 1 · Towards Faster Simulation
   </tbody>
 </table>
 
-<Src>Raissi et al., arXiv 1711.10561 (PINN) · Pfaff et al., arXiv 2010.03409 (MeshGraphNets) · Li et al., arXiv 2010.08895 (FNO)</Src>
+<Src><a href="https://doi.org/10.1016/j.jcp.2018.10.045" target="_blank">Raissi et al., J. Comput. Phys. 2019</a> · <a href="https://openreview.net/forum?id=roNqYL0_XP" target="_blank">Pfaff et al., ICLR 2021</a> · <a href="https://openreview.net/forum?id=c8P9NQVtmnO" target="_blank">Li et al., ICLR 2021</a></Src>
 
 <style>
 .sci-def { font-size: 19px; margin: 18px 0 26px; font-weight: 600; }

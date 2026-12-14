@@ -39,7 +39,7 @@ clicks: 3
   </div>
 </div>
 
-<Src badge="schematic">He et al., CVPR 2016 (arXiv 1512.03385), Fig. 2, residual building block redrawn · the original block applies ReLU after the addition; it is omitted from the simplified update</Src>
+<Src><a href="https://openaccess.thecvf.com/content_cvpr_2016/html/He_Deep_Residual_Learning_CVPR_2016_paper.html" target="_blank">He et al., CVPR 2016</a></Src>
 
 <style>
 .rn { display: grid; grid-template-columns: 370px 1fr; gap: 20px; align-items: center; margin-top: 16px; }
@@ -94,7 +94,7 @@ clicks: 3
   </template>
 </div>
 
-<Src :badge="[]">Chen et al., NeurIPS 2018 (arXiv 1806.07366), Eq. (1) · k = layer index, n = time-step index; ResNet may use a different θ<sub>k</sub> in every layer</Src>
+<Src><a href="https://papers.nips.cc/paper/2018/hash/69386f6bb1dfed68692a24c8686939b9-Abstract.html" target="_blank">Chen et al., NeurIPS 2018</a></Src>
 
 <style>
 .eu { display: flex; flex-direction: column; align-items: center; margin-top: 8px; font-size: 1.2em; }
@@ -144,7 +144,7 @@ clicks: 6
   </template>
 </div>
 
-<Src :badge="[]">Chen et al., NeurIPS 2018 (arXiv 1806.07366), Eqs. (1)–(2)</Src>
+<Src><a href="https://papers.nips.cc/paper/2018/hash/69386f6bb1dfed68692a24c8686939b9-Abstract.html" target="_blank">Chen et al., NeurIPS 2018</a></Src>
 
 <style>
 .no { display: flex; flex-direction: column; align-items: center; margin-top: 4px; font-size: 1.12em; }
@@ -193,7 +193,7 @@ clicks: 5
   </template>
 </div>
 
-<Src :badge="[]">Chen et al., NeurIPS 2018 (arXiv 1806.07366) · Pfaff et al., ICLR 2021 (arXiv 2010.03409), §§3–4 · the integration variable of a Neural ODE can be continuous depth or observation time, depending on the model</Src>
+<Src><a href="https://papers.nips.cc/paper/2018/hash/69386f6bb1dfed68692a24c8686939b9-Abstract.html" target="_blank">Chen et al., NeurIPS 2018</a> · <a href="https://openreview.net/forum?id=roNqYL0_XP" target="_blank">Pfaff et al., ICLR 2021</a></Src>
 
 <style>
 .ld { margin-top: 8px; }
@@ -255,8 +255,6 @@ clicks: 2
   </div>
 </div>
 
-<Src badge="illustration">Newton's law of cooling, u = T − T<sub>amb</sub>, u(t) = 20 K · 2<sup>−t / 1 min</sup> · slope at 20 K: −γ · 20 K = −13.9 K/min; change over 1 min: −10 K</Src>
-
 <style>
 .vf { display: grid; grid-template-columns: 525px 1fr; gap: 14px; align-items: start; margin-top: 2px; }
 .vf-l { display: flex; flex-direction: column; align-items: center; gap: 2px; }
@@ -280,8 +278,6 @@ clicks: 2
 <p class="subtitle">Using Predictions as Inputs</p>
 
 <div class="ar-wrap"><DynRollout :step="$clicks" /></div>
-
-<Src badge="illustration">Procedural cylinder wake (not simulation data), fixed view and colour range · cf. MeshGraphNets CylinderFlow, Pfaff et al., ICLR 2021 (arXiv 2010.03409) · frames chosen to show how the input window moves</Src>
 
 <style>
 .ar-wrap { margin-top: 40px; }
@@ -310,8 +306,6 @@ clicks: 2
 </table>
 
 <div class="qframe gz-q fade" :class="{ off: $clicks < 2 }">Can a single model predict the dynamics of different physical systems?</div>
-
-<Src :badge="$clicks >= 1 ? ['illustration'] : []">Evaluation axes can overlap (e.g. changing the Reynolds number can change the flow regime); row order does not indicate difficulty · thumbnails: procedural illustrations</Src>
 
 <style>
 .gz { font-size: 17px; margin-top: 4px; }
@@ -355,8 +349,6 @@ clicks: 2
 </div>
 
 <div class="key fm-key fade" :class="{ off: $clicks < 2 }">Transfer knowledge across physical systems with less task-specific data and training.</div>
-
-<Src badge="illustration">Procedural fields (cylinder wake, acoustic wavefront, reaction–diffusion pattern, shear layer), not simulation data · each row feeds a different physical system to the same model</Src>
 
 <style>
 .fm { position: relative; display: grid; grid-template-rows: 24px repeat(4, 66px); row-gap: 4px; margin-top: 2px; }
@@ -426,8 +418,6 @@ clicks: 7
   </div>
   <div class="qframe tw-q fade" :class="{ off: $clicks < 7 }">How can a single model represent such different physical systems?</div>
 </div>
-
-<Src :badge="$clicks >= 3 ? ['illustration'] : []">Held-out systems can also be fine-tuned; held-out vs. seen and zero-shot vs. fine-tuning are independent evaluation conditions<template v-if="$clicks >= 3"> · fields: procedural illustrations of a 2D scalar, a 3D vector and a 3D scalar field (slice)</template></Src>
 
 <style>
 .tl { margin-top: 0; }

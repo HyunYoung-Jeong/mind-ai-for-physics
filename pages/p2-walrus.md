@@ -31,7 +31,7 @@ clicks: 3
   </div>
 </div>
 
-<Src badge="paper figure">McCabe et al., Walrus (arXiv 2511.15684v2), Fig. 1 (bottom) &amp; §3.1 · top detail panels omitted · input = consecutive frames of one system</Src>
+<Src><a href="https://proceedings.mlr.press/v306/mccabe26a.html" target="_blank">McCabe et al., ICML 2026</a></Src>
 
 <style>
 .wl-stats { text-align: center; font-size: 19px; font-weight: 700; color: var(--navy); margin: -2px 0 6px; }
@@ -64,7 +64,7 @@ clicks: 3
   </div>
 </div>
 
-<Src badge="illustration">McCabe et al., Walrus (arXiv 2511.15684v2), Fig. 10 &amp; App. B.3 · illustrative dye field (exact advection–diffusion solution) on a 6×6 patch grid · teal = patches the query can attend to (causal in time, all positions in space), uniform highlight, not attention weights</Src>
+<Src><a href="https://proceedings.mlr.press/v306/mccabe26a.html" target="_blank">McCabe et al., ICML 2026</a></Src>
 
 <style>
 .sa-fig { margin-top: 10px; }
@@ -134,7 +134,7 @@ clicks: 4
   <div class="key wr-key fade" :class="{ off: $clicks < 4 }">Walrus is a spatiotemporal Transformer with a residual output connection.</div>
 </div>
 
-<Src :badge="['schematic', 'paper figure']">He et al. (arXiv 1512.03385), Fig. 2, output ReLU dimmed · McCabe et al., Walrus (arXiv 2511.15684v2), Fig. 1 · only the last observed field u<sub>t</sub> of U<sub>t</sub> takes the residual path · M<sub>θ</sub>(U<sub>t</sub>): change over a finite Δt</Src>
+<Src><a href="https://openaccess.thecvf.com/content_cvpr_2016/html/He_Deep_Residual_Learning_CVPR_2016_paper.html" target="_blank">He et al., CVPR 2016</a> · <a href="https://proceedings.mlr.press/v306/mccabe26a.html" target="_blank">McCabe et al., ICML 2026</a></Src>
 
 <style>
 .wr { display: grid; grid-template-columns: 320px 1fr; gap: 14px; align-items: end; margin-top: -4px; }
@@ -178,7 +178,7 @@ clicks: 4
   <div v-else-if="$clicks === 4" class="qframe wf-q">What has Walrus actually learned?</div>
 </div>
 
-<Src badge="paper figure">McCabe et al., Walrus (arXiv 2511.15684v2), Fig. 16 &amp; Table 1 · One-step: true history as input at each time · Steps 1–20 / 21–60: rollouts from the initial condition, window-averaged error summarized by the median · table values do not correspond to individual panels</Src>
+<Src><a href="https://proceedings.mlr.press/v306/mccabe26a.html" target="_blank">McCabe et al., ICML 2026</a></Src>
 
 <style>
 .wf-fig { width: 900px; margin: 6px auto 0; }
@@ -220,7 +220,7 @@ clicks: 3
 
 <div class="key et-key fade" :class="{ off: $clicks < 3 }">Walrus captured the late-time mixing behavior of a real experiment.</div>
 
-<Src badge="paper figure">Mukhopadhyay et al. (arXiv 2606.01470v2), Fig. 8 · Walrus pretrained without RTI, fine-tuned on RTI simulations · zero-shot: no weight update on tank data; after the first two experimental frames the model's predictions are fed back as inputs</Src>
+<Src><a href="https://arxiv.org/abs/2606.01470" target="_blank">Mukhopadhyay et al., arXiv 2026</a></Src>
 
 <style>
 .et-flow { display: flex; justify-content: center; align-items: center; gap: 12px; font-size: 16.5px; font-weight: 700; color: var(--navy); margin: 0 0 6px; }
@@ -272,7 +272,7 @@ clicks: 4
   </div>
 </div>
 
-<Src badge="paper figure">Fear et al. (arXiv 2511.20798v3), Figs. 2–3 &amp; Fig. 6 (right), panels rearranged · v<sub>vortex</sub>: mean activation difference, vortex-forming vs. parallel shear flow · notation shows direction and sign only · color = species B concentration</Src>
+<Src><a href="https://arxiv.org/abs/2511.20798" target="_blank">Fear et al., arXiv 2025</a></Src>
 
 <style>
 .ps-src { text-align: center; font-size: 16px; font-weight: 600; color: var(--c-focus); margin: -2px 0 4px; }
@@ -324,7 +324,7 @@ clicks: 3
 
 <div class="key sp-key fade" :class="{ off: $clicks < 3 }">A single feature may be difficult to associate with a consistent physical meaning.</div>
 
-<Src badge="paper figure">Rosenfeld &amp; Sonnewald (arXiv 2606.11657v1), Fig. 3 (bottom) &amp; Fig. 4 (bottom), first and last columns, §3.2 · six past simulation frames re-input at each step · feature found independently of slide 53's steering direction</Src>
+<Src><a href="https://arxiv.org/abs/2606.11657" target="_blank">Rosenfeld &amp; Sonnewald, arXiv 2026</a></Src>
 
 <style>
 .sp-top { text-align: center; font-size: 17px; font-weight: 700; color: var(--navy); margin: -2px 0 4px; }

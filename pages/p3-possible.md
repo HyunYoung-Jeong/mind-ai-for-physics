@@ -43,7 +43,7 @@ clicks: 3
 
 <div class="qframe td-qq fade" :class="{ off: $clicks < 3 }">When do these abilities emerge during training?</div>
 
-<Src :badge="$clicks >= 2 ? ['paper figure', 'schematic'] : 'paper figure'">Mukhopadhyay et al. (arXiv 2606.01470v2), Fig. 8(b) · Fear et al. (arXiv 2511.20798v3), Fig. 6 (right) · Rosenfeld &amp; Sonnewald (arXiv 2606.11657v1), Fig. 4 · checkpoint axis is a schematic</Src>
+<Src><a href="https://arxiv.org/abs/2606.01470" target="_blank">Mukhopadhyay et al., arXiv 2026</a> · <a href="https://arxiv.org/abs/2511.20798" target="_blank">Fear et al., arXiv 2025</a> · <a href="https://arxiv.org/abs/2606.11657" target="_blank">Rosenfeld &amp; Sonnewald, arXiv 2026</a></Src>
 
 <style>
 .td-grp { position: absolute; left: 124px; top: 112px; display: flex; gap: 24px; transform-origin: 0 0; transition: transform var(--t-slow, .6s) var(--ease, ease); }
@@ -93,7 +93,7 @@ clicks: 3
   <div v-else-if="$clicks >= 3" class="qframe">What was happening inside the network during this period?</div>
 </div>
 
-<Src badge="paper figure">Power et al. (arXiv 2201.02177v1), Fig. 1 (left), modular division · dashed lines, arrow and shading added</Src>
+<Src><a href="https://arxiv.org/abs/2201.02177" target="_blank">Power et al., arXiv 2022</a></Src>
 
 <style>
 .gk-fig { position: relative; width: 440px; margin: 0 auto; }
@@ -136,7 +136,7 @@ clicks: 3
 
 <div class="gd-q fade" :class="{ off: $clicks < 3 }">If neural networks can discover mathematical structure, can they also discover physical structure?</div>
 
-<Src badge="paper figure">Nanda et al. (arXiv 2301.05217v3), Fig. 7 (top right), §5.1–5.2 · a modular-addition experiment, separate from slide 57 · shading: ≈1.4k–9.4k epochs</Src>
+<Src><a href="https://openreview.net/forum?id=9XFSbDPmdW" target="_blank">Nanda et al., ICLR 2023</a></Src>
 
 <style>
 .gd-wrap { display: flex; align-items: center; gap: 28px; margin-top: 4px; }
@@ -183,7 +183,7 @@ clicks: 5
   <div class="qframe is-q fade" :class="{ off: $clicks < 5 }">Can the network discover energy on its own?</div>
 </div>
 
-<Src :badge="$clicks >= 3 ? 'schematic' : 'illustration'">Illustrative 16 × 16 configurations, periodic boundaries · task: Manning-Coe et al. (arXiv 2502.01739v1), Fig. 1, §2.1 (label: T below or above T<sub>c</sub>)</Src>
+<Src><a href="https://arxiv.org/abs/2502.01739" target="_blank">Manning-Coe et al., arXiv 2025</a></Src>
 
 <style>
 .is-spins { position: absolute; left: 250px; top: 96px; width: 480px; transform-origin: 0 0; transition: transform var(--t-slow, .6s) var(--ease, ease); }
@@ -237,7 +237,7 @@ clicks: 3
   <div class="key"><span class="c-focus">Both models</span> developed internal representations strongly correlated with energy.</div>
 </div>
 
-<Src badge="paper figure">Manning-Coe et al. (arXiv 2502.01739v1), Fig. 2(a), Fig. 3(a–b), §4.1 · correlation with energy, not a recovered Hamiltonian</Src>
+<Src><a href="https://arxiv.org/abs/2502.01739" target="_blank">Manning-Coe et al., arXiv 2025</a></Src>
 
 <style>
 .gi-acc { display: flex; align-items: center; justify-content: center; gap: 26px; margin-top: 2px; }
@@ -299,7 +299,7 @@ clicks: 5
   <div class="em-q fade" :class="{ off: $clicks < 5 }">Can meaningful changes occur even when the loss curve looks smooth?</div>
 </div>
 
-<Src :badge="$clicks >= 2 ? 'schematic' : 'paper figure'">Nanda et al. (arXiv 2301.05217v3), Fig. 7 (top right) · Manning-Coe et al. (arXiv 2502.01739v1), Fig. 7(a), §6.1 · axes and units kept from each paper · open questions are proposals</Src>
+<Src><a href="https://openreview.net/forum?id=9XFSbDPmdW" target="_blank">Nanda et al., ICLR 2023</a> · <a href="https://arxiv.org/abs/2502.01739" target="_blank">Manning-Coe et al., arXiv 2025</a></Src>
 
 <style>
 .em-cmp { display: flex; justify-content: center; align-items: flex-end; gap: 30px; margin-top: 18px; }
@@ -346,7 +346,7 @@ clicks: 4
   <div class="key hb-key fade" :class="{ off: $clicks < 4 }">A smooth loss curve can hide abrupt changes in individual skills.</div>
 </div>
 
-<Src badge="schematic">After Kangaslahti et al. (arXiv 2506.15872v4), Fig. 1 (right) · staggered sigmoid drops; red = their per-step average · 1% is a hypothetical share</Src>
+<Src><a href="https://iclr.cc/virtual/2026/poster/10008294" target="_blank">Kangaslahti et al., ICLR 2026</a></Src>
 
 <style>
 .hb-ch { position: absolute; left: 225px; top: 98px; width: 530px; transform-origin: 0 0; transition: transform var(--t-slow, .6s) var(--ease, ease); }
@@ -400,7 +400,7 @@ clicks: 7
 
 <div class="lc-q fade" :class="{ off: $clicks < 7 }">What might be hidden in the loss curves of physics simulation models?</div>
 
-<Src :badge="$clicks >= 2 ? 'paper figure' : undefined">Kangaslahti et al. (arXiv 2506.15872v4), Fig. 4(f), §4.2 · colour = digit of the output, hatching = carry needed · ≈90% is the share within Cluster 1</Src>
+<Src><a href="https://iclr.cc/virtual/2026/poster/10008294" target="_blank">Kangaslahti et al., ICLR 2026</a></Src>
 
 <style>
 .lc-add { position: absolute; top: 100px; font-size: 44px; transition: all var(--t-slow, .6s) var(--ease, ease); }
@@ -432,8 +432,6 @@ clicks: 3
 <div class="pe-wrap"><P3Errors :rows="$clicks + 1" :dim="$clicks >= 3" /></div>
 
 <div class="key pe-q fade" :class="{ off: $clicks < 3 }">Could a model acquire different physical capabilities at different stages of training?</div>
-
-<Src badge="schematic">Hypothesis for follow-up work, not measured Walrus results · t, n = physical time and rollout step; horizontal axis = training step · same initial conditions and horizon H at every checkpoint</Src>
 
 <style>
 .pe-wrap { margin-top: -2px; }

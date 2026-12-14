@@ -13,6 +13,8 @@ section: Part 1 · Towards Faster Simulation
 
 <div class="qsrc">— Raissi, Perdikaris &amp; Karniadakis (2017), <i>Physics Informed Deep Learning (Part I)</i>, §1, p. 2</div>
 
+<Src><a href="https://doi.org/10.1016/j.jcp.2018.10.045" target="_blank">Raissi et al., J. Comput. Phys. 2019</a></Src>
+
 <style>
 .quotes { display: flex; flex-direction: column; gap: 26px; margin-top: 30px; }
 .quotes blockquote { margin: 0; border-left: 4px solid var(--key-line); padding: 6px 0 6px 22px; font-size: 22px; line-height: 1.5; color: var(--fg); background: none; font-style: normal; }
@@ -50,7 +52,7 @@ $$
   </tbody>
 </table>
 
-<Src>Raissi, Perdikaris &amp; Karniadakis, arXiv 1711.10561 (Part I), §2</Src>
+<Src><a href="https://doi.org/10.1016/j.jcp.2018.10.045" target="_blank">Raissi et al., J. Comput. Phys. 2019</a></Src>
 
 <style>
 .ps-eq { font-size: 1.45em; margin: 22px 0 10px; }
@@ -86,7 +88,7 @@ $$
   </tbody>
 </table>
 
-<Src>Raissi et al., arXiv 1711.10561 (Part I), §2.1 · arXiv 1711.10566 (Part II), Eqs. (3)–(4)</Src>
+<Src><a href="https://doi.org/10.1016/j.jcp.2018.10.045" target="_blank">Raissi et al., J. Comput. Phys. 2019</a></Src>
 
 <style>
 .dd-eq { font-size: 1.4em; margin: 20px 0 26px; }
@@ -147,7 +149,7 @@ $$
   </div>
 </div>
 
-<Src>Raissi, Perdikaris &amp; Karniadakis, arXiv 1711.10561 (Part I), §§2–2.1, pp. 4–5</Src>
+<Src><a href="https://doi.org/10.1016/j.jcp.2018.10.045" target="_blank">Raissi et al., J. Comput. Phys. 2019</a></Src>
 
 <style>
 .nn-map { font-size: 1.3em; margin: 30px 0 30px; }
@@ -192,7 +194,7 @@ clicks: 4
   </div>
 </div>
 
-<Src :badge="$clicks >= 4 ? 'paper figure' : 'schematic points'">Raissi et al., arXiv 1711.10561 (Part I), Fig. 1 (top), p. 7 · interior points drawn schematically</Src>
+<Src><a href="https://doi.org/10.1016/j.jcp.2018.10.045" target="_blank">Raissi et al., J. Comput. Phys. 2019</a></Src>
 
 <style>
 .pl { display: grid; grid-template-columns: 55% 45%; gap: 0; margin-top: 4px; }
@@ -226,7 +228,7 @@ section: Part 1 · Towards Faster Simulation
   </div>
 </div>
 
-<Src badge="paper figure">Raissi, Perdikaris &amp; Karniadakis, arXiv 1711.10561 (Part I), Fig. 1 (p. 8) and Fig. 2 (p. 12)</Src>
+<Src><a href="https://doi.org/10.1016/j.jcp.2018.10.045" target="_blank">Raissi et al., J. Comput. Phys. 2019</a></Src>
 
 <style>
 .rs { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
@@ -261,7 +263,7 @@ clicks: 1
   <div class="ll-note">Loss landscape around the trained solution: larger advection speed → rougher landscape, harder optimization</div>
 </div>
 
-<Src badge="paper figure">Krishnapriyan et al., NeurIPS 2021 (arXiv 2109.01050), Fig. 1(b–c) (p. 5) and Fig. 3(a, b, d) (p. 7) · periodic BC</Src>
+<Src><a href="https://proceedings.neurips.cc/paper/2021/hash/df438e5206f31600e6ae4af72f2725f1-Abstract.html" target="_blank">Krishnapriyan et al., NeurIPS 2021</a></Src>
 
 <style>
 .ad-eq { display: flex; justify-content: center; gap: 60px; font-size: 20px; margin: 8px 0 14px; }
@@ -299,7 +301,7 @@ clicks: 1
 
 <div class="key sb-key fade" :class="{ off: $clicks < 1 }">Neural networks tend to learn low-frequency components first.</div>
 
-<Src badge="paper figure">Wang, Wang &amp; Perdikaris, CMAME 2021 (arXiv 2012.10047), §2, Eq. (2.6); Fig. 1 left and middle panels (p. 4) · plain PINN</Src>
+<Src><a href="https://doi.org/10.1016/j.cma.2021.113938" target="_blank">Wang et al., CMAME 2021</a></Src>
 
 <style>
 .sb-eq { display: flex; justify-content: center; align-items: flex-start; gap: 40px; font-size: 19px; margin: 4px 0 6px; }
@@ -336,8 +338,6 @@ $$
   <span class="muted">— <Tex e="a_1" /> entered only through the loss; there is no input for <Tex e="a_2" /></span>
 </div>
 <div v-if="$clicks >= 2" class="key si-key">Different initial conditions typically require retraining.</div>
-
-<Src :badge="['computed', 'trained here']">α = 1, T = 0.2 · one PINN per a<sub>k</sub>, MSE<sub>u</sub> + MSE<sub>f</sub>, 8k steps · rel. L² at T: 1.7·10⁻⁴, 6.9·10⁻⁴ vs. exact (faint) · experiments/pinn_heat.py</Src>
 
 <style>
 .si-eq { font-size: 1.1em; margin: 0 0 4px; }

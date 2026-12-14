@@ -2,7 +2,7 @@
 section: Part 1 · Towards Faster Simulation
 ---
 
-# PINN
+# Physics-Informed Neural Network
 
 <p class="subtitle">Motivation</p>
 
@@ -24,7 +24,7 @@ section: Part 1 · Towards Faster Simulation
 section: Part 1 · Towards Faster Simulation
 ---
 
-# PINN
+# Physics-Informed Neural Network
 
 <p class="subtitle">Problem Setup</p>
 
@@ -65,7 +65,7 @@ section: Part 1 · Towards Faster Simulation
 clicks: 1
 ---
 
-# PINN
+# Physics-Informed Neural Network
 
 <p class="subtitle">Data-driven Solution and Data-driven Discovery</p>
 

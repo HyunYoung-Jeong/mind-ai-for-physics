@@ -315,6 +315,35 @@ clicks: 3
 
 ---
 section: Part 1 · Towards Faster Simulation
+clicks: 1
+---
+
+# MeshGraphNets
+
+<p class="subtitle">SphereDynamic</p>
+
+<div class="sd">
+  <ClickVideo src="/figures/part-i/spheredynamic.mp4" poster="/figures/part-i/spheredynamic_first.png" :play="$clicks >= 1" />
+  <div class="sd-cap">A cloth interacting with a moving sphere · Ground truth vs. prediction with learned remeshing</div>
+</div>
+
+<Src><a href="https://openreview.net/forum?id=roNqYL0_XP" target="_blank">Pfaff et al., ICLR 2021</a> · <a href="https://sites.google.com/view/meshgraphnets" target="_blank">MeshGraphNets project page</a></Src>
+
+<style>
+.sd { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 10px; }
+.sd video { width: 640px; height: 360px; display: block; border: 1px solid var(--rule); background: #fff; }
+.sd-cap { font-size: 14px; font-weight: 700; color: var(--navy); }
+</style>
+
+<!--
+같은 모델 구조를 이번엔 천에 적용한 예입니다. 앞에서 본 SphereDynamic, 공이 천과 부딪히는 문제입니다. 왼쪽이 실제 시뮬레이션, 오른쪽이 MeshGraphNets 예측입니다.
+
+[click]
+영상을 재생하겠습니다. 공이 천을 밀어내면서 천이 접히고 펄럭이는 모습을 양쪽에서 비교해 보세요. 오른쪽은 메시를 고정하지 않고, 주름이 생기는 곳에서 메시를 더 촘촘하게 나누는 remeshing까지 모델이 학습해서 수행합니다.
+-->
+
+---
+section: Part 1 · Towards Faster Simulation
 ---
 
 # Scientific Machine Learning

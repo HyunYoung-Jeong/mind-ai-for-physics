@@ -508,125 +508,111 @@ FFT를 해 보면 가운데 막대 세 개가 각각의 크기를 보여 줍니�
 
 ---
 section: Part 1 · Towards Faster Simulation
-clicks: 6
----
-
-# Heat Equation Revisited
-
-<p class="subtitle">Diffusion in Fourier Space</p>
-
-<div v-if="$clicks <= 2" class="hr0">
-  <Tex display e="u_t=\alpha u_{xx},\qquad u(0,x)=\htmlClass{tc-field}{a(x)},\qquad u(t,x+2\pi)=u(t,x)" />
-  <Tex v-if="$clicks >= 1" display e="\partial_t\hat u(k,t)=-\alpha k^2\hat u(k,t),\qquad k\in\mathbb Z" />
-  <template v-if="$clicks >= 2">
-    <Tex display e="\boxed{\hat u(k,T)=\htmlClass{tc-focus}{e^{-\alpha k^2T}}\,\hat a(k)}" />
-    <div class="eqlab"><span><Tex e="\htmlClass{tc-focus}{e^{-\alpha k^2T}}" /> Decay factor</span></div>
-  </template>
-</div>
-<template v-else>
-  <div class="hr-top"><Tex e="\hat u(k,T)=\htmlClass{tc-focus}{e^{-\alpha k^2T}}\,\hat a(k)" /></div>
-  <SpectralDemo mode="heat" :T="[0, 0.03, 0.2, 0.2][$clicks - 3]" slider />
-  <div v-if="$clicks === 6" class="hr-op">
-    <Tex display e="\boxed{\mathcal G_T^\dagger(\htmlClass{tc-field}{a})=\mathcal F^{-1}\!\left[\htmlClass{tc-focus}{e^{-\alpha k^2T}}\,\mathcal F(\htmlClass{tc-field}{a})\right]}" />
-    <span class="muted"><Tex e="k=0" />: factor 1 → the mean temperature is preserved</span>
-  </div>
-</template>
-
-<style>
-.hr0 { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 340px; font-size: 1.3em; }
-.hr0 .katex-display { margin: 8px 0; }
-.hr-top { text-align: center; font-size: 19px; margin-bottom: 6px; }
-.hr-op { display: flex; align-items: center; justify-content: center; gap: 20px; font-size: 1.0em; margin-top: -6px; }
-.hr-op .katex-display { margin: 2px 0; }
-.hr-op .muted { font-size: 15px; }
-</style>
-
-<!--
-아까 파형을 그대로 고리의 초기 온도라고 생각해 보죠. 주기 경계를 둔 열방정식입니다. 이번에 움직이는 건 실제로 열이 퍼지는 시간입니다.
-
-[click]
-Fourier 공간으로 가면, 공간에 대해 두 번 미분할 때 각 모드에 −k²이 곱해집니다. 그래서 파수가 두 배면 감쇠율은 네 배가 됩니다. 이 관계를 뒤에서 한 번 더 쓰겠습니다.
-
-[click]
-풀면 시간 T 뒤 각 모드는 감쇠 인자 e^(−αk²T)만큼 줄어듭니다.
-
-[click]
-화면 아래에 초기 온도, 모드별 막대, 시간 T 뒤 온도가 나와 있습니다. 지금은 T = 0이라 그대로입니다.
-
-[click]
-시간을 조금만 흘려도 아홉 번 진동하는 성분부터 빠르게 작아집니다.
-
-[click]
-앞에선 기준을 정해 막대를 잘라 냈고, 여기선 각 막대가 자기 속도로 연속적으로 줄어듭니다.
-
-[click]
-파수가 0이면 감쇠 인자가 1입니다. 평균 온도는 그대로라는 뜻이죠. 이 물리계의 해 연산자를 쓰고 보니 방금 본 FNO와 모양이 꽤 비슷합니다.
--->
-
----
-section: Part 1 · Towards Faster Simulation
-clicks: 4
 ---
 
 # Fourier Neural Operator
 
-<p class="subtitle">Physical Interpretation</p>
+<p class="subtitle">Results</p>
 
-<div class="pi" :class="[`s${$clicks}`, { split: $clicks === 2 || $clicks === 3 }]">
-  <div v-if="$clicks <= 3" class="pi-l">
-    <Tex display e="\mathcal G_T^\dagger(\htmlClass{t-a}{a})=\mathcal F^{-1}\big[\htmlClass{t-r1}{e^{-\alpha k^2T}}\,\mathcal F(\htmlClass{t-a}{a})\big]" />
-    <div class="eqlab"><span><Tex e="\htmlClass{tc-physics}{e^{-\alpha k^2T}}" /> Physical response</span></div>
-    <template v-if="$clicks >= 1">
-      <Tex display e="\mathcal K_\ell v_\ell=\mathcal F^{-1}\big[\htmlClass{t-r2}{R_\ell(k)}\,\mathcal F(\htmlClass{t-a}{v_\ell})\big]" />
-      <div class="eqlab"><span><Tex e="\htmlClass{tc-learned}{R_\ell(k)}" /> Learned response</span></div>
-    </template>
+<div class="fr">
+  <div class="col">
+    <div class="figlbl">1D Burgers’ Equation</div>
+    <div class="fr-io">Initial velocity <Tex e="u_0(x)" /> <span class="ar">→</span> Velocity <Tex e="u(x,1)" /></div>
+    <div class="paper-fig"><img src="/figures/part-i/fno_fig3a_burgers.png" alt="Li et al. Fig. 3(a): relative error vs. resolution on Burgers' equation, FNO highlighted"></div>
+    <div class="fr-err">FNO relative error &nbsp;<b class="c-learned">1.39–1.60%</b></div>
   </div>
-  <table v-if="$clicks === 2" class="ptab pi-tab">
-    <thead><tr><th></th><th>Heat Equation</th><th>FNO Spectral Branch</th></tr></thead>
-    <tbody>
-      <tr><td>Input</td><td>Initial temperature</td><td>Hidden features</td></tr>
-      <tr><td>Transformation</td><td><Tex e="e^{-\alpha k^2T}" /></td><td><Tex e="R_\ell(k)" /></td></tr>
-      <tr><td>Parameter</td><td>Real scalar</td><td>Complex matrix</td></tr>
-      <tr><td>Output</td><td>Final temperature</td><td>Transformed features</td></tr>
-      <tr><td>Scope</td><td>Entire solution operator</td><td>One branch of a single layer</td></tr>
-    </tbody>
-  </table>
-  <Tex v-if="$clicks >= 3" display e="\boxed{\mathcal G_{\htmlClass{tc-learned}{\theta}}(a)\overset{?}{\approx}\mathcal G_T^\dagger(a)}" />
-  <div v-if="$clicks === 4" class="qframe pi-q">If a neural network learns the correct frequency response, has it learned the physics of diffusion?</div>
+  <div class="col">
+    <div class="figlbl">2D Darcy Flow</div>
+    <div class="fr-io">Permeability <Tex e="a(x,y)" /> <span class="ar">→</span> Pressure <Tex e="u(x,y)" /></div>
+    <div class="paper-fig"><img src="/figures/part-i/fno_fig3b_darcy.png" alt="Li et al. Fig. 3(b): relative error vs. resolution on Darcy flow, FNO highlighted"></div>
+    <div class="fr-err">FNO relative error &nbsp;<b class="c-learned">0.98–1.09%</b></div>
+  </div>
 </div>
 
 <Src><a href="https://openreview.net/forum?id=c8P9NQVtmnO" target="_blank">Li et al., ICLR 2021</a></Src>
 
 <style>
-.pi { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 370px; font-size: 1.2em; }
-.pi .katex-display { margin: 6px 0; }
-.pi :deep(.t-a), .pi :deep(.t-r1), .pi :deep(.t-r2) { transition: color var(--t-fast); }
-.pi.s0 :deep(.t-r1), .pi.s1 :deep(.t-r1) { color: var(--c-physics); }
-.pi.s1 :deep(.t-r2) { color: var(--c-learned); }
-.pi.s2 :deep(.t-a) { color: var(--c-focus); }
-.pi-tab { width: 440px; font-size: 14px; }
-.pi.split { flex-direction: row; gap: 28px; font-size: 1.05em; }
-.pi-l { display: flex; flex-direction: column; align-items: center; }
-.pi-tab td { padding: 4px 10px; }
-.pi-tab td:first-child { color: var(--navy); font-weight: 600; width: 110px; }
-.pi.s4 { font-size: 1.5em; }
-.pi-q { font-size: 20px; margin-top: 20px; max-width: 760px; }
+.fr { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+.fr .col { display: flex; flex-direction: column; gap: 6px; align-items: center; }
+.fr-io { font-size: 16px; color: var(--fg-muted); }
+.fr-io .ar { color: var(--fg-muted); margin: 0 4px; }
+.fr .paper-fig { width: 300px; }
+.fr-err { font-size: 17px; }
 </style>
 
 <!--
-위 식은 열방정식의 해 연산자입니다. 실제 온도를 받아 물리 법칙으로 정해진 숫자 하나를 모드마다 곱합니다. 이 식 하나로 최종 온도까지 나옵니다.
+FNO가 실제 문제에서 얼마나 정확한지 보겠습니다. 왼쪽은 주기 경계조건의 1차원 Burgers 방정식입니다. 초기 속도 분포 u₀를 받아 t = 1의 속도 분포를 예측합니다.
+- 가로축은 격자점 수, 세로축은 로그 눈금의 상대 오차입니다. 격자점이 256개에서 8,192개로 늘어나도 맨 아래 붉은 FNO 곡선은 거의 평평합니다. 상대 오차는 1.39–1.60%입니다.
+
+오른쪽은 2차원 Darcy 흐름입니다. 투수계수의 공간 분포 a를 받아 정상상태 압력장 u를 예측합니다.
+- 85×85부터 421×421까지 격자가 바뀌어도 FNO 곡선은 10⁻² 부근에 머뭅니다. 0.98–1.09%입니다.
+
+각 점은 그 해상도에서 학습하고 같은 해상도에서 평가한 결과입니다. 앞의 PINN Burgers 결과와는 경계조건과 예측 대상이 달라서 오차를 직접 비교하지는 않겠습니다. 그럼 낮은 해상도에서 학습한 모델을 높은 해상도에 그대로 쓰면 어떻게 될까요?
+-->
+
+---
+section: Part 1 · Towards Faster Simulation
+clicks: 1
+---
+
+# Fourier Neural Operator
+
+<p class="subtitle">Zero-Shot Super-Resolution</p>
+
+<div class="zs-top">
+  <div class="zs-h">2D Navier–Stokes · Vorticity</div>
+  <div class="zs-eq">
+    <div class="zs-cell"><Tex e="64\times64\times20" /><span>Training</span></div>
+    <Tex e="\xrightarrow{\;\text{Same weights}\;}" />
+    <div class="zs-cell"><Tex e="256\times256\times80" /><span>Evaluation</span></div>
+  </div>
+</div>
+
+<div class="zs-grid">
+  <div></div>
+  <div class="zs-t">Initial Vorticity</div>
+  <div v-for="t in [15, 20, 25, 30]" :key="'h' + t" class="zs-t"><Tex :e="`t=${t}`" /></div>
+
+  <div class="zs-row c-field">Reference</div>
+  <img src="/figures/part-i/fno_fig1_init.png" alt="Initial vorticity" />
+  <img src="/figures/part-i/fno_fig1_ref_t15.png" alt="Reference vorticity at t=15" />
+  <img src="/figures/part-i/fno_fig1_ref_t20.png" alt="Reference vorticity at t=20" />
+  <img src="/figures/part-i/fno_fig1_ref_t25.png" alt="Reference vorticity at t=25" />
+  <img src="/figures/part-i/fno_fig1_ref_t30.png" alt="Reference vorticity at t=30" />
+
+  <div class="zs-row c-learned fade" :class="{ off: $clicks < 1 }">FNO Prediction</div>
+  <div></div>
+  <img src="/figures/part-i/fno_fig1_pred_t15.png" class="fade" :class="{ off: $clicks < 1 }" alt="FNO predicted vorticity at t=15" />
+  <img src="/figures/part-i/fno_fig1_pred_t20.png" class="fade" :class="{ off: $clicks < 1 }" alt="FNO predicted vorticity at t=20" />
+  <img src="/figures/part-i/fno_fig1_pred_t25.png" class="fade" :class="{ off: $clicks < 1 }" alt="FNO predicted vorticity at t=25" />
+  <img src="/figures/part-i/fno_fig1_pred_t30.png" class="fade" :class="{ off: $clicks < 1 }" alt="FNO predicted vorticity at t=30" />
+</div>
+
+<div class="key zs-key fade" :class="{ off: $clicks < 1 }">The same model predicts vorticity at 4× the resolution along each axis.</div>
+
+<Src><a href="https://openreview.net/forum?id=c8P9NQVtmnO" target="_blank">Li et al., ICLR 2021</a></Src>
+
+<style>
+.zs-top { display: flex; flex-direction: column; align-items: center; gap: 0; margin-top: -4px; }
+.zs-h { font-size: 15px; font-weight: 700; color: var(--navy); }
+.zs-eq { display: flex; align-items: flex-start; gap: 14px; font-size: 1.05em; }
+.zs-cell { display: flex; flex-direction: column; align-items: center; }
+.zs-cell span { font-size: 12.5px; color: var(--fg-muted); }
+.zs-grid { display: grid; grid-template-columns: 118px repeat(5, 104px); column-gap: 14px; row-gap: 6px; justify-content: center; align-items: center; margin-top: 6px; }
+.zs-grid img { width: 104px; height: 104px; display: block; }
+.zs-t { text-align: center; font-size: 14px; color: var(--fg-muted); }
+.zs-row { font-size: 14.5px; font-weight: 700; text-align: right; }
+.zs-key { margin: 10px auto 0; width: fit-content; font-size: 17px; }
+</style>
+
+<!--
+20번에서 격자가 바뀌어도 같은 파라미터를 쓴다고 했는데, 이번엔 실제 예측으로 확인해 보겠습니다. 2차원 Navier–Stokes 방정식의 와도장입니다. 학습은 64×64 격자, 시간 20스텝으로 했고, 평가는 256×256, 80스텝에서 합니다. 가중치는 그대로입니다.
+
+먼저 왼쪽 초기 와도와 윗줄 수치해를 보죠. t = 15, 20, 25, 30으로 가면서 붉은 영역과 푸른 영역이 이동하고 휘어집니다. FNO는 t = 0부터 10까지의 와도장 이력을 받아 t = 30까지의 변화를 예측합니다.
 
 [click]
-아래는 FNO의 spectral path입니다. 두 식 모두 변환하고, 곱하고, 다시 돌아옵니다. 그러면 아래 R_ℓ을 들여다보면 열확산계수를 읽을 수 있을까요?
-
-[click]
-표로 비교해 보면, 아래에서 곱하는 건 실수 하나가 아니라 숨은 특징들을 섞는 복소수 행렬입니다. 그리고 한 층의 한쪽 경로만 보고 있고, 그 뒤에도 다른 경로와 비선형 연산이 남아 있습니다.
-
-[click]
-그래서 먼저 모델 전체에 같은 초기 온도를 넣고 응답을 비교해야 합니다.
-
-[click]
-모든 모드에서 감쇠하는 정도를 잘 맞힌다면, 그때는 확산을 이해했다고 말해도 될까요?
+같은 시각의 FNO 예측을 바로 아래에 놓았습니다. 마지막 열에서 붉은 띠가 휘어지는 위치와 주변 푸른 영역의 모양을 위아래로 비교해 보세요. 재학습 없이 각 축으로 4배 높은 해상도에서 예측했습니다.
+- 다만 한 사례를 눈으로 비교한 것이라, 저해상도에서 잰 오차 수치를 여기에 붙이지는 않겠습니다.
 -->
 
 ---
@@ -649,7 +635,7 @@ clicks: 3
   <div class="lh">Physical Consistency</div>
   <Tex display e="\mathcal L_{\mathrm{data}}=\frac1N\sum_{j=1}^{N}\left\|\mathcal G_\theta(a_j)-u_j\right\|_{\mathcal U}^2" />
   <Tex display e="\boxed{\int_D\mathcal G_\theta(a)(x)\,dx\ \htmlClass{tc-focus}{\overset{?}{=}}\int_D a(x)\,dx}" />
-  <div class="fx-note">Equal integrals over <Tex e="D" /> = mean temperature preserved (the <Tex e="k=0" /> mode). Reducing data error does not guarantee it for new inputs.</div>
+  <div class="fx-note">1D Burgers’ equation, <Tex e="a=u_0" /> → prediction at <Tex e="t=1" />: with periodic boundaries, equal velocity and velocity gradient at both ends conserve the spatial mean. A small relative error does not guarantee this equality for new inputs.</div>
   <div class="key fx-key">Data-driven training does not guarantee physical consistency.</div>
 </div>
 <div v-else class="fx">
@@ -679,7 +665,7 @@ clicks: 3
 첫째, 아까 상한을 4로 두면 9번 모드는 Fourier 경로에서 직접 변환하지 못합니다. 다만 다른 경로와 비선형 연산을 거친 최종 출력에는 고주파가 나타날 수도 있습니다.
 
 [click]
-둘째, 예측 오차가 작아도 평균 온도가 정확히 보존될까요? 아래 등호는 앞에서 본 0번 모드 얘기입니다. 데이터 오차만 줄여서는 새 입력에서도 이 등호가 성립한다고 보장하기 어렵습니다.
+둘째, 위는 연산자 학습에서 본 지도학습 목적함수입니다. 아래는 앞의 1차원 Burgers 문제에서 초기 속도 분포 a = u₀와 t = 1의 예측이 같은 공간 평균을 갖느냐는 질문입니다. 주기 경계조건에서는 양 끝의 속도와 속도 구배가 같아서 공간 평균이 보존됩니다. 상대 오차가 1% 남짓으로 작아도, 새 입력에서 이 등호가 정확히 성립한다는 보장은 없습니다.
 
 [click]
 셋째, 오른쪽 판의 구멍 둘레를 보세요. 표준 FFT가 쓰는 직교 격자보다 삼각형 메시가 곡선 경계를 따라가기 편합니다.

@@ -1,6 +1,6 @@
 <!--
-  Slides 75 · 77 · 78. One periodic temperature panel on the ring x ∈ [0, 2π), drawn in the look of slide 26's
-  heat panels (SpectralDemo: framed panel, blue title, ticks 0 π 2π).
+  Slides 75 · 77 · 78. One periodic temperature panel on the ring x ∈ [0, 2π), drawn in the look of the
+  SpectralDemo panels (framed panel, blue title, ticks 0 π 2π).
   Normalised temperature difference, vertical axis fixed to [−1, 1].
     k        spatial frequency of the initial condition sin(kx)
     initial  'solid' teal (initial-condition panel) | 'faint' dashed teal (reference in a prediction panel) | false
